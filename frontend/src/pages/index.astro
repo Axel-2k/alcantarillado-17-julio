@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+// Primera versión: estructura base. El diseño final sale de la maquetación (semana 2 del cronograma).
+
+const API = 'http://localhost:8000/api';
+
+let reportes = [];
+let error = false;
+try {
+  const respuesta = await fetch(`${API}/reportes/`);
+  reportes = await respuesta.json();
+} catch {
+  error = true;
+}
+
+const colorGravedad = {
+  1: 'bg-sky-100 text-sky-800',
+  2: 'bg-amber-100 text-amber-800',
+  3: 'bg-red-100 text-red-800',
+};
+const colorEstado = {
+  pendiente: 'border-red-300 text-red-700',
+  revisado: 'border-amber-300 text-amber-700',
+  atendido: 'border-emerald-300 text-emerald-700',
+};
+const fecha = (iso) => new Date(iso).toLocaleDateString('es-EC', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alcantarillado 17 de Julio · Reportes del barrio</title>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased">
+    <header class="bg-sky-950 text-white">
+      <div class="mx-auto max-w-5xl px-6 py-14">
+        <p class="text-xs uppercase tracking-[0.3em] text-sky-300">San Miguel de los Bancos · Barrio 17 de Julio</p>
+        <h1 class="mt-4 text-4xl font-bold leading-tight md:text-5xl">Cuando llueve, nuestras calles<br class="hidden md:block" /> se vuelven ríos.</h1>
+        <p class="mt-5 max-w-2xl text-lg text-sky-100">
+          Esta página reúne los reportes de los vecinos sobre calles inundadas y alcantarillas tapadas,
+          para tener evidencia ordenada y pedir soluciones al municipio.
+        </p>
+        <p class="mt-8 inline-block rounded-full bg-white/10 px-4 py-2 text-sm text-sky-100">
+          Formulario de reporte: próximamente
+        </p>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold">Reportes de los vecinos</h2>
+          <p class="text-sm text-slate-500">Datos en vivo desde la API: {API}/reportes/</p>
+        </div>
+        {!error && <p class="rounded-lg bg-white px-4 py-2 text-sm shadow-sm"><strong>{reportes.length}</strong> reportes</p>}
+      </div>
+
+      {error && (
+        <p class="mt-8 rounded-xl border border-red-200 bg-red-50 p-5 text-red-800">
+          No se pudo conectar con la API. Revisa que el servidor de Django esté encendido (python manage.py runserver).
+        </p>
+      )}
+
+      {!error && reportes.length === 0 && (
+        <p class="mt-8 rounded-xl border border-slate-200 bg-white p-5 text-slate-600">Todavía no hay reportes.</p>
+      )}
+
+      <ul class="mt-8 grid gap-4 md:grid-cols-2">
+        {reportes.map((r) => (
+          <li class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-lg font-semibold">{r.tipo_texto}</h3>
+              <span class={`rounded-full border px-3 py-0.5 text-xs font-medium ${colorEstado[r.estado]}`}>{r.estado_texto}</span>
+            </div>
+            <p class="mt-1 text-sm text-slate-500">{r.calle.nombre} · {fecha(r.creado)}</p>
+            <p class="mt-4 text-slate-700">{r.descripcion}</p>
+            <span class={`mt-4 inline-block rounded-md px-2 py-1 text-xs font-medium ${colorGravedad[r.gravedad]}`}>Gravedad: {r.gravedad_texto}</span>
+          </li>
+        ))}
+      </ul>
+    </main>
+
+    <footer class="border-t border-slate-200">
+      <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-6 py-6 text-sm text-slate-500">
+        <span>Proyecto de grado · Axcelle Velásquez · Tercero BTI</span>
+        <span>U. E. Fiscomisional Bernabé de Larraúl «Fe y Alegría»</span>
+      </div>
+    </footer>
+  </body>
+</html>

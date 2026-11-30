@@ -1,0 +1,6 @@
+[
+  {"model": "reportes.calle", "pk": 1, "fields": {"nombre": "Av. 17 de Julio", "referencia": "Dato de ejemplo: completar con referencias reales del barrio"}},
+  {"model": "reportes.calle", "pk": 2, "fields": {"nombre": "Calle Virgen del Cisne", "referencia": "Dato de ejemplo: completar con referencias reales del barrio"}},
+  {"model": "reportes.reporte", "pk": 1, "fields": {"calle": 1, "tipo": "inundacion", "gravedad": 3, "descripcion": "Reporte de prueba: el agua cubre la calle cuando llueve fuerte.", "estado": "pendiente", "creado": "2026-11-29T18:00:00-05:00"}},
+  {"model": "reportes.reporte", "pk": 2, "fields": {"calle": 2, "tipo": "tapada", "gravedad": 2, "descripcion": "Reporte de prueba: la alcantarilla está llena de hojas y tierra.", "estado": "revisado", "creado": "2026-11-29T18:30:00-05:00"}}
+]
