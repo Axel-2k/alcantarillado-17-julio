@@ -1,91 +1,328 @@
 ---
 import '../styles/global.css';
-// Primera versión: estructura base. El diseño final sale de la maquetación (semana 2 del cronograma).
-
-const API = 'http://localhost:8000/api';
-
-let reportes = [];
-let error = false;
-try {
-  const respuesta = await fetch(`${API}/reportes/`);
-  reportes = await respuesta.json();
-} catch {
-  error = true;
-}
-
-const colorGravedad = {
-  1: 'bg-sky-100 text-sky-800',
-  2: 'bg-amber-100 text-amber-800',
-  3: 'bg-red-100 text-red-800',
-};
-const colorEstado = {
-  pendiente: 'border-red-300 text-red-700',
-  revisado: 'border-amber-300 text-amber-700',
-  atendido: 'border-emerald-300 text-emerald-700',
-};
-const fecha = (iso) => new Date(iso).toLocaleDateString('es-EC', { day: 'numeric', month: 'short', year: 'numeric' });
+const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api' : '')).replace(/\/+$/, '');
 ---
 
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Registra y consulta puntos donde se acumula agua de lluvia en el barrio 17 de Julio, San Miguel de los Bancos." />
+    <link rel="icon" href="/gota.svg" type="image/svg+xml" />
     <title>Alcantarillado 17 de Julio · Reportes del barrio</title>
   </head>
-  <body class="bg-slate-50 text-slate-800 antialiased">
-    <header class="bg-sky-950 text-white">
-      <div class="mx-auto max-w-5xl px-6 py-14">
-        <p class="text-xs uppercase tracking-[0.3em] text-sky-300">San Miguel de los Bancos · Barrio 17 de Julio</p>
-        <h1 class="mt-4 text-4xl font-bold leading-tight md:text-5xl">Cuando llueve, nuestras calles<br class="hidden md:block" /> se vuelven ríos.</h1>
-        <p class="mt-5 max-w-2xl text-lg text-sky-100">
-          Esta página reúne los reportes de los vecinos sobre calles inundadas y alcantarillas tapadas,
-          para tener evidencia ordenada y pedir soluciones al municipio.
-        </p>
-        <p class="mt-8 inline-block rounded-full bg-white/10 px-4 py-2 text-sm text-sky-100">
-          Formulario de reporte: próximamente
-        </p>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
+    <header class="hero text-white">
+      <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-white/15 px-5 py-4 sm:px-8" aria-label="Principal">
+        <a href="/" class="flex items-center gap-3 font-bold"><img src="/gota.svg" width="34" height="34" alt="" /> 17 de Julio</a>
+        <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-200">
+          <a class="hover:text-white hover:underline" href="#reportes">Consultar reportes</a>
+          <a class="hover:text-white hover:underline" href="#registrar">Registrar</a>
+        </div>
+      </nav>
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-13 sm:px-8 md:grid-cols-[1.5fr_1fr] md:py-20">
+        <div>
+          <p class="text-xs font-semibold tracking-widest text-teal-200 uppercase">San Miguel de los Bancos · Pichincha</p>
+          <h1 class="mt-4 max-w-xl text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-6xl">¿Dónde se acumula el agua cuando llueve?</h1>
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">Si el agua de lluvia se acumula en una calle del barrio 17 de Julio, reporta el punto y cuenta qué observaste.</p>
+          <a href="#registrar" class="mt-7 inline-flex min-h-11 items-center rounded-xl bg-teal-200 px-5 py-3 font-semibold text-slate-950 hover:bg-teal-100">Registrar un reporte <span aria-hidden="true" class="ml-3">↗</span></a>
+        </div>
+        <aside class="rounded-2xl border border-white/20 bg-slate-950/35 p-5 sm:p-7" aria-label="Cómo usar el sitio">
+          <p class="text-xs font-semibold tracking-widest text-teal-200 uppercase">Guía rápida</p>
+          <ol class="mt-4 space-y-4 text-sm leading-relaxed">
+            <li class="flex gap-3"><span class="step" aria-hidden="true">01</span><span><strong class="block text-white">Ubica el punto</strong><span class="text-slate-200">Elige la calle o el sector.</span></span></li>
+            <li class="flex gap-3"><span class="step" aria-hidden="true">02</span><span><strong class="block text-white">Describe lo que viste</strong><span class="text-slate-200">Indica dónde estaba el agua y si dificultaba el paso.</span></span></li>
+            <li class="flex gap-3"><span class="step" aria-hidden="true">03</span><span><strong class="block text-white">Consulta el estado</strong><span class="text-slate-200">El reporte empieza como pendiente.</span></span></li>
+          </ol>
+        </aside>
       </div>
     </header>
-
-    <main class="mx-auto max-w-5xl px-6 py-12">
+    <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8 sm:py-12">
+      <section id="registrar" class="mb-10 scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-api={API} aria-labelledby="titulo-registro">
+        <p class="mb-2 text-xs font-bold tracking-widest text-teal-800 uppercase">Para vecinos</p>
+        <h2 id="titulo-registro" class="text-2xl font-bold">Registrar un reporte</h2>
+        <p class="mt-1 text-slate-600">La lista se puede consultar sin cuenta. Para reportar, inicia sesión con una cuenta del proyecto.</p>
+        {!API && <p class="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-950">Vista previa: el servidor de reportes todavía no está conectado. Aquí no se guardarán datos.</p>}
+        <form id="inicio-sesion" class="mt-5" hidden={!API}>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="block font-medium">Usuario<input name="username" autocomplete="username" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal" /></label>
+            <label class="block font-medium">Contraseña<input name="password" type="password" autocomplete="current-password" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal" /></label>
+          </div>
+          <button type="submit" class="mt-4 rounded-lg bg-sky-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">Iniciar sesión</button>
+        </form>
+        <form id="nuevo-reporte" class="mt-5" hidden>
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <p class="text-sm font-semibold text-sky-950">Sesión iniciada</p>
+            <button id="cerrar-sesion" type="button" class="text-sm font-semibold text-sky-900 underline">Cerrar sesión</button>
+          </div>
+          <fieldset id="campos-reporte" class="grid gap-3 sm:grid-cols-2">
+            <label class="block font-medium sm:col-span-2">Calle o sector<select name="calle_id" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"><option value="">Cargando calles…</option></select></label>
+            <input type="hidden" name="tipo" value="inundacion" />
+            <label class="block font-medium sm:col-span-2">Gravedad<select name="gravedad" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal">
+              <option value="1">Leve · se puede pasar</option><option value="2" selected>Media · dificulta el paso</option><option value="3">Grave · impide el paso</option>
+            </select></label>
+            <label class="block font-medium sm:col-span-2">¿Qué observaste?<textarea name="descripcion" maxlength="500" required rows="4" placeholder="Ej.: El agua se acumuló junto a la vereda luego de la lluvia." aria-describedby="privacidad-reporte" class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"></textarea></label>
+          </fieldset>
+          <p id="privacidad-reporte" class="mt-2 text-sm text-slate-600">La descripción aparece en la lista. No pongas nombres, teléfonos ni placas.</p>
+          <button id="guardar-reporte" type="submit" disabled class="mt-4 rounded-lg bg-sky-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">Enviar reporte</button>
+          <button id="reintentar-calles" type="button" hidden class="ml-2 text-sm font-semibold text-sky-900 underline">Volver a cargar calles</button>
+        </form>
+        <p id="estado-registro" role="status" aria-live="polite" class="mt-3 text-sm text-slate-700"></p>
+        <noscript><p>Activa JavaScript para iniciar sesión y registrar reportes.</p></noscript>
+      </section>
+      <section id="reportes" data-endpoint={API ? `${API}/reportes/` : ""} aria-labelledby="titulo-reportes">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 class="text-2xl font-bold">Reportes de los vecinos</h2>
-          <p class="text-sm text-slate-500">Datos en vivo desde la API: {API}/reportes/</p>
+          <h2 id="titulo-reportes" class="text-2xl font-bold">Reportes de los vecinos</h2>
+          <p class="mt-1 text-sm text-slate-600">Consulta los reportes registrados para el barrio.</p>
         </div>
-        {!error && <p class="rounded-lg bg-white px-4 py-2 text-sm shadow-sm"><strong>{reportes.length}</strong> reportes</p>}
+        <p id="total" aria-live="polite" class="rounded-full bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-950" hidden></p>
       </div>
-
-      {error && (
-        <p class="mt-8 rounded-xl border border-red-200 bg-red-50 p-5 text-red-800">
-          No se pudo conectar con la API. Revisa que el servidor de Django esté encendido (python manage.py runserver).
-        </p>
-      )}
-
-      {!error && reportes.length === 0 && (
-        <p class="mt-8 rounded-xl border border-slate-200 bg-white p-5 text-slate-600">Todavía no hay reportes.</p>
-      )}
-
-      <ul class="mt-8 grid gap-4 md:grid-cols-2">
-        {reportes.map((r) => (
-          <li class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-semibold">{r.tipo_texto}</h3>
-              <span class={`rounded-full border px-3 py-0.5 text-xs font-medium ${colorEstado[r.estado]}`}>{r.estado_texto}</span>
-            </div>
-            <p class="mt-1 text-sm text-slate-500">{r.calle.nombre} · {fecha(r.creado)}</p>
-            <p class="mt-4 text-slate-700">{r.descripcion}</p>
-            <span class={`mt-4 inline-block rounded-md px-2 py-1 text-xs font-medium ${colorGravedad[r.gravedad]}`}>Gravedad: {r.gravedad_texto}</span>
-          </li>
-        ))}
-      </ul>
+      <div id="filtros" class="mt-4 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_13rem]" hidden>
+        <label class="text-sm font-semibold">Buscar por calle o descripción
+          <input id="buscar" type="search" placeholder="Ej.: entrada del barrio" class="mt-1 block w-full rounded-lg border border-slate-400 px-3 py-2 font-normal" />
+        </label>
+        <label class="text-sm font-semibold">Estado
+          <select id="filtro-estado" class="mt-1 block w-full rounded-lg border border-slate-400 bg-white px-3 py-2 font-normal">
+            <option value="">Todos los estados</option><option value="pendiente">Pendiente</option><option value="revisado">Revisado</option><option value="atendido">Atendido</option>
+          </select>
+        </label>
+      </div>
+      <div id="estado-panel" class="mt-4 rounded-xl border border-slate-200 bg-white p-5">
+        <p id="estado-texto" role="status" aria-live="polite">Cargando reportes…</p>
+        <button id="reintentar" type="button" hidden
+          class="mt-3 rounded-lg bg-sky-900 px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2">Reintentar</button>
+      </div>
+      <ul id="lista" class="mt-5 grid gap-4 md:grid-cols-2" aria-label="Lista de reportes" aria-busy="true"></ul>
+      <noscript><p class="mt-5 text-slate-700">Activa JavaScript para consultar los reportes.</p></noscript>
+      </section>
     </main>
 
     <footer class="border-t border-slate-200">
       <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-6 py-6 text-sm text-slate-500">
-        <span>Proyecto de grado · Axcelle Velásquez · Tercero BTI</span>
-        <span>U. E. Fiscomisional Bernabé de Larraúl «Fe y Alegría»</span>
+        <span>Proyecto de grado · Barrio 17 de Julio</span>
+        <span>No es un canal oficial de atención municipal.</span>
       </div>
     </footer>
   </body>
 </html>
+
+<script>
+  type Reporte = {
+    tipo: string; tipo_texto: string; estado: string; estado_texto: string; calle: { nombre: string };
+    creado: string; descripcion: string; gravedad: number; gravedad_texto: string;
+  };
+
+  const region = document.querySelector<HTMLElement>('#reportes')!;
+  const panel = document.querySelector<HTMLElement>('#estado-panel')!;
+  const estado = document.querySelector<HTMLElement>('#estado-texto')!;
+  const lista = document.querySelector<HTMLUListElement>('#lista')!;
+  const total = document.querySelector<HTMLElement>('#total')!;
+  const reintentar = document.querySelector<HTMLButtonElement>('#reintentar')!;
+
+  const coloresGravedad: Record<number, string> = {
+    1: 'bg-sky-100 text-sky-800', 2: 'bg-amber-100 text-amber-800', 3: 'bg-red-100 text-red-800',
+  };
+  const coloresEstado: Record<string, string> = {
+    pendiente: 'border-red-300 text-red-700', revisado: 'border-amber-300 text-amber-700', atendido: 'border-emerald-300 text-emerald-700',
+  };
+  function texto<K extends keyof HTMLElementTagNameMap>(etiqueta: K, clases: string, valor: string) {
+    const nodo = document.createElement(etiqueta);
+    nodo.className = clases;
+    nodo.textContent = valor;
+    return nodo;
+  }
+  function tarjeta(r: Reporte) {
+    const fecha = new Date(r.creado);
+    const cuando = Number.isNaN(fecha.getTime()) ? '' : fecha.toLocaleDateString('es-EC', {
+      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Guayaquil',
+    });
+    const li = texto('li', 'rounded-2xl border border-slate-200 bg-white p-6 shadow-sm', '');
+    const titulo = texto('div', 'flex flex-wrap items-start justify-between gap-3', '');
+    titulo.append(texto('h3', 'text-lg font-semibold', r.tipo === 'inundacion' ? 'Agua acumulada en la calle' : r.tipo_texto),
+      texto('span', 'rounded-full border px-3 py-0.5 text-xs font-medium ' +
+        (coloresEstado[r.estado] ?? 'border-slate-300 text-slate-700'), r.estado_texto));
+    li.append(titulo, texto('p', 'mt-1 text-sm text-slate-600', [r.calle?.nombre, cuando].filter(Boolean).join(' · ')),
+      texto('p', 'mt-4 break-words text-slate-700', r.descripcion),
+      texto('span', 'mt-4 inline-block rounded-md px-2 py-1 text-xs font-medium ' +
+        (coloresGravedad[r.gravedad] ?? 'bg-slate-100 text-slate-700'), 'Gravedad: ' + r.gravedad_texto));
+    return li;
+  }
+  const filtros = document.querySelector<HTMLElement>('#filtros')!;
+  const buscar = document.querySelector<HTMLInputElement>('#buscar')!;
+  const filtroEstado = document.querySelector<HTMLSelectElement>('#filtro-estado')!;
+  let registros: Reporte[] = [];
+  const normalizar = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  function mostrar() {
+    const termino = normalizar(buscar.value);
+    const visibles = registros.filter(r => (!filtroEstado.value || r.estado === filtroEstado.value)
+      && normalizar([r.calle?.nombre, r.descripcion, r.tipo_texto].join(' ')).includes(termino));
+    lista.replaceChildren(...visibles.map(tarjeta));
+    total.textContent = visibles.length === registros.length
+      ? registros.length === 1 ? '1 reporte' : registros.length + ' reportes'
+      : visibles.length + ' de ' + registros.length + ' reportes';
+    total.hidden = false;
+    panel.hidden = Boolean(visibles.length);
+    estado.textContent = !registros.length ? 'Todavía no hay reportes.' : !visibles.length ? 'Ningún reporte coincide con tu búsqueda.' : 'Reportes cargados.';
+  }
+  buscar.addEventListener('input', mostrar);
+  filtroEstado.addEventListener('change', mostrar);
+  async function cargar() {
+    if (!region.dataset.endpoint) {
+      estado.textContent = 'Los reportes estarán disponibles cuando se conecte el servidor.';
+      lista.setAttribute('aria-busy', 'false');
+      return;
+    }
+    filtros.hidden = true;
+    panel.hidden = false;
+    estado.textContent = 'Cargando reportes…';
+    panel.classList.remove('border-red-200', 'bg-red-50', 'text-red-900');
+    reintentar.hidden = true;
+    total.hidden = true;
+    lista.replaceChildren();
+    lista.setAttribute('aria-busy', 'true');
+    const control = new AbortController();
+    const timeout = window.setTimeout(() => control.abort(), 8000);
+    try {
+      const respuesta = await fetch(region.dataset.endpoint!, { signal: control.signal });
+      if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+      const datos = await respuesta.json();
+      const reportes: Reporte[] = Array.isArray(datos) ? datos : datos?.results;
+      if (!Array.isArray(reportes)) throw new Error('Formato inesperado');
+      registros = reportes;
+      filtros.hidden = registros.length === 0;
+      mostrar();
+    } catch {
+      panel.classList.add('border-red-200', 'bg-red-50', 'text-red-900');
+      estado.textContent = 'No se pudieron cargar los reportes. Revisa tu conexión e inténtalo de nuevo.';
+      reintentar.hidden = false;
+    } finally {
+      window.clearTimeout(timeout);
+      lista.setAttribute('aria-busy', 'false');
+    }
+  }
+  const api = document.querySelector<HTMLElement>('#registrar')!.dataset.api!;
+  const login = document.querySelector<HTMLFormElement>('#inicio-sesion')!;
+  const form = document.querySelector<HTMLFormElement>('#nuevo-reporte')!;
+  const campos = document.querySelector<HTMLFieldSetElement>('#campos-reporte')!;
+  const calle = form.elements.namedItem('calle_id') as HTMLSelectElement;
+  const mensaje = document.querySelector<HTMLElement>('#estado-registro')!;
+  const guardar = document.querySelector<HTMLButtonElement>('#guardar-reporte')!;
+  const salir = document.querySelector<HTMLButtonElement>('#cerrar-sesion')!;
+  const reintentarCalles = document.querySelector<HTMLButtonElement>('#reintentar-calles')!;
+  const entrar = login.querySelector<HTMLButtonElement>('button')!;
+  let token = '';
+  let callesDisponibles = false;
+
+  async function pedir(ruta: string, init: RequestInit = {}) {
+    return fetch(api + '/' + ruta, { ...init, signal: AbortSignal.timeout(10000) });
+  }
+  function sesion(access: string) {
+    token = access;
+    form.hidden = !access;
+    login.hidden = Boolean(access);
+  }
+  async function cargarCalles() {
+    callesDisponibles = false;
+    guardar.disabled = true;
+    reintentarCalles.hidden = true;
+    const anterior = calle.value;
+    calle.replaceChildren(new Option('Cargando calles…', ''));
+    try {
+      const respuesta = await pedir('calles/');
+      if (!respuesta.ok) throw new Error();
+      const datos = await respuesta.json();
+      const calles: { id: number; nombre: string }[] = Array.isArray(datos) ? datos : datos.results;
+      if (!Array.isArray(calles)) throw new Error();
+      calle.replaceChildren(new Option(calles.length ? 'Elige la calle o el sector' : 'No hay calles registradas', ''));
+      for (const item of calles) calle.add(new Option(item.nombre, String(item.id)));
+      if (calles.some(item => String(item.id) === anterior)) calle.value = anterior;
+      callesDisponibles = calles.length > 0;
+      if (token) mensaje.textContent = callesDisponibles ? '' : 'Pide al administrador que registre las calles del barrio.';
+    } catch {
+      calle.replaceChildren(new Option('Calles no disponibles', ''));
+      if (token) {
+        mensaje.textContent = 'No se pudieron cargar las calles.';
+        reintentarCalles.hidden = false;
+      }
+    } finally {
+      guardar.disabled = !callesDisponibles;
+    }
+  }
+  login.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (entrar.disabled) return;
+    entrar.disabled = true;
+    mensaje.textContent = 'Iniciando sesión…';
+    const datos = new FormData(login);
+    try {
+      const respuesta = await pedir('token/', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: String(datos.get('username')).trim(), password: datos.get('password') }),
+      });
+      if (respuesta.status === 401) { mensaje.textContent = 'Usuario o contraseña incorrectos.'; return; }
+      if (!respuesta.ok) throw new Error();
+      const { access } = await respuesta.json();
+      if (typeof access !== 'string' || !access) throw new Error();
+      login.reset();
+      sesion(access);
+      mensaje.textContent = 'Cargando calles…';
+      await cargarCalles();
+      if (token) calle.focus();
+    } catch {
+      mensaje.textContent = 'No se pudo iniciar sesión. Revisa la conexión y vuelve a intentarlo.';
+    } finally {
+      entrar.disabled = false;
+    }
+  });
+  salir.addEventListener('click', () => {
+    sesion('');
+    form.reset();
+    mensaje.textContent = 'Cerraste sesión.';
+    (login.elements.namedItem('username') as HTMLInputElement).focus();
+  });
+  reintentarCalles.addEventListener('click', cargarCalles);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!token || !callesDisponibles || guardar.disabled) return;
+    const datos = new FormData(form);
+    const descripcion = String(datos.get('descripcion')).trim();
+    if (!descripcion) {
+      mensaje.textContent = 'Escribe qué observaste.';
+      (form.elements.namedItem('descripcion') as HTMLTextAreaElement).focus();
+      return;
+    }
+    guardar.disabled = salir.disabled = campos.disabled = true;
+    mensaje.textContent = 'Enviando reporte…';
+    try {
+      const respuesta = await pedir('reportes/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ calle_id: Number(datos.get('calle_id')), tipo: datos.get('tipo'), gravedad: Number(datos.get('gravedad')), descripcion }),
+      });
+      if (respuesta.status === 401) {
+        sesion('');
+        mensaje.textContent = 'Tu sesión venció. Inicia sesión otra vez; conservamos lo que escribiste.';
+        (login.elements.namedItem('username') as HTMLInputElement).focus();
+        return;
+      }
+      if (respuesta.status === 400) { mensaje.textContent = 'Revisa la calle, el tipo de problema y la descripción.'; return; }
+      if (!respuesta.ok) throw new Error();
+      mensaje.textContent = 'Reporte guardado como pendiente.';
+      form.reset();
+      buscar.value = '';
+      filtroEstado.value = '';
+      await cargar();
+    } catch {
+      mensaje.textContent = 'No pudimos confirmar el envío. Revisa la lista antes de volver a enviarlo.';
+    } finally {
+      guardar.disabled = !callesDisponibles;
+      salir.disabled = campos.disabled = false;
+    }
+  });
+
+  reintentar.addEventListener('click', cargar);
+  cargar();
+</script>

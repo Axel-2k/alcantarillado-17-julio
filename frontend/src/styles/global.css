@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@layer base {
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; }
+  .hero :focus-visible { outline-color: #99f6e4; }
+  button:not(:disabled) { cursor: pointer; }
+}
+@layer components {
+  .hero {
+    background: radial-gradient(ellipse at 96% 12%, #155e63 0%, transparent 48%), linear-gradient(140deg, #0b2037, #12354c 75%, #103f4d);
+  }
+  .step { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-200/15 text-xs font-bold text-teal-100; }
+}

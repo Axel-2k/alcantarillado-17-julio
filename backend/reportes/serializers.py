@@ -19,5 +19,18 @@ class ReporteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Reporte
         fields = "__all__"
-        # El estado lo cambia el presidente del barrio desde el admin, no el vecino
+        # Crear un reporte nunca permite fijar el estado.
         read_only_fields = ["estado", "creado"]
+
+
+class ReporteEstadoSerializer(serializers.ModelSerializer):
+    estado = serializers.ChoiceField(choices=Reporte.Estado.choices)
+    class Meta:
+        model = Reporte
+        fields = ("estado",)
+
+    def to_internal_value(self, data):
+        extras = set(data) - {"estado"} if hasattr(data, "keys") else set()
+        if extras:
+            raise serializers.ValidationError({"detalle": "Solo se puede modificar estado."})
+        return super().to_internal_value(data)

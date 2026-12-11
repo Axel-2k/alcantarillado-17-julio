@@ -13,6 +13,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+from django.core.management.utils import get_random_secret_key
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -29,12 +32,32 @@ if _env.exists():
             _clave, _valor = _linea.split("=", 1)
             os.environ.setdefault(_clave.strip(), _valor.strip())
 
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "solo-para-desarrollo-cambiar")
-
-# SECURITY WARNING: don't run with debug turned on in production!
+# Sin clave persistente, el servidor local genera una clave para este proceso.
+# En producción, no se permite una clave predeterminada ni corta.
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+_configured_key = os.environ.get("DJANGO_SECRET_KEY", "").strip()
+if len(_configured_key) < 32:
+    if not DEBUG:
+        raise ImproperlyConfigured("Configura una DJANGO_SECRET_KEY aleatoria de al menos 32 caracteres.")
+    _configured_key = get_random_secret_key()
+SECRET_KEY = _configured_key
 
-ALLOWED_HOSTS = []
+def env_list(name, default=""):
+    return [item.strip() for item in os.environ.get(name, default).split(",") if item.strip()]
+
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]" if DEBUG else "")
+CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
+if not DEBUG and not ALLOWED_HOSTS:
+    raise ImproperlyConfigured("Configura DJANGO_ALLOWED_HOSTS.")
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 86400
+    # Solo habilitar detrás de un proxy que sobrescriba X-Forwarded-Proto.
+    if os.environ.get("DJANGO_TRUST_PROXY") == "1":
+        SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 
 
 # Application definition
@@ -54,6 +77,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -85,12 +109,19 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+database_url = os.environ.get("DATABASE_URL")
+if database_url:
+    import dj_database_url
+    DATABASES = {"default": dj_database_url.parse(database_url, ssl_require=not DEBUG)}
+elif not DEBUG:
+    raise ImproperlyConfigured("Configura DATABASE_URL para guardar reportes de forma persistente.")
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
     }
-}
 
 
 # Password validation
@@ -127,7 +158,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # Email
@@ -140,7 +172,20 @@ MAILERS = {
 }
 
 # La página de Astro (puerto 4321) puede pedir datos a esta API
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:4321",
-    "http://127.0.0.1:4321",
-]
+CORS_ALLOWED_ORIGINS = env_list(
+    "DJANGO_CORS_ORIGINS",
+    "http://localhost:4321,http://127.0.0.1:4321" if DEBUG else "",
+)
+
+# Avisos internos de reportes: se escriben en consola, sin datos personales.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"reportes": {"format": "[%(levelname)s] %(message)s"}},
+    "handlers": {
+        "reportes_console": {"class": "logging.StreamHandler", "formatter": "reportes"},
+    },
+    "loggers": {
+        "reportes.eventos": {"handlers": ["reportes_console"], "level": "INFO", "propagate": False},
+    },
+}
