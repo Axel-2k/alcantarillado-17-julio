@@ -74,3 +74,11 @@ La lectura sigue siendo pública. Solo una cuenta autorizada puede cambiar el es
 - **Django:** configura `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CORS_ORIGINS` (el origen HTTPS exacto de la web) y `DATABASE_URL` de PostgreSQL. Configura `DJANGO_TRUST_PROXY=1` únicamente si el proveedor sobrescribe la cabecera HTTPS. No guardes valores reales en Git.
 - Con el entorno de producción configurado, ejecuta `python manage.py migrate` y `python manage.py collectstatic --noinput`. En un host WSGI, inicia con `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT` desde `backend`.
 - Registra las calles confirmadas y crea las cuentas en el panel. No cargues los datos de ejemplo en producción. Los reportes son públicos: pide descripciones sin datos personales y retira las que los contengan.
+
+## Fichas vecinales y fotografías
+
+Sin PUBLIC_API_URL, la versión compilada permite imprimir una ficha local con una foto. Al recargar se pierde la ficha. Para activar la recepción, instala las dependencias actualizadas del backend, configura la base de datos persistente y ejecuta python manage.py migrate. La migración incluye los sectores. No cargues datos_ejemplo en producción. Configura el origen permitido y PUBLIC_API_URL con la ruta HTTPS de la API terminada en /api y vuelve a compilar.
+
+POST /api/reportes/ acepta multipart/form-data con foto opcional (JPEG, PNG o WebP, hasta 5 MiB y 20 MP). El servidor la convierte a JPEG de hasta 1600 px sin EXIF en la base de datos. Solo el personal con permiso de consulta del reporte puede verla desde el administrador. La lista pública excluye las fotos. Eliminar el reporte elimina su foto de la base activa. Antes de abrir el registro, define responsables, retención y acceso a las copias de seguridad.
+
+Las dos ubicaciones de Boncha Café son referencias vecinales. Los cruces orientan al usuario y no delimitan el barrio.

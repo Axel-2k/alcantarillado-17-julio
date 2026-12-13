@@ -15,7 +15,7 @@ class CalleViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class ReporteViewSet(viewsets.ModelViewSet):
-    queryset = Reporte.objects.select_related("calle")
+    queryset = Reporte.objects.select_related("calle").defer("evidencia")
     serializer_class = ReporteSerializer
     authentication_classes = [JWTAuthentication]
     permission_classes = [PermisosReporte]

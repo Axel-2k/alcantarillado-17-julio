@@ -1,4 +1,5 @@
 ---
+import sectores from '../sectores.json';
 import '../styles/global.css';
 const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api' : '')).replace(/\/+$/, '');
 ---
@@ -13,37 +14,30 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
-    <header class="hero text-white">
-      <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-white/15 px-5 py-4 sm:px-8" aria-label="Principal">
-        <a href="/" class="flex items-center gap-3 font-bold"><img src="/gota.svg" width="34" height="34" alt="" /> 17 de Julio</a>
-        <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-200">
-          <a class="hover:text-white hover:underline" href="#reportes">Consultar reportes</a>
-          <a class="hover:text-white hover:underline" href="#registrar">Registrar</a>
-        </div>
-      </nav>
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-13 sm:px-8 md:grid-cols-[1.5fr_1fr] md:py-20">
-        <div>
-          <p class="text-xs font-semibold tracking-widest text-teal-200 uppercase">San Miguel de los Bancos · Pichincha</p>
-          <h1 class="mt-4 max-w-xl text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-6xl">¿Dónde se acumula el agua cuando llueve?</h1>
-          <p class="mt-5 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">Si el agua de lluvia se acumula en una calle del barrio 17 de Julio, reporta el punto y cuenta qué observaste.</p>
-          <a href="#registrar" class="mt-7 inline-flex min-h-11 items-center rounded-xl bg-teal-200 px-5 py-3 font-semibold text-slate-950 hover:bg-teal-100">Registrar un reporte <span aria-hidden="true" class="ml-3">↗</span></a>
-        </div>
-        <aside class="rounded-2xl border border-white/20 bg-slate-950/35 p-5 sm:p-7" aria-label="Cómo usar el sitio">
-          <p class="text-xs font-semibold tracking-widest text-teal-200 uppercase">Guía rápida</p>
-          <ol class="mt-4 space-y-4 text-sm leading-relaxed">
-            <li class="flex gap-3"><span class="step" aria-hidden="true">01</span><span><strong class="block text-white">Ubica el punto</strong><span class="text-slate-200">Elige la calle o el sector.</span></span></li>
-            <li class="flex gap-3"><span class="step" aria-hidden="true">02</span><span><strong class="block text-white">Describe lo que viste</strong><span class="text-slate-200">Indica dónde estaba el agua y si dificultaba el paso.</span></span></li>
-            <li class="flex gap-3"><span class="step" aria-hidden="true">03</span><span><strong class="block text-white">Consulta el estado</strong><span class="text-slate-200">El reporte empieza como pendiente.</span></span></li>
-          </ol>
-        </aside>
+    <header>
+      <nav aria-label="Principal"><a href="/" class="brand"><span>↓</span>17 de Julio</a><a href="#reportes">Reportes</a><a href="#registrar" class="pill">Reportar →</a></nav>
+      <div class="hero">
+        <div><small>San Miguel de los Bancos · Pichincha</small>
+        <h1>¿Dónde se <br/>acumula <em style="display:inline-block">el agua?</em></h1>
+        <p>Ayuda a identificar problemas de alcantarillado en el barrio 17 de Julio. Señala la calle y muestra cómo queda después de la lluvia.</p>
+        <a class="pill" href="#registrar">Crear reporte →</a><a href="#zonas" class="more">Ver calles ↓</a></div>
+        <img width="560" height="400" src="/barrio.svg" alt="Ilustración de una calle en pendiente con agua junto a la rejilla"/>
       </div>
     </header>
-    <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8 sm:py-12">
+    <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
+      <section id="zonas">
+        <div class="focusZone"><div><small>Punto de atención vecinal</small>
+        <h2>Bajada de Boncha Café</h2>
+        <p><strong>Av. 17 de Julio y Virgen del Cisne</strong> · <a class="underline" href="https://www.google.com/maps/search/?api=1&amp;query=17+de+Julio+y+Virgen+del+Cisne+San+Miguel+de+los+Bancos+Ecuador" target="_blank" rel="noopener">Buscar cruce en Maps</a></p><p>¿El agua baja por la calzada o se queda junto a una rejilla? Indica si ocurre al inicio, a mitad o al final de la pendiente. Con esas referencias se puede solicitar una inspección del drenaje.</p></div>
+        <a class="pill" href="#registrar" data-place={sectores[0]}>Reportar aquí →</a></div>
+        <details><summary>Calles y cruces de referencia</summary>
+        <p>Elige el punto más cercano. Las vías son referencias de la ciudad y los dos puntos de Boncha Café son referencias vecinales.</p>
+        {sectores.map(s=><a href="#registrar" data-place={s}>{s}</a>)}</details>
+      </section>
       <section id="registrar" class="mb-10 scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-api={API} aria-labelledby="titulo-registro">
         <p class="mb-2 text-xs font-bold tracking-widest text-teal-800 uppercase">Para vecinos</p>
         <h2 id="titulo-registro" class="text-2xl font-bold">Registrar un reporte</h2>
-        <p class="mt-1 text-slate-600">La lista se puede consultar sin cuenta. Para reportar, inicia sesión con una cuenta del proyecto.</p>
-        {!API && <p class="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-950">Vista previa: el servidor de reportes todavía no está conectado. Aquí no se guardarán datos.</p>}
+        <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'Inicia sesión con tu cuenta del proyecto para enviar el reporte.' : 'Modo local · Puedes preparar e imprimir tu ficha o guardarla como PDF. El servidor está desconectado. Nada se envía y los datos se borran al recargar.'}</p>
         <form id="inicio-sesion" class="mt-5" hidden={!API}>
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block font-medium">Usuario<input name="username" autocomplete="username" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal" /></label>
@@ -51,21 +45,29 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
           </div>
           <button type="submit" class="mt-4 rounded-lg bg-sky-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">Iniciar sesión</button>
         </form>
-        <form id="nuevo-reporte" class="mt-5" hidden>
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <form id="nuevo-reporte" class="mt-5" hidden={!!API}>
+          <div hidden={!API} class="mb-4 flex flex-wrap items-center justify-between gap-2">
             <p class="text-sm font-semibold text-sky-950">Sesión iniciada</p>
             <button id="cerrar-sesion" type="button" class="text-sm font-semibold text-sky-900 underline">Cerrar sesión</button>
           </div>
           <fieldset id="campos-reporte" class="grid gap-3 sm:grid-cols-2">
-            <label class="block font-medium sm:col-span-2">Calle o sector<select name="calle_id" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"><option value="">Cargando calles…</option></select></label>
-            <input type="hidden" name="tipo" value="inundacion" />
-            <label class="block font-medium sm:col-span-2">Gravedad<select name="gravedad" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal">
+            <label class="block font-medium sm:col-span-2">Calle o sector<select name="calle_id" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"><option value="">Elige una ubicación</option>{!API && sectores.map(s=><option value={s}>{s}</option>)}</select></label>
+            <label>Problema<select name="tipo"><option value="inundacion">Agua acumulada</option><option value="tapada">Alcantarilla tapada</option><option value="rota">Tapa rota o hundida</option><option value="olor">Malos olores</option></select></label>
+            <label class="block font-medium ">Gravedad<select name="gravedad" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal">
               <option value="1">Leve · se puede pasar</option><option value="2" selected>Media · dificulta el paso</option><option value="3">Grave · impide el paso</option>
             </select></label>
             <label class="block font-medium sm:col-span-2">¿Qué observaste?<textarea name="descripcion" maxlength="500" required rows="4" placeholder="Ej.: El agua se acumuló junto a la vereda luego de la lluvia." aria-describedby="privacidad-reporte" class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"></textarea></label>
+            <div class="sm:col-span-2 rounded-xl bg-emerald-50 p-4">
+              <label>Foto del lugar (opcional)<input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp"/></label>
+              <p class="text-sm">JPG, PNG o WebP · Hasta 5 MB y 20 MP. Evita caras y placas. La foto se incluye en tu PDF y, si envías el reporte, solo el personal autorizado podrá consultarla en el sistema.</p>
+              <button type="button" id="quitar" class="underline mt-2">Quitar foto</button>
+            </div>
           </fieldset>
+          <div id="ficha"></div>
+          <img id="previa" hidden alt="Fotografía del lugar" class="mt-4 rounded-xl max-h-80"/>
+          <button id="imprimir" type="button" class="pill mt-4">Imprimir / Guardar PDF</button>
           <p id="privacidad-reporte" class="mt-2 text-sm text-slate-600">La descripción aparece en la lista. No pongas nombres, teléfonos ni placas.</p>
-          <button id="guardar-reporte" type="submit" disabled class="mt-4 rounded-lg bg-sky-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">Enviar reporte</button>
+          <button id="guardar-reporte" hidden={!API} type="submit" disabled class="mt-4 rounded-lg bg-sky-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">Enviar reporte</button>
           <button id="reintentar-calles" type="button" hidden class="ml-2 text-sm font-semibold text-sky-900 underline">Volver a cargar calles</button>
         </form>
         <p id="estado-registro" role="status" aria-live="polite" class="mt-3 text-sm text-slate-700"></p>
@@ -207,6 +209,62 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   const form = document.querySelector<HTMLFormElement>('#nuevo-reporte')!;
   const campos = document.querySelector<HTMLFieldSetElement>('#campos-reporte')!;
   const calle = form.elements.namedItem('calle_id') as HTMLSelectElement;
+  const foto = document.querySelector<HTMLInputElement>('#foto')!;
+  const previa = document.querySelector<HTMLImageElement>('#previa')!;
+  const ficha = document.querySelector<HTMLElement>('#ficha')!;
+  const imprimir = document.querySelector<HTMLButtonElement>('#imprimir')!;
+  let lugar = '';
+  function elegirLugar() {
+    const opcion = Array.from(calle.options).find(o=>o.text === lugar);
+    if (opcion) calle.value = opcion.value;
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-place]').forEach(link=>{
+    link.onclick = () => { lugar = link.dataset.place!; elegirLugar(); };
+  });
+  function limpiarFoto() {
+    if (previa.src) URL.revokeObjectURL(previa.src);
+    previa.removeAttribute('src');
+    previa.hidden = true;
+    foto.value = '';
+    foto.setCustomValidity('');
+  }
+  form.addEventListener('reset', limpiarFoto);
+  document.querySelector('#quitar')!.addEventListener('click', limpiarFoto);
+  foto.onchange = async () => {
+    const file = foto.files?.[0];
+    if (previa.src) URL.revokeObjectURL(previa.src);
+    previa.hidden = true;
+    foto.setCustomValidity('');
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    previa.src = url;
+    foto.setCustomValidity('Espera mientras se verifica la foto.');
+    try {
+      if (file.size > 5242880 || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw Error();
+      await previa.decode();
+      if (previa.src !== url) return;
+      if (previa.naturalWidth * previa.naturalHeight > 20000000) throw Error();
+      foto.setCustomValidity('');
+      previa.hidden = false;
+    } catch {
+      if (previa.src !== url) return;
+      foto.setCustomValidity('Elige otra imagen JPG, PNG o WebP de hasta 5 MB y 20 megapíxeles.');
+      foto.reportValidity();
+    }
+  };
+  imprimir.onclick = () => {
+    if (!form.reportValidity()) return;
+    const valor = (name:string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0].text;
+    ficha.replaceChildren(
+      texto('h1','','Alcantarillado · Barrio 17 de Julio'),
+      texto('p','','San Miguel de los Bancos · Ficha vecinal del ' + new Date().toLocaleDateString('es-EC')),
+      texto('h2','',valor('calle_id')),
+      texto('p','',valor('tipo') + ' · ' + valor('gravedad')),
+      texto('p','',String(new FormData(form).get('descripcion'))),
+      texto('p','','Se solicita una inspección del drenaje en este punto. Esta ficha no constituye una solicitud ingresada al Municipio.')
+    );
+    window.print();
+  };
   const mensaje = document.querySelector<HTMLElement>('#estado-registro')!;
   const guardar = document.querySelector<HTMLButtonElement>('#guardar-reporte')!;
   const salir = document.querySelector<HTMLButtonElement>('#cerrar-sesion')!;
@@ -238,6 +296,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       calle.replaceChildren(new Option(calles.length ? 'Elige la calle o el sector' : 'No hay calles registradas', ''));
       for (const item of calles) calle.add(new Option(item.nombre, String(item.id)));
       if (calles.some(item => String(item.id) === anterior)) calle.value = anterior;
+      if (lugar) elegirLugar();
       callesDisponibles = calles.length > 0;
       if (token) mensaje.textContent = callesDisponibles ? '' : 'Pide al administrador que registre las calles del barrio.';
     } catch {
@@ -297,10 +356,12 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     guardar.disabled = salir.disabled = campos.disabled = true;
     mensaje.textContent = 'Enviando reporte…';
     try {
+      datos.set('descripcion', descripcion);
+      if (!foto.files?.length) datos.delete('foto');
       const respuesta = await pedir('reportes/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ calle_id: Number(datos.get('calle_id')), tipo: datos.get('tipo'), gravedad: Number(datos.get('gravedad')), descripcion }),
+        headers: { Authorization: 'Bearer ' + token },
+        body: datos,
       });
       if (respuesta.status === 401) {
         sesion('');
@@ -308,7 +369,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         (login.elements.namedItem('username') as HTMLInputElement).focus();
         return;
       }
-      if (respuesta.status === 400) { mensaje.textContent = 'Revisa la calle, el tipo de problema y la descripción.'; return; }
+      if (respuesta.status === 400) { mensaje.textContent = 'Revisa la ubicación, la descripción y el formato de la foto.'; return; }
       if (!respuesta.ok) throw new Error();
       mensaje.textContent = 'Reporte guardado como pendiente.';
       form.reset();

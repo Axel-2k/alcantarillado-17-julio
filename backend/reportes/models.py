@@ -39,6 +39,7 @@ class Reporte(models.Model):
     descripcion = models.TextField(max_length=500)
     estado = models.CharField(max_length=20, choices=Estado.choices, default=Estado.PENDIENTE)
     creado = models.DateTimeField(auto_now_add=True)
+    evidencia = models.BinaryField(null=True, editable=False)
 
     class Meta:
         ordering = ["-creado"]

@@ -7,6 +7,25 @@ from .models import Calle, Reporte
 
 
 class PermisosAPIPruebas(APITestCase):
+    def test_evidencia_privada(self):
+        from io import BytesIO
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        self.autenticar("vecino_prueba")
+        url = reverse("reporte-list")
+        def enviar(data):
+            return self.client.post(url, {**self.datos_reporte(), "foto": SimpleUploadedFile("foto.jpg", data)}, format="multipart")
+        self.assertEqual(enviar(b"error").status_code, 400)
+        buf = BytesIO()
+        Image.new("RGB", (32, 32)).save(buf, "PNG")
+        r = enviar(buf.getvalue())
+        self.assertEqual(r.status_code, 201, r.data)
+        self.assertTrue(Reporte.objects.get(pk=r.data["id"]).evidencia.startswith(b"\xff\xd8"))
+        self.client.credentials()
+        for field in ("foto", "evidencia"):
+            self.assertNotIn(field, r.data)
+            self.assertNotIn(field, self.client.get(reverse("reporte-detail", args=[r.data["id"]])).data)
+
     @classmethod
     def setUpTestData(cls):
         usuarios = get_user_model()

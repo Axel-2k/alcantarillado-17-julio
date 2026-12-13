@@ -10,6 +10,27 @@ class CalleSerializer(serializers.ModelSerializer):
 
 
 class ReporteSerializer(serializers.ModelSerializer):
+    foto = serializers.FileField(source="evidencia", write_only=True, required=False)
+
+    def validate_foto(self, archivo):
+        from io import BytesIO
+        from PIL import Image, ImageOps
+
+        if archivo.size > 5 * 1024**2:
+            raise serializers.ValidationError("Máximo 5 MB.")
+        try:
+            with Image.open(archivo, formats=["JPEG", "PNG", "WEBP"]) as imagen:
+                if imagen.width * imagen.height > 20000000:
+                    raise serializers.ValidationError("Máximo 20 megapíxeles.")
+                imagen.thumbnail((1600, 1600))
+                limpia = ImageOps.exif_transpose(imagen).convert("RGB")
+                limpia.info.clear()
+                salida = BytesIO()
+                limpia.save(salida, "JPEG", quality=82)
+                return salida.getvalue()
+        except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+            raise serializers.ValidationError("Foto inválida. Usa JPG, PNG o WebP.")
+
     calle = CalleSerializer(read_only=True)
     calle_id = serializers.PrimaryKeyRelatedField(source="calle", queryset=Calle.objects.all(), write_only=True)
     tipo_texto = serializers.CharField(source="get_tipo_display", read_only=True)
@@ -18,7 +39,7 @@ class ReporteSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Reporte
-        fields = "__all__"
+        exclude = ("evidencia",)
         # Crear un reporte nunca permite fijar el estado.
         read_only_fields = ["estado", "creado"]
 
