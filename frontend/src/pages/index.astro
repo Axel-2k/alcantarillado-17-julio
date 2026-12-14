@@ -10,6 +10,13 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      if (location.hostname === "alcantarillado-17-julio.vercel.app") {
+        const destino = new URL(location.href);
+        destino.hostname = "alcantarillado-en-alerta-smb.vercel.app";
+        location.replace(destino.href);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Documenta problemas de alcantarillado y drenaje en el cantón San Miguel de los Bancos. Prepara una ficha con ubicación, fecha y fotografía." />
     <link rel="icon" href="/gota.svg" type="image/svg+xml" />
