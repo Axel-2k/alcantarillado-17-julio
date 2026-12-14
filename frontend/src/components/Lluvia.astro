@@ -1,0 +1,65 @@
+<figure class="demo" aria-label="Simulación ilustrativa de lluvia sobre una calle en pendiente">
+  <div class="escena">
+    <img src="/barrio.svg" alt="El agua baja por la calle hacia la rejilla" width="560" height="400"/>
+    <svg viewBox="0 0 560 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="charco" x2="0" y2="1">
+          <stop stop-color="#4be3fb"/><stop offset="1" stop-color="#0062ae"/>
+        </linearGradient>
+      </defs>
+      <path class="corriente" d="M291 190Q505 224 349 256T172 338L116 410" fill="none" stroke="#93e6ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 35"/>
+      <g class="agua">
+        <path d="M-20 333Q46 308 122 314T270 307Q365 281 447 294T600 267V425H-20Z" fill="url(#charco)" opacity=".84" stroke="#b2faff" stroke-width="3"/>
+        {Array.from({length:22},(_,i)=><ellipse class="onda" cx={i*137%557} cy={333+i*41%67} rx="18" ry="3" fill="none" stroke="white" stroke-width="2" style={'animation-delay:-'+i*.31+'s'}/>)}
+      </g>
+      {Array.from({length:95},(_,i)=><path class="gota" stroke="#e5faff" stroke-width="2" stroke-linecap="round" d={'M'+(i*79%644)+' -24l-4 19'} style={'animation-delay:-'+i*.197+'s;animation-duration:'+(0.68+i%6*.07)+'s'}/>)}
+    </svg>
+    <span>Simulación</span>
+    <button id="pausa" type="button">Pausar</button>
+  </div>
+  <figcaption><button type="button" aria-pressed="false">Sin lluvia</button><button type="button" aria-pressed="false">Llovizna</button><button type="button" aria-pressed="true">Lluvia fuerte</button></figcaption>
+</figure>
+<script>
+ const demo=document.querySelector<HTMLElement>('.demo')!;
+ const pausa=demo.querySelector<HTMLButtonElement>('#pausa')!;
+ const controles=demo.querySelectorAll<HTMLButtonElement>('figcaption button');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ function parar(v:boolean){
+   demo.classList.toggle('quieta',v);
+   pausa.textContent=v?'Reproducir':'Pausar';
+ }
+ parar(reduce.matches);
+ reduce.addEventListener('change',()=>parar(reduce.matches));
+ pausa.onclick=()=>parar(!demo.classList.contains('quieta'));
+ controles.forEach((btn,i)=>btn.addEventListener('click',()=>{
+   controles.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   demo.dataset.nivel=String(i);
+   pausa.hidden=i===0;
+ }));
+</script>
+<style>
+.demo{width:48%}
+.escena{position:relative;border-radius:7%/10%;overflow:hidden;background:#255676}
+.escena img{width:100%;max-height:none;margin:0;transition:filter .6s;filter:brightness(.76) saturate(.8)}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.escena span,.escena button{position:absolute;top:5%;background:#073e33;color:white;font-size:13px;border-radius:22px;padding:8px 14px;left:4%}
+.escena button{left:auto;right:4%;background:white;color:#073e33;font-weight:bold}
+figcaption{display:flex;background:#eef6f0;padding:4px;border-radius:30px;margin-top:12px}
+figcaption button{flex:1;font-size:clamp(12px,2vw,15px);padding:9px 0;border-radius:24px;font-weight:bold}
+[aria-pressed=true]{background:#075440;color:white}
+.gota{animation:caer .9s linear infinite}
+.onda{transform-box:fill-box;transform-origin:center;animation:pulso 1.7s infinite}
+.corriente{animation:bajar 1.2s linear infinite}
+.agua{animation:subir 10s ease-in-out infinite alternate;transition:translate 1.4s}
+.quieta *{animation-play-state:paused!important}
+[data-nivel="0"] svg{opacity:0}
+[data-nivel="0"] img{filter:none}
+[data-nivel="1"] .agua{translate:0 65px}
+[data-nivel="1"] .gota:nth-child(3n),[data-nivel="1"] .gota:nth-child(3n + 1){opacity:0}
+@keyframes caer{to{transform:translate(-92px,440px)}}
+@keyframes bajar{to{stroke-dashoffset:-196}}
+@keyframes subir{from{transform:translateY(73px)}to{transform:translateY(-12px)}}
+@keyframes pulso{from{transform:scale(.1)}to{transform:scale(1.4);opacity:0}}
+@media(max-width:760px){.demo{width:100%;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.agua{transition:none;animation-delay:-8s}}
+</style>

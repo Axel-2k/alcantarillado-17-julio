@@ -1,4 +1,6 @@
 ---
+import Lluvia from '../components/Lluvia.astro';
+import Archivo from '../components/Archivo.astro';
 import sectores from '../sectores.json';
 import '../styles/global.css';
 const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api' : '')).replace(/\/+$/, '');
@@ -21,7 +23,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         <h1>¿Dónde se <br/>acumula <em style="display:inline-block">el agua?</em></h1>
         <p>Ayuda a identificar problemas de alcantarillado en el barrio 17 de Julio. Señala la calle y muestra cómo queda después de la lluvia.</p>
         <a class="pill" href="#registrar">Crear reporte →</a><a href="#zonas" class="more">Ver calles ↓</a></div>
-        <img width="560" height="400" src="/barrio.svg" alt="Ilustración de una calle en pendiente con agua junto a la rejilla"/>
+        <Lluvia/>
       </div>
     </header>
     <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
@@ -33,6 +35,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         <details><summary>Calles y cruces de referencia</summary>
         <p>Elige el punto más cercano. Las vías son referencias de la ciudad y los dos puntos de Boncha Café son referencias vecinales.</p>
         {sectores.map(s=><a href="#registrar" data-place={s}>{s}</a>)}</details>
+        <a href="#historia" class="block mb-7 font-bold text-sky-900 underline">Ver antecedentes y fotos del cantón ↓</a>
       </section>
       <section id="registrar" class="mb-10 scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-api={API} aria-labelledby="titulo-registro">
         <p class="mb-2 text-xs font-bold tracking-widest text-teal-800 uppercase">Para vecinos</p>
@@ -56,6 +59,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
             <label class="block font-medium ">Gravedad<select name="gravedad" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal">
               <option value="1">Leve · se puede pasar</option><option value="2" selected>Media · dificulta el paso</option><option value="3">Grave · impide el paso</option>
             </select></label>
+            <label class="sm:col-span-2">¿Cuándo ocurrió? (opcional)<input type="date" id="fecha-hecho"/></label>
             <label class="block font-medium sm:col-span-2">¿Qué observaste?<textarea name="descripcion" maxlength="500" required rows="4" placeholder="Ej.: El agua se acumuló junto a la vereda luego de la lluvia." aria-describedby="privacidad-reporte" class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"></textarea></label>
             <div class="sm:col-span-2 rounded-xl bg-emerald-50 p-4">
               <label>Foto del lugar (opcional)<input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp"/></label>
@@ -99,6 +103,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <ul id="lista" class="mt-5 grid gap-4 md:grid-cols-2" aria-label="Lista de reportes" aria-busy="true"></ul>
       <noscript><p class="mt-5 text-slate-700">Activa JavaScript para consultar los reportes.</p></noscript>
       </section>
+      <Archivo/>
     </main>
 
     <footer class="border-t border-slate-200">
@@ -209,6 +214,9 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   const form = document.querySelector<HTMLFormElement>('#nuevo-reporte')!;
   const campos = document.querySelector<HTMLFieldSetElement>('#campos-reporte')!;
   const calle = form.elements.namedItem('calle_id') as HTMLSelectElement;
+  const fecha = document.querySelector<HTMLInputElement>('#fecha-hecho')!;
+  fecha.max = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Guayaquil'}).format(new Date());
+  const detalle = () => (fecha.value ? 'Fecha del incidente · ' + fecha.value.split('-').reverse().join('/') + '\n' : '') + String(new FormData(form).get('descripcion')).trim();
   const foto = document.querySelector<HTMLInputElement>('#foto')!;
   const previa = document.querySelector<HTMLImageElement>('#previa')!;
   const ficha = document.querySelector<HTMLElement>('#ficha')!;
@@ -260,7 +268,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       texto('p','','San Miguel de los Bancos · Ficha vecinal del ' + new Date().toLocaleDateString('es-EC')),
       texto('h2','',valor('calle_id')),
       texto('p','',valor('tipo') + ' · ' + valor('gravedad')),
-      texto('p','',String(new FormData(form).get('descripcion'))),
+      texto('p','',detalle()),
       texto('p','','Se solicita una inspección del drenaje en este punto. Esta ficha no constituye una solicitud ingresada al Municipio.')
     );
     window.print();
@@ -356,7 +364,8 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     guardar.disabled = salir.disabled = campos.disabled = true;
     mensaje.textContent = 'Enviando reporte…';
     try {
-      datos.set('descripcion', descripcion);
+      if (detalle().length > 500) { mensaje.textContent = 'Acorta la descripción para incluir la fecha (máximo 500 caracteres en total).'; return; }
+      datos.set('descripcion', detalle());
       if (!foto.files?.length) datos.delete('foto');
       const respuesta = await pedir('reportes/', {
         method: 'POST',
