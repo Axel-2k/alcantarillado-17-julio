@@ -1,0 +1,45 @@
+---
+const casos = [
+ {zona:'San Bernabé',fecha:'2 oct 2026', titulo:'Dos vías con daños en la calzada',texto:'Colapsaron alcantarillas en la vía a El Salazar (km 19,8) y en el tramo La Mina–Playas del Río Blanco (km 3,7). La Prefectura inició trabajos para reponer las tuberías.',fuente:'Radio Pichincha',url:'https://www.radiopichincha.com/prefectura-de-pichincha-atiende-emergencias-viales-por-las-lluvias/'},
+ {zona:'San Pedro',fecha:'2 oct 2026',titulo:'Desbordamiento en el puente badén',texto:'En el km 6 de la vía San Pedro–Unión Provincial, vecinos y trabajadores de la Prefectura ayudaron a limpiar la tubería para que volviera a pasar el agua.',fuente:'Ecuavisa',url:'https://www.ecuavisa.com/ecuador/fuertes-lluvias-pichincha-prefectura-interviene-tres-vias-afectadas-20261002-0071.html'},
+ {zona:'Mindo',fecha:'20 feb 2022',titulo:'Agua en tres patios y un puente',texto:'Los ríos Canchupí, Sagambi y Mindo se desbordaron. Gestión de Riesgos registró agua en los patios de tres viviendas y escombros en un puente, sin daños en su estructura.',fuente:'Gestión de Riesgos · PDF',url:'https://www.gestionderiesgos.gob.ec/wp-content/uploads/2022/03/Informe-037-Epoca-Lluviosa_01enero-15032022.pdf#page=15'},
+ {zona:'Mindo',fecha:'Mar 2013',titulo:'Evacuaciones en la parte baja de Mindo',texto:'La crecida afectó especialmente a La Magdalena. El COE cantonal contabilizó 16 familias afectadas en la parroquia. Algunas se alojaron en el Infocentro y otras en casas de acogida.',fuente:'El Universo',url:'https://www.eluniverso.com/2013/03/26/1/1447/son-16-familias-evacuadas-crecida-rio-mindo.html'}
+];
+---
+<section id="afectaciones">
+ <small>San Miguel de los Bancos · Archivo cantonal</small>
+ <h2>¿Dónde afectaron las lluvias?</h2>
+ <p>Estos casos muestran daños en viviendas, puentes y vías. Los registros disponibles no permiten ordenar los sectores por gravedad ni reflejan el estado actual de las calles.</p>
+ <div class="filtros" role="group" aria-label="Filtrar casos por sector">
+ {['Todos','San Bernabé','San Pedro','Mindo'].map((nombre,i)=><button type="button" aria-pressed={i===0}>{nombre}</button>)}
+ </div>
+ <div class="casos" aria-live="polite">
+ {casos.map(c=><article data-sector={c.zona}>
+  <div><b>{c.zona}</b><span>{c.fecha}</span></div>
+  <h3>{c.titulo}</h3><p>{c.texto}</p>
+  <a href={c.url} target="_blank" rel="noopener">Leer en {c.fuente} →</a>
+ </article>)}
+ </div>
+</section>
+<script>
+ const filtros=document.querySelectorAll<HTMLButtonElement>('#afectaciones button');
+ filtros.forEach((btn,i)=>btn.onclick=()=>{
+   filtros.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   document.querySelectorAll<HTMLElement>('[data-sector]').forEach(el=>el.hidden=i!==0 && el.dataset.sector!==btn.textContent);
+ });
+</script>
+<style>
+section{margin-bottom:40px}
+p{max-width:720px;line-height:1.55;color:#38564e}
+.filtros{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+button{border-radius:30px;border:1px solid #b4cfc4;padding:10px 18px;font-weight:600}
+button[aria-pressed=true]{background:#075440;color:white}
+.casos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+article{display:flex;flex-direction:column;background:white;border:1px solid #d6e6df;border-radius:20px;padding:24px}
+article div{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+b{background:#ffefac;border-radius:20px;padding:4px 12px}
+h3{font-size:22px;letter-spacing:-.6px;font-weight:700;margin:14px 0 6px;line-height:1.2}
+a{margin-top:auto;padding-top:18px;font-weight:600;color:#095b85}
+a:hover{text-decoration:underline}
+@media(max-width:700px){.casos{grid-template-columns:1fr}button{padding:10px 11px;font-size:14px}article{padding:20px}}
+</style>

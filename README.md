@@ -81,4 +81,4 @@ Sin PUBLIC_API_URL, la versión compilada permite imprimir una ficha local con u
 
 POST /api/reportes/ acepta multipart/form-data con foto opcional (JPEG, PNG o WebP, hasta 5 MiB y 20 MP). El servidor la convierte a JPEG de hasta 1600 px sin EXIF en la base de datos. Solo el personal con permiso de consulta del reporte puede verla desde el administrador. La lista pública excluye las fotos. Eliminar el reporte elimina su foto de la base activa. Antes de abrir el registro, define responsables, retención y acceso a las copias de seguridad.
 
-Las dos ubicaciones de Boncha Café son referencias vecinales. Los cruces orientan al usuario y no delimitan el barrio.
+Los cruces orientan al usuario y no delimitan el barrio.

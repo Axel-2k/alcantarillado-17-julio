@@ -1,4 +1,5 @@
 ---
+import Sectores from '../components/Sectores.astro';
 import Lluvia from '../components/Lluvia.astro';
 import Archivo from '../components/Archivo.astro';
 import sectores from '../sectores.json';
@@ -22,21 +23,22 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         <div><small>San Miguel de los Bancos · Pichincha</small>
         <h1>¿Dónde se <br/>acumula <em style="display:inline-block">el agua?</em></h1>
         <p>Ayuda a identificar problemas de alcantarillado en el barrio 17 de Julio. Señala la calle y muestra cómo queda después de la lluvia.</p>
-        <a class="pill" href="#registrar">Crear reporte →</a><a href="#zonas" class="more">Ver calles ↓</a></div>
+        <a class="pill" href="#registrar">Crear reporte →</a><a href="#zonas" class="more">Explorar ↓</a></div>
         <Lluvia/>
       </div>
     </header>
     <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
       <section id="zonas">
-        <div class="focusZone"><div><small>Punto de atención vecinal</small>
-        <h2>Bajada de Boncha Café</h2>
-        <p><strong>Av. 17 de Julio y Virgen del Cisne</strong> · <a class="underline" href="https://www.google.com/maps/search/?api=1&amp;query=17+de+Julio+y+Virgen+del+Cisne+San+Miguel+de+los+Bancos+Ecuador" target="_blank" rel="noopener">Buscar cruce en Maps</a></p><p>¿El agua baja por la calzada o se queda junto a una rejilla? Indica si ocurre al inicio, a mitad o al final de la pendiente. Con esas referencias se puede solicitar una inspección del drenaje.</p></div>
-        <a class="pill" href="#registrar" data-place={sectores[0]}>Reportar aquí →</a></div>
-        <details><summary>Calles y cruces de referencia</summary>
-        <p>Elige el punto más cercano. Las vías son referencias de la ciudad y los dos puntos de Boncha Café son referencias vecinales.</p>
+        <div class="focusZone"><div><small>Guía del cantón</small>
+        <h2>Las lluvias en nuestra comunidad</h2>
+        <p>Explora los puntos afectados, las fotos de archivo y los relatos de quienes vivieron las inundaciones.</p></div>
+        <div class="atajos"><a href="#afectaciones">Sectores</a><a href="#fotos">Fotos</a><a href="#voces">Testimonios</a><a href="#historia">Antecedentes</a></div></div>
+        <details><summary>Avenida 17 de Julio y calles cercanas</summary>
+        <p>Elige un cruce para preparar tu reporte o consulta el mapa de la avenida.</p>
+        <a class="bg-white" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+17+de+Julio+San+Miguel+de+los+Bancos+Pichincha+Ecuador" target="_blank" rel="noopener">Ver avenida en Google Maps →</a>
         {sectores.map(s=><a href="#registrar" data-place={s}>{s}</a>)}</details>
-        <a href="#historia" class="block mb-7 font-bold text-sky-900 underline">Ver antecedentes y fotos del cantón ↓</a>
       </section>
+      <Sectores/>
       <section id="registrar" class="mb-10 scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-api={API} aria-labelledby="titulo-registro">
         <p class="mb-2 text-xs font-bold tracking-widest text-teal-800 uppercase">Para vecinos</p>
         <h2 id="titulo-registro" class="text-2xl font-bold">Registrar un reporte</h2>

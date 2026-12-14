@@ -55,3 +55,7 @@ fieldset{min-width:0}
  #ficha p{margin:12pt 0}
  #previa{max-height:95mm;max-width:100%;object-fit:contain}
 }
+.atajos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.atajos a{background:white;padding:12px 18px;border-radius:24px;font-weight:bold;text-align:center}
+.atajos a:first-child,.atajos a:hover{color:white;background:#075440}
+@media(max-width:760px){.atajos{width:100%}.atajos a{font-size:14px;padding:12px 4px}}
