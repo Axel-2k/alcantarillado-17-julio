@@ -2,7 +2,7 @@ from django.db import models
 
 
 class Calle(models.Model):
-    """Calle o sector del barrio 17 de Julio."""
+    """Calle o sector del cantón San Miguel de los Bancos."""
 
     nombre = models.CharField(max_length=100, unique=True)
     referencia = models.CharField(max_length=150, blank=True, help_text="Ej.: junto a la tienda, esquina de la escuela")

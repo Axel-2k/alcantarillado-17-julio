@@ -11,18 +11,18 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Registra y consulta puntos donde se acumula agua de lluvia en el barrio 17 de Julio, San Miguel de los Bancos." />
+    <meta name="description" content="Documenta problemas de alcantarillado y drenaje en el cantón San Miguel de los Bancos. Prepara una ficha con ubicación, fecha y fotografía." />
     <link rel="icon" href="/gota.svg" type="image/svg+xml" />
-    <title>Alcantarillado 17 de Julio · Reportes del barrio</title>
+    <title>Alcantarillado en alerta · San Miguel de los Bancos</title>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
     <header>
-      <nav aria-label="Principal"><a href="/" class="brand"><span>↓</span>17 de Julio</a><a href="#reportes">Reportes</a><a href="#registrar" class="pill">Reportar →</a></nav>
+      <nav aria-label="Principal"><a href="/" class="brand"><span aria-hidden="true">↓</span>Alcantarillado en alerta</a><a href="#reportes">Reportes</a><a href="#registrar" class="pill">Reportar →</a></nav>
       <div class="hero">
         <div><small>San Miguel de los Bancos · Pichincha</small>
-        <h1>¿Dónde se <br/>acumula <em style="display:inline-block">el agua?</em></h1>
-        <p>Ayuda a identificar problemas de alcantarillado en el barrio 17 de Julio. Señala la calle y muestra cómo queda después de la lluvia.</p>
+        <h1>Alcantarillado <br/><em>en alerta</em></h1>
+        <p>¿Hay una rejilla tapada, una tapa rota o agua acumulada en tu sector? Ubica el problema y prepara una ficha con foto para solicitar una revisión.</p>
         <a class="pill" href="#registrar">Crear reporte →</a><a href="#zonas" class="more">Explorar ↓</a></div>
         <Lluvia/>
       </div>
@@ -30,12 +30,12 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
       <section id="zonas">
         <div class="focusZone"><div><small>Guía del cantón</small>
-        <h2>Las lluvias en nuestra comunidad</h2>
-        <p>Explora los puntos afectados, las fotos de archivo y los relatos de quienes vivieron las inundaciones.</p></div>
-        <div class="atajos"><a href="#afectaciones">Sectores</a><a href="#fotos">Fotos</a><a href="#voces">Testimonios</a><a href="#historia">Antecedentes</a></div></div>
-        <details><summary>Avenida 17 de Julio y calles cercanas</summary>
-        <p>Elige un cruce para preparar tu reporte o consulta el mapa de la avenida.</p>
-        <a class="bg-white" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+17+de+Julio+San+Miguel+de+los+Bancos+Pichincha+Ecuador" target="_blank" rel="noopener">Ver avenida en Google Maps →</a>
+        <h2>El drenaje en el cantón</h2>
+        <p>Consulta los antecedentes de la red urbana y los daños en alcantarillas que conducen el agua bajo las vías rurales.</p></div>
+        <div class="atajos"><a href="#afectaciones">Sectores</a><a href="#fotos">Fotos</a><a href="#guia">Guía vecinal</a><a href="#historia">Antecedentes</a></div></div>
+        <details><summary>Sectores y calles del cantón</summary>
+        <p>Elige un sector o un cruce. Si el lugar no aparece, selecciona «Otro punto del cantón» e indica una referencia.</p>
+        <a class="bg-white" href="https://www.google.com/maps/search/?api=1&amp;query=Canton+San+Miguel+de+los+Bancos+Pichincha+Ecuador" target="_blank" rel="noopener">Ver cantón en Google Maps →</a>
         {sectores.map(s=><a href="#registrar" data-place={s}>{s}</a>)}</details>
       </section>
       <Sectores/>
@@ -56,7 +56,8 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
             <button id="cerrar-sesion" type="button" class="text-sm font-semibold text-sky-900 underline">Cerrar sesión</button>
           </div>
           <fieldset id="campos-reporte" class="grid gap-3 sm:grid-cols-2">
-            <label class="block font-medium sm:col-span-2">Calle o sector<select name="calle_id" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"><option value="">Elige una ubicación</option>{!API && sectores.map(s=><option value={s}>{s}</option>)}</select></label>
+            <label class="block font-medium sm:col-span-2">Calle, recinto o sector<select name="calle_id" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"><option value="">Elige una ubicación</option>{!API && sectores.map(s=><option value={s}>{s}</option>)}</select></label>
+            <label class="sm:col-span-2">Referencia del lugar<input id="referencia" maxlength="105" pattern=".*\S.*" placeholder="Ej.: junto al parque, frente al puente o en el km 6"/></label>
             <label>Problema<select name="tipo"><option value="inundacion">Agua acumulada</option><option value="tapada">Alcantarilla tapada</option><option value="rota">Tapa rota o hundida</option><option value="olor">Malos olores</option></select></label>
             <label class="block font-medium ">Gravedad<select name="gravedad" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal">
               <option value="1">Leve · se puede pasar</option><option value="2" selected>Media · dificulta el paso</option><option value="3">Grave · impide el paso</option>
@@ -83,13 +84,13 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 id="titulo-reportes" class="text-2xl font-bold">Reportes de los vecinos</h2>
-          <p class="mt-1 text-sm text-slate-600">Consulta los reportes registrados para el barrio.</p>
+          <p class="mt-1 text-sm text-slate-600">Consulta los reportes registrados para el cantón.</p>
         </div>
         <p id="total" aria-live="polite" class="rounded-full bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-950" hidden></p>
       </div>
       <div id="filtros" class="mt-4 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_13rem]" hidden>
         <label class="text-sm font-semibold">Buscar por calle o descripción
-          <input id="buscar" type="search" placeholder="Ej.: entrada del barrio" class="mt-1 block w-full rounded-lg border border-slate-400 px-3 py-2 font-normal" />
+          <input id="buscar" type="search" placeholder="Ej.: entrada a Mindo" class="mt-1 block w-full rounded-lg border border-slate-400 px-3 py-2 font-normal" />
         </label>
         <label class="text-sm font-semibold">Estado
           <select id="filtro-estado" class="mt-1 block w-full rounded-lg border border-slate-400 bg-white px-3 py-2 font-normal">
@@ -110,7 +111,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
 
     <footer class="border-t border-slate-200">
       <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-6 py-6 text-sm text-slate-500">
-        <span>Proyecto de grado · Barrio 17 de Julio</span>
+        <span>Proyecto de grado · Cantón San Miguel de los Bancos</span>
         <span>No es un canal oficial de atención municipal.</span>
       </div>
     </footer>
@@ -218,7 +219,14 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   const calle = form.elements.namedItem('calle_id') as HTMLSelectElement;
   const fecha = document.querySelector<HTMLInputElement>('#fecha-hecho')!;
   fecha.max = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Guayaquil'}).format(new Date());
-  const detalle = () => (fecha.value ? 'Fecha del incidente · ' + fecha.value.split('-').reverse().join('/') + '\n' : '') + String(new FormData(form).get('descripcion')).trim();
+  const referencia = document.querySelector<HTMLInputElement>('#referencia')!;
+  function actualizarReferencia(){
+    referencia.required = calle.selectedOptions[0]?.text === 'Otro punto del cantón';
+    referencia.placeholder = referencia.required ? 'Indica el sector y una referencia (obligatorio)' : 'Ej.: junto al parque, frente al puente o en el km 6';
+  }
+  calle.addEventListener('change', actualizarReferencia);
+  form.addEventListener('reset',()=>setTimeout(actualizarReferencia,0));
+  const detalle = () => (referencia.value.trim() ? 'Ubicación · ' + referencia.value.trim() + '\n' : '') + (fecha.value ? 'Fecha del incidente · ' + fecha.value.split('-').reverse().join('/') + '\n' : '') + (form.elements.namedItem('descripcion') as HTMLTextAreaElement).value.trim();
   const foto = document.querySelector<HTMLInputElement>('#foto')!;
   const previa = document.querySelector<HTMLImageElement>('#previa')!;
   const ficha = document.querySelector<HTMLElement>('#ficha')!;
@@ -227,6 +235,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   function elegirLugar() {
     const opcion = Array.from(calle.options).find(o=>o.text === lugar);
     if (opcion) calle.value = opcion.value;
+    actualizarReferencia();
   }
   document.querySelectorAll<HTMLAnchorElement>('[data-place]').forEach(link=>{
     link.onclick = () => { lugar = link.dataset.place!; elegirLugar(); };
@@ -266,7 +275,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     if (!form.reportValidity()) return;
     const valor = (name:string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0].text;
     ficha.replaceChildren(
-      texto('h1','','Alcantarillado · Barrio 17 de Julio'),
+      texto('h1','','Alcantarillado en alerta'),
       texto('p','','San Miguel de los Bancos · Ficha vecinal del ' + new Date().toLocaleDateString('es-EC')),
       texto('h2','',valor('calle_id')),
       texto('p','',valor('tipo') + ' · ' + valor('gravedad')),
@@ -308,7 +317,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       if (calles.some(item => String(item.id) === anterior)) calle.value = anterior;
       if (lugar) elegirLugar();
       callesDisponibles = calles.length > 0;
-      if (token) mensaje.textContent = callesDisponibles ? '' : 'Pide al administrador que registre las calles del barrio.';
+      if (token) mensaje.textContent = callesDisponibles ? '' : 'Pide al administrador que registre los sectores del cantón.';
     } catch {
       calle.replaceChildren(new Option('Calles no disponibles', ''));
       if (token) {
@@ -366,7 +375,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     guardar.disabled = salir.disabled = campos.disabled = true;
     mensaje.textContent = 'Enviando reporte…';
     try {
-      if (detalle().length > 500) { mensaje.textContent = 'Acorta la descripción para incluir la fecha (máximo 500 caracteres en total).'; return; }
+      if (detalle().length > 500) { mensaje.textContent = 'Acorta la descripción para incluir la referencia y la fecha (máximo 500 caracteres en total).'; return; }
       datos.set('descripcion', detalle());
       if (!foto.files?.length) datos.delete('foto');
       const respuesta = await pedir('reportes/', {

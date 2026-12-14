@@ -1,8 +1,8 @@
-# Alcantarillado 17 de Julio
+# Alcantarillado en alerta
 
 Proyecto de grado · Axcelle Velásquez · Tercero BTI · U. E. Fiscomisional Bernabé de Larraúl «Fe y Alegría»
 
-Página web para que los vecinos del barrio 17 de Julio (San Miguel de los Bancos) registren los puntos donde el agua de lluvia se acumula en la calle. Los reportes ayudan a ubicar los sectores que requieren revisión.
+Página web para que los vecinos del cantón San Miguel de los Bancos registren los puntos donde el agua de lluvia se acumula en la calle. Los reportes ayudan a ubicar los sectores que requieren revisión.
 
 **Estado:** prototipo local con consulta pública y formulario para vecinos con cuenta.
 

@@ -1,17 +1,17 @@
 ---
 const casos = [
  {zona:'San Bernabé',fecha:'2 oct 2026', titulo:'Dos vías con daños en la calzada',texto:'Colapsaron alcantarillas en la vía a El Salazar (km 19,8) y en el tramo La Mina–Playas del Río Blanco (km 3,7). La Prefectura inició trabajos para reponer las tuberías.',fuente:'Radio Pichincha',url:'https://www.radiopichincha.com/prefectura-de-pichincha-atiende-emergencias-viales-por-las-lluvias/'},
- {zona:'San Pedro',fecha:'2 oct 2026',titulo:'Desbordamiento en el puente badén',texto:'En el km 6 de la vía San Pedro–Unión Provincial, vecinos y trabajadores de la Prefectura ayudaron a limpiar la tubería para que volviera a pasar el agua.',fuente:'Ecuavisa',url:'https://www.ecuavisa.com/ecuador/fuertes-lluvias-pichincha-prefectura-interviene-tres-vias-afectadas-20261002-0071.html'},
- {zona:'Mindo',fecha:'20 feb 2022',titulo:'Agua en tres patios y un puente',texto:'Los ríos Canchupí, Sagambi y Mindo se desbordaron. Gestión de Riesgos registró agua en los patios de tres viviendas y escombros en un puente, sin daños en su estructura.',fuente:'Gestión de Riesgos · PDF',url:'https://www.gestionderiesgos.gob.ec/wp-content/uploads/2022/03/Informe-037-Epoca-Lluviosa_01enero-15032022.pdf#page=15'},
- {zona:'Mindo',fecha:'Mar 2013',titulo:'Evacuaciones en la parte baja de Mindo',texto:'La crecida afectó especialmente a La Magdalena. El COE cantonal contabilizó 16 familias afectadas en la parroquia. Algunas se alojaron en el Infocentro y otras en casas de acogida.',fuente:'El Universo',url:'https://www.eluniverso.com/2013/03/26/1/1447/son-16-familias-evacuadas-crecida-rio-mindo.html'}
+ {zona:'San Pedro',fecha:'2 oct 2026',titulo:'Limpieza de la tubería del puente badén',texto:'En el km 6 de la vía San Pedro–Unión Provincial, vecinos y trabajadores de la Prefectura ayudaron a limpiar la tubería para que volviera a pasar el agua.',fuente:'Ecuavisa',url:'https://www.ecuavisa.com/ecuador/fuertes-lluvias-pichincha-prefectura-interviene-tres-vias-afectadas-20261002-0071.html'},
+ {zona:'Mindo',fecha:'2008 · Estudio',titulo:'Alcantarillado sanitario y pluvial',texto:'Un estudio de la PUCE identificó limitaciones en la red combinada que existía entonces en Mindo y propuso un diseño para aguas servidas y de lluvia. Es un diagnóstico histórico.',fuente:'PUCE',url:'https://repositorio.puce.edu.ec/items/59818f84-40fa-4d4d-a5b4-a5bb4f3e975b'},
+ {zona:'Cabecera cantonal',fecha:'2012 · Antecedente',titulo:'Redes de alcantarillado aisladas',texto:'El plan municipal recoge una evaluación de la ciudad de San Miguel de los Bancos. Describe varios tramos independientes que descargaban hacia esteros cercanos.',fuente:'Plan municipal · PDF',url:'https://gadmsmb.gob.ec/images/Ley_Transparencia/LEY%20DE%20TRANSPARENCIA/2015/PDyOT__2015_2025.pdf'}
 ];
 ---
 <section id="afectaciones">
  <small>San Miguel de los Bancos · Archivo cantonal</small>
- <h2>¿Dónde afectaron las lluvias?</h2>
- <p>Estos casos muestran daños en viviendas, puentes y vías. Los registros disponibles no permiten ordenar los sectores por gravedad ni reflejan el estado actual de las calles.</p>
+ <h2>Alcantarillado y drenaje por sector</h2>
+ <p>Cada ficha indica la fecha y la fuente. Los estudios y las noticias describen lo que ocurría en ese momento. Consulta el sector que te interesa.</p>
  <div class="filtros" role="group" aria-label="Filtrar casos por sector">
- {['Todos','San Bernabé','San Pedro','Mindo'].map((nombre,i)=><button type="button" aria-pressed={i===0}>{nombre}</button>)}
+ {['Todos','Cabecera cantonal','Mindo','San Bernabé','San Pedro'].map((nombre,i)=><button type="button" aria-pressed={i===0}>{nombre}</button>)}
  </div>
  <div class="casos" aria-live="polite">
  {casos.map(c=><article data-sector={c.zona}>
