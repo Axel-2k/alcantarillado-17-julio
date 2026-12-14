@@ -13,15 +13,18 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Documenta problemas de alcantarillado y drenaje en el cantón San Miguel de los Bancos. Prepara una ficha con ubicación, fecha y fotografía." />
     <link rel="icon" href="/gota.svg" type="image/svg+xml" />
-    <title>Alcantarillado en alerta · San Miguel de los Bancos</title>
+    <link rel="canonical" href="https://alcantarillado-en-alerta-smb.vercel.app/" />
+    <meta property="og:title" content="Alcantarillado en Alerta SMB" />
+    <meta property="og:url" content="https://alcantarillado-en-alerta-smb.vercel.app/" />
+    <title>Alcantarillado en Alerta SMB · San Miguel de los Bancos</title>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
     <header>
-      <nav aria-label="Principal"><a href="/" class="brand"><span aria-hidden="true">↓</span>Alcantarillado en alerta</a><a href="#reportes">Reportes</a><a href="#registrar" class="pill">Reportar →</a></nav>
+      <nav aria-label="Principal"><a href="/" class="brand"><span aria-hidden="true">↓</span>Alcantarillado en Alerta SMB</a><a href="#reportes">Reportes</a><a href="#registrar" class="pill">Reportar →</a></nav>
       <div class="hero">
         <div><small>San Miguel de los Bancos · Pichincha</small>
-        <h1>Alcantarillado <br/><em>en alerta</em></h1>
+        <h1>Alcantarillado <br/><em>en Alerta</em> <b class="sigla">SMB</b></h1>
         <p>¿Hay una rejilla tapada, una tapa rota o agua acumulada en tu sector? Ubica el problema y prepara una ficha con foto para solicitar una revisión.</p>
         <a class="pill" href="#registrar">Crear reporte →</a><a href="#zonas" class="more">Explorar ↓</a></div>
         <Lluvia/>
@@ -275,7 +278,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     if (!form.reportValidity()) return;
     const valor = (name:string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0].text;
     ficha.replaceChildren(
-      texto('h1','','Alcantarillado en alerta'),
+      texto('h1','','Alcantarillado en Alerta SMB'),
       texto('p','','San Miguel de los Bancos · Ficha vecinal del ' + new Date().toLocaleDateString('es-EC')),
       texto('h2','',valor('calle_id')),
       texto('p','',valor('tipo') + ' · ' + valor('gravedad')),

@@ -67,3 +67,6 @@ fieldset{min-width:0}
  nav{gap:10px;padding-inline:14px}
 }
 @media(max-width:365px){nav{flex-wrap:wrap}.brand{max-width:none;width:100%}}
+.sigla{display:inline-block;vertical-align:middle;font-size:.5em;line-height:1;letter-spacing:-.04em;padding:.25em .4em;border-radius:.32em;background:#ffd32c;color:#073e33}
+@media(max-width:760px){.brand{max-width:150px;text-wrap:balance}}
+@media(max-width:365px){.brand{max-width:none}}

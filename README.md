@@ -1,4 +1,4 @@
-# Alcantarillado en alerta
+# Alcantarillado en Alerta SMB
 
 Proyecto de grado · Axcelle Velásquez · Tercero BTI · U. E. Fiscomisional Bernabé de Larraúl «Fe y Alegría»
 

@@ -2,5 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "alcantarillado-17-julio.vercel.app"
+        }
+      ],
+      "destination": "https://alcantarillado-en-alerta-smb.vercel.app/:path*",
+      "permanent": false
+    }
+  ]
 }
