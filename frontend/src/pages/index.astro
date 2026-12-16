@@ -2,6 +2,8 @@
 import Sectores from '../components/Sectores.astro';
 import Lluvia from '../components/Lluvia.astro';
 import Archivo from '../components/Archivo.astro';
+import PanelTerritorio from '../components/PanelTerritorio.astro';
+import MediaSimulacion from '../components/MediaSimulacion.astro';
 import sectores from '../sectores.json';
 import '../styles/global.css';
 const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api' : '')).replace(/\/+$/, '');
@@ -28,20 +30,33 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   <body class="bg-slate-50 text-slate-900 antialiased">
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
     <header>
-      <nav aria-label="Principal"><a href="/" class="brand"><span aria-hidden="true">↓</span>Alcantarillado en Alerta SMB</a><a href="#reportes">Reportes</a><a href="#registrar" class="pill">Reportar →</a></nav>
+      <nav aria-label="Principal"><a href="/" class="brand"><span aria-hidden="true">↓</span><span class="brand-name">Alcantarillado <strong>en Alerta SMB</strong></span></a><div class="nav-links"><a href="#territorio">Mapa</a><a href="#simulaciones">Simulaciones</a><a href="#afectaciones">Antecedentes</a><a href="#reportes">Reportes</a></div><a href="#registrar" class="pill">Reportar</a></nav>
       <div class="hero">
-        <div><small>San Miguel de los Bancos · Pichincha</small>
-        <h1>Alcantarillado <br/><em>en Alerta</em> <b class="sigla">SMB</b></h1>
-        <p>¿Hay una rejilla tapada, una tapa rota o agua acumulada en tu sector? Ubica el problema y prepara una ficha con foto para solicitar una revisión.</p>
-        <a class="pill" href="#registrar">Crear reporte →</a><a href="#zonas" class="more">Explorar ↓</a></div>
-        <Lluvia/>
+        <div class="hero-copy"><small>San Miguel de los Bancos · Pichincha</small>
+        <h1>Alcantarillado<br/><em>en Alerta.</em></h1>
+        <p>Las lluvias afectan calles, viviendas y comercios. Ubica lo que ocurre en tu sector, documenta el problema y prepara una solicitud de revisión.</p>
+        <div class="hero-actions"><a class="pill" href="#registrar">Crear mi reporte</a><a href="#territorio" class="more">Explorar el mapa</a></div>
+        <div class="hero-note"><span aria-hidden="true"></span> Iniciativa ciudadana independiente</div></div>
+        <figure class="hero-film">
+          <video id="hero-video" controls muted loop playsinline preload="none" poster="/media/portada.webp" width="960" height="540" aria-label="Simulación ilustrativa de una calle durante la lluvia">
+            <source src="/media/portada.mp4" type="video/mp4"/>
+            <a href="/media/portada.mp4">Ver simulación de lluvia</a>
+          </video>
+          <figcaption>Recreación visual generada con IA · No constituye evidencia de un incidente real</figcaption>
+        </figure>
       </div>
     </header>
     <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
+      <PanelTerritorio/>
+      <MediaSimulacion/>
+      <section class="rain-lab" aria-labelledby="rain-title">
+        <div><p class="eyebrow">Simulación interactiva</p><h2 id="rain-title">Observa la lluvia.</h2><p>Prueba distintas intensidades y observa una representación simplificada del agua acumulada en una calle con pendiente. No muestra resultados de mediciones reales.</p></div>
+        <Lluvia/>
+      </section>
       <section id="zonas">
-        <div class="focusZone"><div><small>Guía del cantón</small>
-        <h2>El drenaje en el cantón</h2>
-        <p>Consulta los antecedentes de la red urbana y los daños en alcantarillas que conducen el agua bajo las vías rurales.</p></div>
+        <div class="focusZone"><div><small>Información y seguimiento</small>
+        <h2>Conoce el alcance del problema.</h2>
+        <p>Revisa antecedentes documentados y evidencia de las afectaciones. Los reportes vecinales pueden orientar las solicitudes de inspección y mantenimiento.</p></div>
         <div class="atajos"><a href="#afectaciones">Sectores</a><a href="#fotos">Fotos</a><a href="#guia">Guía vecinal</a><a href="#historia">Antecedentes</a></div></div>
         <details><summary>Sectores y calles del cantón</summary>
         <p>Elige un sector o un cruce. Si el lugar no aparece, selecciona «Otro punto del cantón» e indica una referencia.</p>
@@ -49,10 +64,11 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         {sectores.map(s=><a href="#registrar" data-place={s}>{s}</a>)}</details>
       </section>
       <Sectores/>
+      <Archivo/>
       <section id="registrar" class="mb-10 scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-api={API} aria-labelledby="titulo-registro">
-        <p class="mb-2 text-xs font-bold tracking-widest text-teal-800 uppercase">Para vecinos</p>
+        <p class="eyebrow">Participación vecinal</p>
         <h2 id="titulo-registro" class="text-2xl font-bold">Registrar un reporte</h2>
-        <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'Inicia sesión con tu cuenta del proyecto para enviar el reporte.' : 'Modo local · Puedes preparar e imprimir tu ficha o guardarla como PDF. El servidor está desconectado. Nada se envía y los datos se borran al recargar.'}</p>
+        <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'Inicia sesión con tu cuenta del proyecto para enviar el reporte.' : 'Modo local · Prepara tu ficha, guárdala como borrador en este dispositivo o imprímela como PDF. El servidor aún no está conectado y nada se envía automáticamente.'}</p>
         <form id="inicio-sesion" class="mt-5" hidden={!API}>
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block font-medium">Usuario<input name="username" autocomplete="username" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal" /></label>
@@ -74,15 +90,17 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
             </select></label>
             <label class="sm:col-span-2">¿Cuándo ocurrió? (opcional)<input type="date" id="fecha-hecho"/></label>
             <label class="block font-medium sm:col-span-2">¿Qué observaste?<textarea name="descripcion" maxlength="500" required rows="4" placeholder="Ej.: El agua se acumuló junto a la vereda luego de la lluvia." aria-describedby="privacidad-reporte" class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"></textarea></label>
-            <div class="sm:col-span-2 rounded-xl bg-emerald-50 p-4">
-              <label>Foto del lugar (opcional)<input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp"/></label>
-              <p class="text-sm">JPG, PNG o WebP · Hasta 5 MB y 20 MP. Evita caras y placas. La foto se incluye en tu PDF y, si envías el reporte, solo el personal autorizado podrá consultarla en el sistema.</p>
-              <button type="button" id="quitar" class="underline mt-2">Quitar foto</button>
+            <div class="sm:col-span-2 evidence-box" id="zona-fotos">
+              <label for="foto" class="upload-heading"><span class="upload-icon" aria-hidden="true">+</span><span><strong>Adjuntar evidencia fotográfica</strong><span>Elige {API ? "una foto" : "hasta cinco fotos"} o arrástralas aquí</span></span></label>
+              <input id="foto" name="foto" type="file" multiple={!API} accept="image/jpeg,image/png,image/webp"/>
+              <p class="text-sm">JPG, PNG o WebP · Hasta 5 MB y 20 MP por foto. Evita caras, placas y otros datos personales. Las imágenes se incluyen en tu PDF{API ? " y la foto enviada solo puede consultarla el personal autorizado." : "; no se cargan a un servidor."}</p>
+              <div class="upload-bottom"><span id="foto-estado" role="status">Sin imágenes seleccionadas</span><button type="button" id="quitar" class="draft-button" hidden>Quitar imágenes</button></div>
             </div>
           </fieldset>
           <div id="ficha"></div>
-          <img id="previa" hidden alt="Fotografía del lugar" class="mt-4 rounded-xl max-h-80"/>
-          <button id="imprimir" type="button" class="pill mt-4">Imprimir / Guardar PDF</button>
+          <div id="previa" hidden class="evidence-grid" aria-label="Vista previa de las imágenes"></div>
+          <div class="report-actions"><button id="imprimir" type="button" class="pill">Imprimir / guardar PDF</button><button id="guardar-borrador" type="button" class="draft-button" hidden={!!API}>Guardar borrador</button><button id="borrar-borrador" type="button" class="draft-button" hidden>Eliminar borrador</button></div>
+          <p id="estado-borrador" role="status" class="text-sm text-slate-600" hidden={!!API}>Tu borrador se guarda solo si lo solicitas. Por privacidad no conserva la fotografía; vuelve a adjuntarla cuando lo abras.</p>
           <p id="privacidad-reporte" class="mt-2 text-sm text-slate-600">La descripción aparece en la lista. No pongas nombres, teléfonos ni placas.</p>
           <button id="guardar-reporte" hidden={!API} type="submit" disabled class="mt-4 rounded-lg bg-sky-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">Enviar reporte</button>
           <button id="reintentar-calles" type="button" hidden class="ml-2 text-sm font-semibold text-sky-900 underline">Volver a cargar calles</button>
@@ -116,7 +134,6 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <ul id="lista" class="mt-5 grid gap-4 md:grid-cols-2" aria-label="Lista de reportes" aria-busy="true"></ul>
       <noscript><p class="mt-5 text-slate-700">Activa JavaScript para consultar los reportes.</p></noscript>
       </section>
-      <Archivo/>
     </main>
 
     <footer class="border-t border-slate-200">
@@ -190,7 +207,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   filtroEstado.addEventListener('change', mostrar);
   async function cargar() {
     if (!region.dataset.endpoint) {
-      estado.textContent = 'Los reportes estarán disponibles cuando se conecte el servidor.';
+      estado.textContent = 'La recepción compartida de reportes está pendiente de conectar. Puedes crear y guardar tu ficha local mientras tanto.';
       lista.setAttribute('aria-busy', 'false');
       return;
     }
@@ -238,7 +255,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   form.addEventListener('reset',()=>setTimeout(actualizarReferencia,0));
   const detalle = () => (referencia.value.trim() ? 'Ubicación · ' + referencia.value.trim() + '\n' : '') + (fecha.value ? 'Fecha del incidente · ' + fecha.value.split('-').reverse().join('/') + '\n' : '') + (form.elements.namedItem('descripcion') as HTMLTextAreaElement).value.trim();
   const foto = document.querySelector<HTMLInputElement>('#foto')!;
-  const previa = document.querySelector<HTMLImageElement>('#previa')!;
+  const previa = document.querySelector<HTMLElement>('#previa')!;
   const ficha = document.querySelector<HTMLElement>('#ficha')!;
   const imprimir = document.querySelector<HTMLButtonElement>('#imprimir')!;
   let lugar = '';
@@ -248,39 +265,94 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     actualizarReferencia();
   }
   document.querySelectorAll<HTMLAnchorElement>('[data-place]').forEach(link=>{
-    link.onclick = () => { lugar = link.dataset.place!; elegirLugar(); };
+    link.onclick = () => { lugar = link.dataset.place!; elegirLugar(); if(link.dataset.reference) referencia.value = link.dataset.reference; };
   });
-  function limpiarFoto() {
-    if (previa.src) URL.revokeObjectURL(previa.src);
-    previa.removeAttribute('src');
+  const fotoEstado = document.querySelector<HTMLElement>('#foto-estado')!;
+  const quitar = document.querySelector<HTMLButtonElement>('#quitar')!;
+  const zonaFotos = document.querySelector<HTMLElement>('#zona-fotos')!;
+  let urls: string[] = [];
+  let validationVersion = 0;
+  function resetPreview() {
+    validationVersion++;
+    urls.forEach(url => URL.revokeObjectURL(url));
+    urls = [];
+    previa.replaceChildren();
     previa.hidden = true;
+  }
+  function limpiarFoto() {
+    resetPreview();
     foto.value = '';
     foto.setCustomValidity('');
+    fotoEstado.textContent = 'Sin imágenes seleccionadas';
+    quitar.hidden = true;
   }
   form.addEventListener('reset', limpiarFoto);
-  document.querySelector('#quitar')!.addEventListener('click', limpiarFoto);
-  foto.onchange = async () => {
-    const file = foto.files?.[0];
-    if (previa.src) URL.revokeObjectURL(previa.src);
-    previa.hidden = true;
+  quitar.addEventListener('click', limpiarFoto);
+  async function validarFotos() {
+    resetPreview();
+    const version = validationVersion;
     foto.setCustomValidity('');
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    previa.src = url;
-    foto.setCustomValidity('Espera mientras se verifica la foto.');
+    const files = Array.from(foto.files || []);
+    quitar.hidden = files.length === 0;
+    if (!files.length) { fotoEstado.textContent = 'Sin imágenes seleccionadas'; return; }
+    foto.setCustomValidity('Espera mientras se verifican las imágenes.');
+    fotoEstado.textContent = 'Verificando imágenes…';
     try {
-      if (file.size > 5242880 || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw Error();
-      await previa.decode();
-      if (previa.src !== url) return;
-      if (previa.naturalWidth * previa.naturalHeight > 20000000) throw Error();
-      foto.setCustomValidity('');
+      if (files.length > (api ? 1 : 5)) throw new Error();
+      const nodes: HTMLImageElement[] = [];
+      for (const file of files) {
+        if (file.size > 5242880 || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error();
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        urls.push(url);
+        img.src = url;
+        await img.decode();
+        if (version !== validationVersion) return;
+        if (img.naturalWidth * img.naturalHeight > 20000000) throw new Error();
+        img.alt = 'Fotografía adjunta ' + String(nodes.length + 1);
+        nodes.push(img);
+      }
+      previa.replaceChildren(...nodes);
       previa.hidden = false;
+      foto.setCustomValidity('');
+      fotoEstado.textContent = files.length === 1 ? '1 fotografía lista' : files.length + ' fotografías listas';
     } catch {
-      if (previa.src !== url) return;
-      foto.setCustomValidity('Elige otra imagen JPG, PNG o WebP de hasta 5 MB y 20 megapíxeles.');
+      if (version !== validationVersion) return;
+      resetPreview();
+      foto.setCustomValidity(api ? 'Elige una imagen JPG, PNG o WebP de hasta 5 MB y 20 megapíxeles.' : 'Elige hasta cinco imágenes JPG, PNG o WebP de hasta 5 MB y 20 megapíxeles cada una.');
+      fotoEstado.textContent = 'No se pudieron validar las imágenes. Revisa el formato y los límites.';
       foto.reportValidity();
     }
-  };
+  }
+  foto.onchange = validarFotos;
+  zonaFotos.addEventListener('dragover', e => { e.preventDefault(); zonaFotos.classList.add('dragging'); });
+  zonaFotos.addEventListener('dragleave', () => zonaFotos.classList.remove('dragging'));
+  zonaFotos.addEventListener('drop',e=>{
+    e.preventDefault();
+    zonaFotos.classList.remove('dragging');
+    const files = e.dataTransfer?.files;
+    if (!files?.length) return;
+    try {
+      const transfer = new DataTransfer();
+      Array.from(files).forEach(file => transfer.items.add(file));
+      foto.files = transfer.files;
+      void validarFotos();
+    } catch { fotoEstado.textContent = 'Usa el selector de archivos para adjuntar las fotos.'; }
+  });
+  const video = document.querySelector<HTMLVideoElement>('#hero-video');
+  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!connection?.saveData) void video.play().catch(() => {});
+  }
+  if (video) {
+    video.addEventListener('play', () => document.querySelectorAll<HTMLVideoElement>('.story video').forEach(v => v.pause()));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting && !video.paused) video.pause();
+      }, {threshold:0.1});
+      observer.observe(video);
+    }
+  }
   imprimir.onclick = () => {
     if (!form.reportValidity()) return;
     const valor = (name:string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0].text;
@@ -295,6 +367,44 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     window.print();
   };
   const mensaje = document.querySelector<HTMLElement>('#estado-registro')!;
+  const draftKey = 'alcantarillado-smb-borrador-v1';
+  const draftStatus = document.querySelector<HTMLElement>('#estado-borrador')!;
+  const draftSave = document.querySelector<HTMLButtonElement>('#guardar-borrador')!;
+  const draftDelete = document.querySelector<HTMLButtonElement>('#borrar-borrador')!;
+  const draftFields = ['calle_id','tipo','gravedad','descripcion'] as const;
+  if (!api) {
+    try {
+      const raw = localStorage.getItem(draftKey);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        for (const field of draftFields) {
+          const input = form.elements.namedItem(field) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+          if (typeof saved[field]==='string') input.value = saved[field];
+        }
+        referencia.value = typeof saved.referencia === 'string' ? saved.referencia.slice(0,105) : '';
+        fecha.value = typeof saved.fecha === 'string' && saved.fecha <= fecha.max ? saved.fecha : '';
+        actualizarReferencia();
+        draftDelete.hidden=false;
+        draftStatus.textContent='Borrador recuperado de este dispositivo. Vuelve a adjuntar la foto si tenías una.';
+      }
+    } catch { draftStatus.textContent='No pudimos recuperar el borrador. Puedes preparar una ficha nueva.'; }
+    draftSave.onclick=()=>{
+      try {
+        const data: Record<string,string> = { referencia: referencia.value, fecha: fecha.value };
+        for (const field of draftFields) data[field] = (form.elements.namedItem(field) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value;
+        localStorage.setItem(draftKey, JSON.stringify(data));
+        draftDelete.hidden=false;
+        draftStatus.textContent='Borrador guardado en este dispositivo. No se ha enviado ningún reporte ni guardado la foto.';
+      } catch { draftStatus.textContent='El navegador no permite guardar el borrador. Guarda tu ficha como PDF.'; }
+    };
+    draftDelete.onclick=()=>{
+      try {
+        localStorage.removeItem(draftKey);
+        draftDelete.hidden=true;
+        draftStatus.textContent='Borrador eliminado del dispositivo. Los campos actuales siguen abiertos.';
+      } catch { draftStatus.textContent='No se pudo eliminar el borrador.'; }
+    };
+  }
   const guardar = document.querySelector<HTMLButtonElement>('#guardar-reporte')!;
   const salir = document.querySelector<HTMLButtonElement>('#cerrar-sesion')!;
   const reintentarCalles = document.querySelector<HTMLButtonElement>('#reintentar-calles')!;

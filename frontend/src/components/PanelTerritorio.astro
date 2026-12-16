@@ -1,0 +1,86 @@
+---
+const zonas = [
+  { nombre: 'Cabecera cantonal', lugar: 'San Miguel de los Bancos · Cabecera cantonal', buscar: 'San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Calles urbanas, comercios y viviendas. Registra el punto exacto donde se acumula agua.', referencia: '' },
+  { nombre: 'Av. 17 de Julio', lugar: 'Av. 17 de Julio', buscar: 'Avenida 17 de Julio, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Identifica la intersección, los sumideros y el tramo en pendiente. La avenida es una zona de interés, no una clasificación de gravedad.', referencia: '' },
+  { nombre: 'Bajada y calles aledañas', lugar: 'Av. 17 de Julio', buscar: 'Avenida 17 de Julio, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'La bajada junto al sector de Poncha Café sirve únicamente como referencia local. Señala el punto concreto y las calles aledañas afectadas.', referencia: 'Bajada del sector de Poncha Café (referencia)' },
+  { nombre: 'Mindo', lugar: 'Mindo', buscar: 'Mindo, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Registra problemas en la red urbana o cerca de sus vías con una referencia clara.', referencia: '' },
+  { nombre: 'San Bernabé', lugar: 'San Bernabé', buscar: 'San Bernabé, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Documenta afectaciones en vías y alcantarillas de este sector.', referencia: '' },
+  { nombre: 'Otros sectores', lugar: 'Otro punto del cantón', buscar: 'Cantón San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'El proyecto cubre todo el cantón. Especifica el recinto, calle o kilómetro.', referencia: '' },
+];
+const maps = (q:string) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+---
+<section id="territorio" class="territorio">
+  <div class="territorio-head">
+    <div><small>Participación ciudadana</small><h2>Ubica lo que está pasando.</h2><p>Explora los sectores del cantón y selecciona desde dónde quieres preparar tu reporte.</p></div>
+    <a href="#registrar" class="pill">Registrar otro punto</a>
+  </div>
+  <div class="map-layout">
+    <div class="sector-list" role="group" aria-label="Seleccionar zona">
+      {zonas.map((z,i)=><button type="button" class="sector-button" aria-pressed={i===0?'true':'false'} data-query={z.buscar} data-nombre={z.nombre} data-detalle={z.detalle} data-lugar={z.lugar} data-referencia={z.referencia}><span>{z.nombre}</span><span class="dot" aria-hidden="true"></span></button>)}
+      <p class="map-note">Las zonas son referencias de ubicación; no representan incidentes confirmados ni niveles de riesgo.</p>
+    </div>
+    <div class="map-main">
+      <div class="map-top"><div><span class="map-label">Mapa de referencia</span><h3 id="zona-elegida">{zonas[0].nombre}</h3></div><a id="map-external" href={maps(zonas[0].buscar)} target="_blank" rel="noopener">Abrir en Maps</a></div>
+      <div id="map-canvas"><div class="map-cover"><span class="map-symbol" aria-hidden="true">⌖</span><strong>San Miguel de los Bancos</strong><p>Carga el mapa interactivo para explorar la zona.</p><button id="map-load" type="button" class="pill">Cargar mapa</button></div></div>
+      <div class="map-info"><p id="zona-detalle">{zonas[0].detalle}</p><a id="zona-reportar" class="pill" href="#registrar" data-place={zonas[0].lugar}>Reportar aquí</a></div>
+    </div>
+  </div>
+</section>
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.sector-button'));
+  const heading = document.querySelector<HTMLElement>('#zona-elegida')!;
+  const detail = document.querySelector<HTMLElement>('#zona-detalle')!;
+  const external = document.querySelector<HTMLAnchorElement>('#map-external')!;
+  const report = document.querySelector<HTMLAnchorElement>('#zona-reportar')!;
+  const canvas = document.querySelector<HTMLElement>('#map-canvas')!;
+  let query = buttons[0].dataset.query!;
+  let loaded = false;
+  function displayMap() {
+    let iframe = canvas.querySelector<HTMLIFrameElement>('iframe');
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.title = 'Mapa de referencia de San Miguel de los Bancos';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.loading = 'lazy';
+      iframe.allowFullscreen = true;
+      canvas.replaceChildren(iframe);
+    }
+    iframe.title = 'Mapa de referencia: ' + heading.textContent;
+    iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&output=embed';
+  }
+  document.querySelector('#map-load')!.addEventListener('click',()=>{loaded=true;displayMap();});
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed', String(b===button)));
+    query = button.dataset.query!;
+    heading.textContent = button.dataset.nombre!;
+    detail.textContent = button.dataset.detalle!;
+    report.dataset.place = button.dataset.lugar!;
+    report.dataset.reference = button.dataset.referencia!;
+    external.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+    if(loaded)displayMap();
+  }));
+</script>
+<style>
+.territorio{margin:0 0 56px;scroll-margin-top:24px}
+.territorio-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
+.territorio-head p{color:#4e615b;max-width:610px;font-size:17px}
+.map-layout{display:grid;grid-template-columns:minmax(240px, .75fr) minmax(0,1.6fr);gap:16px}
+.sector-list,.map-main{background:white;border:1px solid #d6e4da;border-radius:4px;overflow:hidden}
+.sector-list{padding:14px;display:flex;flex-direction:column;gap:7px}
+.sector-button{border:1px solid transparent;padding:17px 15px;border-radius:3px;text-align:left;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center;background:#f4f7f4;transition:background .2s}
+.sector-button:hover{background:#e8f0e7}
+.sector-button[aria-pressed=true]{background:#075440;color:white}
+.dot{width:11px;height:11px;border:2px solid #9fb0a4;border-radius:50%;flex:0 0 11px}
+[aria-pressed=true] .dot{background:#ffd32c;border-color:#ffd32c}
+.map-note{font-size:13px;color:#5d6e61;padding:10px 4px 0;margin-top:auto}
+.map-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px}
+.map-label{font-size:13px;color:#506a5e}.map-top h3{font-weight:800;font-size:22px;letter-spacing:-.6px}
+.map-top a{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#map-canvas{height:310px;background:#dbe8d7;position:relative;overflow:hidden}
+#map-canvas :global(iframe){width:100%;height:100%;border:none}
+.map-cover{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;height:100%;padding:24px;background:#e0e9df}
+.map-cover strong{font-size:23px;letter-spacing:-.5px}.map-cover p{color:#48624e}.map-symbol{font-size:52px;line-height:1;color:#075440}
+.map-info{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px}
+.map-info p{font-size:15px;color:#4e615b;line-height:1.45}
+@media(max-width:760px){.territorio-head{align-items:start;flex-direction:column;gap:8px}.map-layout{grid-template-columns:1fr}.sector-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:9px}.sector-button{padding:13px 12px;font-size:14px}.map-note{grid-column:1/-1}.map-info{align-items:start;flex-direction:column}#map-canvas{height:280px}}
+</style>

@@ -77,8 +77,19 @@ La lectura sigue siendo pública. Solo una cuenta autorizada puede cambiar el es
 
 ## Fichas vecinales y fotografías
 
-Sin PUBLIC_API_URL, la versión compilada permite imprimir una ficha local con una foto. Al recargar se pierde la ficha. Para activar la recepción, instala las dependencias actualizadas del backend, configura la base de datos persistente y ejecuta python manage.py migrate. La migración incluye los sectores. No cargues datos_ejemplo en producción. Configura el origen permitido y PUBLIC_API_URL con la ruta HTTPS de la API terminada en /api y vuelve a compilar.
+Sin PUBLIC_API_URL, la versión compilada permite imprimir una ficha local con una foto. La ficha de texto puede guardarse explícitamente como borrador en localStorage y recuperarse al recargar. La foto no se conserva en el borrador; se vuelve a adjuntar al abrirlo. El botón Eliminar borrador borra únicamente el registro guardado. Para activar la recepción, instala las dependencias actualizadas del backend, configura la base de datos persistente y ejecuta python manage.py migrate. La migración incluye los sectores. No cargues datos_ejemplo en producción. Configura el origen permitido y PUBLIC_API_URL con la ruta HTTPS de la API terminada en /api y vuelve a compilar.
 
 POST /api/reportes/ acepta multipart/form-data con foto opcional (JPEG, PNG o WebP, hasta 5 MiB y 20 MP). El servidor la convierte a JPEG de hasta 1600 px sin EXIF en la base de datos. Solo el personal con permiso de consulta del reporte puede verla desde el administrador. La lista pública excluye las fotos. Eliminar el reporte elimina su foto de la base activa. Antes de abrir el registro, define responsables, retención y acceso a las copias de seguridad.
 
 Los cruces orientan al usuario y no delimitan el barrio.
+
+
+## Mapa de referencia
+
+El selector de zonas abre una búsqueda en Google Maps o carga el mapa externo bajo demanda. Las áreas se presentan como referencias para documentar ubicaciones, no como marcadores de incidentes verificados. El botón Reportar aquí preselecciona la calle o sector del formulario.
+
+## Experiencia visual y simulaciones
+
+La portada y el apartado Comprender el drenaje incluyen cuatro videos de Higgsfield recodificados para web, con sus fotogramas de portada en `frontend/public/media/`. Se presentan como recreaciones educativas, no como registro documental de hechos reales ni planos técnicos de la red municipal. Los videos secundarios se cargan al reproducirse; la portada respeta reducción de movimiento y ahorro de datos cuando el navegador los indica.
+
+El formulario permite elegir o arrastrar hasta cinco imágenes para una ficha PDF local. El borrador de texto no conserva las fotos. En modo conectado a Django mantiene la carga de una foto por reporte que acepta la API existente. La recepción centralizada requiere un backend desplegado y `PUBLIC_API_URL` configurada.
