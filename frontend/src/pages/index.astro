@@ -30,12 +30,13 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   <body class="bg-slate-50 text-slate-900 antialiased">
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
     <header>
-      <nav aria-label="Principal"><a href="/" class="brand"><span aria-hidden="true">↓</span><span class="brand-name">Alcantarillado <strong>en Alerta SMB</strong></span></a><div class="nav-links"><a href="#territorio">Mapa</a><a href="#simulaciones">Simulaciones</a><a href="#afectaciones">Antecedentes</a><a href="#reportes">Reportes</a></div><a href="#registrar" class="pill">Reportar</a></nav>
+      <nav aria-label="Principal"><a href="/" class="brand"><span aria-hidden="true">↓</span><span class="brand-name">Alcantarillado <strong>en Alerta SMB</strong></span></a><div class="nav-links"><a href="#fotos">Evidencias</a><a href="#territorio">Mapa</a><a href="#simulaciones">Simulaciones</a><a href="#reportes">Seguimiento</a></div><a href="#registrar" class="pill">Reportar</a></nav>
       <div class="hero">
         <div class="hero-copy"><small>San Miguel de los Bancos · Pichincha</small>
         <h1>Alcantarillado<br/><em>en Alerta.</em></h1>
         <p>Las lluvias afectan calles, viviendas y comercios. Ubica lo que ocurre en tu sector, documenta el problema y prepara una solicitud de revisión.</p>
         <div class="hero-actions"><a class="pill" href="#registrar">Crear mi reporte</a><a href="#territorio" class="more">Explorar el mapa</a></div>
+        <a href="#fotos" class="hero-evidence-link">Consultar evidencias y fuentes reales ↓</a>
         <div class="hero-note"><span aria-hidden="true"></span> Iniciativa ciudadana independiente</div></div>
         <figure class="hero-film">
           <video id="hero-video" controls muted loop playsinline preload="none" poster="/media/portada.webp" width="960" height="540" aria-label="Simulación ilustrativa de una calle durante la lluvia">
@@ -47,28 +48,19 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       </div>
     </header>
     <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
+      <Archivo/>
       <PanelTerritorio/>
-      <MediaSimulacion/>
-      <section class="rain-lab" aria-labelledby="rain-title">
-        <div><p class="eyebrow">Simulación interactiva</p><h2 id="rain-title">Observa la lluvia.</h2><p>Prueba distintas intensidades y observa una representación simplificada del agua acumulada en una calle con pendiente. No muestra resultados de mediciones reales.</p></div>
-        <Lluvia/>
-      </section>
+      <Sectores/>
       <section id="zonas">
-        <div class="focusZone"><div><small>Información y seguimiento</small>
-        <h2>Conoce el alcance del problema.</h2>
-        <p>Revisa antecedentes documentados y evidencia de las afectaciones. Los reportes vecinales pueden orientar las solicitudes de inspección y mantenimiento.</p></div>
-        <div class="atajos"><a href="#afectaciones">Sectores</a><a href="#fotos">Fotos</a><a href="#guia">Guía vecinal</a><a href="#historia">Antecedentes</a></div></div>
         <details><summary>Sectores y calles del cantón</summary>
         <p>Elige un sector o un cruce. Si el lugar no aparece, selecciona «Otro punto del cantón» e indica una referencia.</p>
         <a class="bg-white" href="https://www.google.com/maps/search/?api=1&amp;query=Canton+San+Miguel+de+los+Bancos+Pichincha+Ecuador" target="_blank" rel="noopener">Ver cantón en Google Maps →</a>
         {sectores.map(s=><a href="#registrar" data-place={s}>{s}</a>)}</details>
       </section>
-      <Sectores/>
-      <Archivo/>
       <section id="registrar" class="mb-10 scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-api={API} aria-labelledby="titulo-registro">
         <p class="eyebrow">Participación vecinal</p>
         <h2 id="titulo-registro" class="text-2xl font-bold">Registrar un reporte</h2>
-        <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'Inicia sesión con tu cuenta del proyecto para enviar el reporte.' : 'Modo local · Prepara tu ficha, guárdala como borrador en este dispositivo o imprímela como PDF. El servidor aún no está conectado y nada se envía automáticamente.'}</p>
+        <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'Inicia sesión con tu cuenta del proyecto para enviar el reporte.' : 'Puedes preparar tu ficha, conservarla con sus fotografías en este dispositivo y exportarla como PDF. El envío a un servidor compartido aún no está habilitado.'}</p>
         <form id="inicio-sesion" class="mt-5" hidden={!API}>
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block font-medium">Usuario<input name="username" autocomplete="username" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal" /></label>
@@ -100,8 +92,8 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
           <div id="ficha"></div>
           <div id="previa" hidden class="evidence-grid" aria-label="Vista previa de las imágenes"></div>
           <div class="report-actions"><button id="imprimir" type="button" class="pill">Imprimir / guardar PDF</button><button id="guardar-borrador" type="button" class="draft-button" hidden={!!API}>Guardar borrador</button><button id="borrar-borrador" type="button" class="draft-button" hidden>Eliminar borrador</button></div>
-          <p id="estado-borrador" role="status" class="text-sm text-slate-600" hidden={!!API}>Tu borrador se guarda solo si lo solicitas. Por privacidad no conserva la fotografía; vuelve a adjuntarla cuando lo abras.</p>
-          <p id="privacidad-reporte" class="mt-2 text-sm text-slate-600">La descripción aparece en la lista. No pongas nombres, teléfonos ni placas.</p>
+          <p id="estado-borrador" role="status" class="text-sm text-slate-600" hidden={!!API}>Tu borrador se guarda solo si lo solicitas. Puedes guardar varias fichas con sus fotografías. No se envían a terceros.</p>
+          <p id="privacidad-reporte" class="mt-2 text-sm text-slate-600">Evita datos personales en el texto y las fotos. Guardar una ficha no equivale a ingresar una solicitud al Municipio.</p>
           <button id="guardar-reporte" hidden={!API} type="submit" disabled class="mt-4 rounded-lg bg-sky-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">Enviar reporte</button>
           <button id="reintentar-calles" type="button" hidden class="ml-2 text-sm font-semibold text-sky-900 underline">Volver a cargar calles</button>
         </form>
@@ -111,11 +103,17 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <section id="reportes" data-endpoint={API ? `${API}/reportes/` : ""} aria-labelledby="titulo-reportes">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="titulo-reportes" class="text-2xl font-bold">Reportes de los vecinos</h2>
-          <p class="mt-1 text-sm text-slate-600">Consulta los reportes registrados para el cantón.</p>
+          <h2 id="titulo-reportes" class="text-2xl font-bold">{API ? "Reportes de los vecinos" : "Mis fichas y seguimiento"}</h2>
+          <p class="mt-1 text-sm text-slate-600">{API ? "Consulta los reportes registrados para el cantón." : "Consulta y recupera tus observaciones guardadas en este navegador."}</p>
         </div>
         <p id="total" aria-live="polite" class="rounded-full bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-950" hidden></p>
       </div>
+      {!API && <div id="archivo-local" class="local-archive">
+        <div class="local-toolbar"><label for="buscar-local">Buscar mis fichas<input id="buscar-local" type="search" placeholder="Sector, descripción o código"/></label><button id="nueva-observacion" type="button" class="pill">Nueva observación</button></div>
+        <p id="archivo-estado" role="status">Cargando fichas guardadas…</p>
+        <ul id="archivo-lista" aria-label="Fichas guardadas en este dispositivo"></ul>
+        <p class="local-note">Las fichas permanecen en este navegador; cualquier persona con acceso al dispositivo podría abrirlas. Pueden perderse si borras los datos del navegador. Exporta las importantes como PDF.</p>
+      </div>}
       <div id="filtros" class="mt-4 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_13rem]" hidden>
         <label class="text-sm font-semibold">Buscar por calle o descripción
           <input id="buscar" type="search" placeholder="Ej.: entrada a Mindo" class="mt-1 block w-full rounded-lg border border-slate-400 px-3 py-2 font-normal" />
@@ -134,6 +132,11 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <ul id="lista" class="mt-5 grid gap-4 md:grid-cols-2" aria-label="Lista de reportes" aria-busy="true"></ul>
       <noscript><p class="mt-5 text-slate-700">Activa JavaScript para consultar los reportes.</p></noscript>
       </section>
+      <MediaSimulacion/>
+      <section class="rain-lab" aria-labelledby="rain-title">
+        <div><p class="eyebrow">Simulación interactiva</p><h2 id="rain-title">Observa la lluvia.</h2><p>Prueba distintas intensidades y observa una representación simplificada del agua acumulada en una calle con pendiente. No muestra resultados de mediciones reales.</p></div>
+        <Lluvia/>
+      </section>
     </main>
 
     <footer class="border-t border-slate-200">
@@ -146,6 +149,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
 </html>
 
 <script>
+  import { guardarFicha, eliminarFicha, listarFichas, buscarFicha, type FichaLocal } from "../local-incidentes";
   type Reporte = {
     tipo: string; tipo_texto: string; estado: string; estado_texto: string; calle: { nombre: string };
     creado: string; descripcion: string; gravedad: number; gravedad_texto: string;
@@ -207,7 +211,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   filtroEstado.addEventListener('change', mostrar);
   async function cargar() {
     if (!region.dataset.endpoint) {
-      estado.textContent = 'La recepción compartida de reportes está pendiente de conectar. Puedes crear y guardar tu ficha local mientras tanto.';
+      panel.hidden = true;
       lista.setAttribute('aria-busy', 'false');
       return;
     }
@@ -299,7 +303,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     fotoEstado.textContent = 'Verificando imágenes…';
     try {
       if (files.length > (api ? 1 : 5)) throw new Error();
-      const nodes: HTMLImageElement[] = [];
+      const nodes: HTMLElement[] = [];
       for (const file of files) {
         if (file.size > 5242880 || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error();
         const img = new Image();
@@ -310,7 +314,14 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         if (version !== validationVersion) return;
         if (img.naturalWidth * img.naturalHeight > 20000000) throw new Error();
         img.alt = 'Fotografía adjunta ' + String(nodes.length + 1);
-        nodes.push(img);
+        const item = document.createElement('figure');
+        item.className = 'photo-preview';
+        const remove = document.createElement('button');
+        remove.type = 'button'; remove.textContent = 'Quitar';
+        remove.className = 'photo-remove'; remove.setAttribute('aria-label','Quitar fotografía ' + (nodes.length + 1));
+        const index = nodes.length;
+        remove.onclick = () => setFiles(Array.from(foto.files || []).filter((_,i)=>i!==index));
+        item.append(img,remove); nodes.push(item);
       }
       previa.replaceChildren(...nodes);
       previa.hidden = false;
@@ -324,6 +335,14 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       foto.reportValidity();
     }
   }
+  function setFiles(files: File[]) {
+    try {
+      const transfer = new DataTransfer();
+      files.forEach(file=>transfer.items.add(file));
+      foto.files = transfer.files;
+      void validarFotos();
+    } catch { fotoEstado.textContent = 'El navegador no permite modificar la selección. Usa el selector de archivos.'; }
+  }
   foto.onchange = validarFotos;
   zonaFotos.addEventListener('dragover', e => { e.preventDefault(); zonaFotos.classList.add('dragging'); });
   zonaFotos.addEventListener('dragleave', () => zonaFotos.classList.remove('dragging'));
@@ -332,12 +351,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     zonaFotos.classList.remove('dragging');
     const files = e.dataTransfer?.files;
     if (!files?.length) return;
-    try {
-      const transfer = new DataTransfer();
-      Array.from(files).forEach(file => transfer.items.add(file));
-      foto.files = transfer.files;
-      void validarFotos();
-    } catch { fotoEstado.textContent = 'Usa el selector de archivos para adjuntar las fotos.'; }
+    setFiles(Array.from(files));
   });
   const video = document.querySelector<HTMLVideoElement>('#hero-video');
   if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -358,7 +372,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     const valor = (name:string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0].text;
     ficha.replaceChildren(
       texto('h1','','Alcantarillado en Alerta SMB'),
-      texto('p','','San Miguel de los Bancos · Ficha vecinal del ' + new Date().toLocaleDateString('es-EC')),
+      texto('p','','San Miguel de los Bancos · Ficha vecinal del ' + new Date().toLocaleDateString('es-EC') + (fichaActual ? ' · '+fichaActual : '')),
       texto('h2','',valor('calle_id')),
       texto('p','',valor('tipo') + ' · ' + valor('gravedad')),
       texto('p','',detalle()),
@@ -372,38 +386,80 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   const draftSave = document.querySelector<HTMLButtonElement>('#guardar-borrador')!;
   const draftDelete = document.querySelector<HTMLButtonElement>('#borrar-borrador')!;
   const draftFields = ['calle_id','tipo','gravedad','descripcion'] as const;
+  let fichaActual = '';
   if (!api) {
+    const archivoEstado = document.querySelector<HTMLElement>('#archivo-estado')!;
+    const archivoLista = document.querySelector<HTMLUListElement>('#archivo-lista')!;
+    const archivoBuscar = document.querySelector<HTMLInputElement>('#buscar-local')!;
+    let fichas: FichaLocal[] = [];
+    function mostrarArchivo() {
+      const termino = normalizar(archivoBuscar.value);
+      const visibles = fichas.filter(r=>normalizar([r.id,r.calle_id,r.referencia,r.descripcion].join(' ')).includes(termino));
+      archivoEstado.textContent = visibles.length ? `${visibles.length} ${visibles.length===1?'ficha guardada':'fichas guardadas'} · Solo en este dispositivo` : fichas.length ? 'Ninguna ficha coincide con tu búsqueda.' : 'Aún no hay fichas guardadas. Registra tu primera observación.';
+      archivoLista.replaceChildren(...visibles.map(r=>{
+        const row = texto('li','local-row','');
+        const header = texto('div','local-row-header','');
+        header.append(texto('span','local-code',r.id),texto('span','local-state','No enviada'));
+        const title = texto('h3','',r.calle_id);
+        const info = texto('p','local-meta',[new Date(r.actualizado).toLocaleDateString('es-EC',{timeZone:'America/Guayaquil'}), `${r.fotos.length} ${r.fotos.length===1?'foto':'fotos'}`].join(' · '));
+        const description = texto('p','local-description',r.descripcion);
+        const actions = texto('div','local-actions','');
+        const abrir = texto('button','draft-button','Abrir ficha'); abrir.type='button';
+        abrir.onclick=async()=>{
+          try {
+            const saved=await buscarFicha(r.id); if(!saved) throw new Error();
+            for(const field of draftFields) (form.elements.namedItem(field) as HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement).value=saved[field];
+            referencia.value=saved.referencia; fecha.value=saved.fecha;
+            actualizarReferencia(); fichaActual=saved.id;
+            setFiles(saved.fotos); draftStatus.textContent=`Editando ${saved.id} · No enviada.`;
+            draftDelete.hidden=false; document.querySelector('#registrar')!.scrollIntoView({block:'start'}); calle.focus({preventScroll:true});
+          } catch {archivoEstado.textContent='No se pudo abrir la ficha. Vuelve a intentarlo.';}
+        };
+        const eliminar=texto('button','local-delete','Eliminar'); eliminar.type='button';
+        eliminar.onclick=async()=>{
+          if(!window.confirm(`¿Eliminar ${r.id} y sus fotos de este dispositivo?`))return;
+          try{await eliminarFicha(r.id); if(fichaActual===r.id){fichaActual='';draftDelete.hidden=true;draftStatus.textContent='Ficha eliminada. Los campos abiertos no se han borrado.';}await cargarArchivo();}
+          catch{archivoEstado.textContent='No se pudo eliminar la ficha.';}
+        };
+        actions.append(abrir,eliminar);row.append(header,title,info,description,actions);return row;
+      }));
+    }
+    async function cargarArchivo(){
+      try{fichas=(await listarFichas()).sort((a,b)=>b.actualizado.localeCompare(a.actualizado));mostrarArchivo();}
+      catch{archivoEstado.textContent='El navegador no permite usar el archivo local. Puedes exportar tu ficha como PDF.';}
+    }
+    archivoBuscar.addEventListener('input',mostrarArchivo);
+    // Recover the previous version's text-only draft without silently deleting it.
     try {
-      const raw = localStorage.getItem(draftKey);
-      if (raw) {
-        const saved = JSON.parse(raw);
-        for (const field of draftFields) {
-          const input = form.elements.namedItem(field) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-          if (typeof saved[field]==='string') input.value = saved[field];
-        }
-        referencia.value = typeof saved.referencia === 'string' ? saved.referencia.slice(0,105) : '';
-        fecha.value = typeof saved.fecha === 'string' && saved.fecha <= fecha.max ? saved.fecha : '';
-        actualizarReferencia();
-        draftDelete.hidden=false;
-        draftStatus.textContent='Borrador recuperado de este dispositivo. Vuelve a adjuntar la foto si tenías una.';
-      }
-    } catch { draftStatus.textContent='No pudimos recuperar el borrador. Puedes preparar una ficha nueva.'; }
-    draftSave.onclick=()=>{
-      try {
-        const data: Record<string,string> = { referencia: referencia.value, fecha: fecha.value };
-        for (const field of draftFields) data[field] = (form.elements.namedItem(field) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value;
-        localStorage.setItem(draftKey, JSON.stringify(data));
-        draftDelete.hidden=false;
-        draftStatus.textContent='Borrador guardado en este dispositivo. No se ha enviado ningún reporte ni guardado la foto.';
-      } catch { draftStatus.textContent='El navegador no permite guardar el borrador. Guarda tu ficha como PDF.'; }
+      const raw=localStorage.getItem(draftKey);
+      if(raw){const saved=JSON.parse(raw);for(const field of draftFields){if(typeof saved[field]==='string')(form.elements.namedItem(field) as HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement).value=saved[field];}referencia.value=typeof saved.referencia==='string'?saved.referencia.slice(0,105):'';fecha.value=typeof saved.fecha==='string'&&saved.fecha<=fecha.max?saved.fecha:'';actualizarReferencia();draftDelete.hidden=false;draftStatus.textContent='Borrador anterior recuperado. Guarda la ficha para añadirla a tu archivo.';}
+    }catch{}
+    draftSave.onclick=async()=>{
+      if(!form.reportValidity())return;
+      const descripcion=(form.elements.namedItem('descripcion') as HTMLTextAreaElement).value.trim();
+      if(!descripcion){draftStatus.textContent='Escribe qué observaste.';return;}
+      draftSave.disabled=true;
+      try{
+        const data={} as Pick<FichaLocal,typeof draftFields[number]>;
+        for(const field of draftFields)data[field]=(form.elements.namedItem(field) as HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement).value.trim();
+        const id=fichaActual || 'SMB-'+crypto.randomUUID().replace(/-/g,'').slice(0,12).toUpperCase();
+        await guardarFicha({...data,id,actualizado:new Date().toISOString(),referencia:referencia.value.trim(),fecha:fecha.value,fotos:Array.from(foto.files||[])});
+        fichaActual=id;draftDelete.hidden=false;draftStatus.textContent=`Ficha ${id} guardada con sus fotografías. Consulta Mis fichas y seguimiento. No se ha enviado.`;
+        try{localStorage.removeItem(draftKey);}catch{}
+        await cargarArchivo();
+      }catch{draftStatus.textContent='No se pudo guardar la ficha. Comprueba el espacio disponible o expórtala como PDF.';}
+      finally{draftSave.disabled=false;}
     };
     draftDelete.onclick=()=>{
-      try {
-        localStorage.removeItem(draftKey);
-        draftDelete.hidden=true;
-        draftStatus.textContent='Borrador eliminado del dispositivo. Los campos actuales siguen abiertos.';
-      } catch { draftStatus.textContent='No se pudo eliminar el borrador.'; }
+      if(!window.confirm('¿Abrir una ficha nueva? Los cambios que no hayas guardado se perderán.')) return;
+      fichaActual='';form.reset();draftDelete.hidden=true;draftStatus.textContent='Nueva ficha. Las anteriores siguen en tu archivo local.';
+      try{localStorage.removeItem(draftKey);}catch{}
     };
+    document.querySelector<HTMLButtonElement>("#nueva-observacion")!.onclick=()=>{
+      if(fichaActual || (form.elements.namedItem("descripcion") as HTMLTextAreaElement).value || foto.files?.length){if(!window.confirm("¿Abrir una ficha nueva? Los cambios sin guardar se perderán."))return;}
+      fichaActual="";form.reset();draftDelete.hidden=true;draftStatus.textContent="Nueva ficha. Las anteriores siguen en tu archivo local.";document.querySelector("#registrar")!.scrollIntoView({block:"start"});calle.focus({preventScroll:true});
+    };
+    void cargarArchivo();
   }
   const guardar = document.querySelector<HTMLButtonElement>('#guardar-reporte')!;
   const salir = document.querySelector<HTMLButtonElement>('#cerrar-sesion')!;

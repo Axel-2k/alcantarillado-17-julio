@@ -190,3 +190,24 @@ footer{background:#e8ece4;border-color:#cfd9cc}
  #previa:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr;gap:5mm;max-height:none!important;max-width:100%!important}
  #previa img{max-height:75mm;object-fit:contain;break-inside:avoid;aspect-ratio:auto}
 }
+
+/* Citizen archive and local follow-up */
+.hero-evidence-link{display:inline-block;color:#dce9e0;text-decoration:underline;text-underline-offset:5px;font-size:14px;margin-top:17px}
+.hero-evidence-link:hover{color:var(--civic-yellow)}
+.local-archive{margin-top:24px;background:#fff;border:1px solid #cbd5cc;border-top:3px solid #d4b23b;padding:clamp(18px,3.5vw,36px)}
+.local-toolbar{display:flex;gap:20px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.local-toolbar label{width:min(100%,460px);font-size:14px}.local-toolbar input{margin-bottom:0}
+#archivo-estado{font-size:15px;color:#455d50;line-height:1.5}
+.local-row{border-top:1px solid #d5ddd5;padding:20px 0;display:grid;grid-template-columns:1fr auto;gap:8px 24px}
+.local-row-header{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.local-code{font:12px monospace;color:#506357;letter-spacing:.04em}
+.local-state{font-size:12px;font-weight:700;background:#f3e8b9;color:#5d4d00;padding:5px 8px;border-radius:3px}
+.local-row h3{font-family:Georgia,serif;font-size:24px;line-height:1.2;grid-column:1/-1}
+.local-meta{color:#566c5f;font-size:13px;grid-column:1/-1}
+.local-description{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;max-width:770px}
+.local-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.local-actions button{font-size:14px}.local-delete{color:#77362b;text-decoration:underline;text-underline-offset:4px}
+.local-note{border-top:1px solid #d5ddd5;margin-top:18px;padding-top:15px;color:#506357;font-size:13px;line-height:1.55}
+.photo-preview{position:relative;min-width:0;margin:0}.photo-remove{display:block;margin-top:6px;font-size:13px;text-decoration:underline;color:#254b39;font-weight:600;padding:6px 4px}
+@media(max-width:760px){.local-toolbar{align-items:start;flex-direction:column;gap:8px}.local-row{grid-template-columns:1fr}.local-actions{margin-top:6px}.local-row h3{font-size:22px}}
+@media print{.photo-remove{display:none!important}}
