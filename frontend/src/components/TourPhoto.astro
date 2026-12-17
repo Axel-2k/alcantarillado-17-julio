@@ -1,0 +1,15 @@
+---
+import type { Foto } from '../turismo-data';
+interface Props { foto: Foto; priority?:boolean; class?:string }
+const {foto,priority=false,class:className=''}=Astro.props;
+---
+<figure class:list={['tour-photo',className]}>
+  <a class="tour-image" href={'/turismo/'+foto.file} data-photo={foto.file} data-photo-title={foto.title} data-photo-alt={foto.alt} aria-label={'Ampliar fotografía: '+foto.title}>
+    <img src={'/turismo/'+foto.file} alt={foto.alt} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':'auto'} decoding="async" width="1280" height="960" />
+    <span class="photo-expand" aria-hidden="true">+</span>
+  </a>
+  <figcaption><span><b>{foto.title}</b> · {foto.location}</span><span><a href={foto.source} target="_blank" rel="noopener">{foto.credit}</a>{foto.license && <>{' · '}<a href={foto.licenseUrl} target="_blank" rel="noopener">{foto.license}</a></>}</span></figcaption>
+</figure>
+<style>
+.tour-photo{margin:0;min-width:0}.tour-image{display:block;position:relative;overflow:hidden;background:#c4cec0;border-radius:3px}.tour-photo img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.tour-image:hover img{transform:scale(1.035)}.photo-expand{position:absolute;bottom:12px;right:12px;display:grid;place-items:center;background:#fffdf5;color:#183c2f;width:38px;height:38px;font-size:25px;line-height:1;border-radius:50%;font-family:Arial,sans-serif;box-shadow:0 3px 18px #0003}.tour-photo figcaption{display:flex;flex-wrap:wrap;gap:5px 12px;justify-content:space-between;font:12px/1.45 Arial,sans-serif;color:#59685d;margin-top:9px}.tour-photo figcaption a{text-decoration:underline;text-underline-offset:2px}.tour-photo figcaption b{font-weight:700;color:#223c2c}@media(prefers-reduced-motion:reduce){.tour-image img{transition:none}}
+</style>

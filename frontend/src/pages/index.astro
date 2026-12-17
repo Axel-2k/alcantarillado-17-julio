@@ -1,4 +1,6 @@
 ---
+import SiteNav from '../components/SiteNav.astro';
+import CantonPreview from '../components/CantonPreview.astro';
 import Sectores from '../components/Sectores.astro';
 import Lluvia from '../components/Lluvia.astro';
 import Archivo from '../components/Archivo.astro';
@@ -21,7 +23,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Documenta problemas de alcantarillado y drenaje en el cantón San Miguel de los Bancos. Prepara una ficha con ubicación, fecha y fotografía." />
-    <link rel="icon" href="/gota.svg" type="image/svg+xml" />
+    <link rel="icon" href="/escudo-smb.webp" type="image/webp" />
     <link rel="canonical" href="https://alcantarillado-en-alerta-smb.vercel.app/" />
     <meta property="og:title" content="Alcantarillado en Alerta SMB" />
     <meta property="og:url" content="https://alcantarillado-en-alerta-smb.vercel.app/" />
@@ -30,7 +32,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   <body class="bg-slate-50 text-slate-900 antialiased">
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
     <header>
-      <nav aria-label="Principal"><a href="/" class="brand"><span aria-hidden="true">↓</span><span class="brand-name">Alcantarillado <strong>en Alerta SMB</strong></span></a><div class="nav-links"><a href="#fotos">Evidencias</a><a href="#territorio">Mapa</a><a href="#simulaciones">Simulaciones</a><a href="#reportes">Seguimiento</a></div><a href="#registrar" class="pill">Reportar</a></nav>
+      <SiteNav section="alcantarillado"/>
       <div class="hero">
         <div class="hero-copy"><small>San Miguel de los Bancos · Pichincha</small>
         <h1>Alcantarillado<br/><em>en Alerta.</em></h1>
@@ -48,6 +50,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       </div>
     </header>
     <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
+      <CantonPreview/>
       <Archivo/>
       <PanelTerritorio/>
       <Sectores/>

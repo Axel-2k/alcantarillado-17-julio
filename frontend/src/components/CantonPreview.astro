@@ -1,0 +1,17 @@
+---
+const scenes=[
+ {file:'smb-parque.webp', title:'El corazón de Los Bancos', desc:'Parque central · fuente: Casa de la Cultura de Pichincha',source:'https://mapeo.ccepichincha.gob.ec/wp/listing/parque-central-san-miguel-de-los-bancos/'},
+ {file:'mindo-valle.webp', title:'La naturaleza de Mindo', desc:'Valle de Mindo · The lifted lorax, CC BY-SA 3.0',source:'https://commons.wikimedia.org/wiki/File:ViewOfMindoEcuador.JPG', license:'https://creativecommons.org/licenses/by-sa/3.0/'},
+ {file:'smb-milpe.webp',title:'El bosque también nos pertenece',desc:'Tucán del Chocó en Milpe · Don Henise, CC BY 2.0',source:'https://commons.wikimedia.org/wiki/File:Choco_Toucan_2015-06-08_(4)_(40326771691).jpg', license:'https://creativecommons.org/licenses/by/2.0/'}
+];
+---
+<section class="canton-preview" aria-labelledby="canton-title">
+ <div class="canton-intro"><div><p class="eyebrow">Nuestro territorio</p><h2 id="canton-title">Un cantón que merece ser cuidado.</h2></div><p>El cuidado del agua y de las calles también protege lo que hace especial a San Miguel de los Bancos: su gente, sus paisajes y su biodiversidad.</p></div>
+ <div class="canton-scenes">{scenes.map(scene=><figure><a href="/turismo/"><img src={'/turismo/'+scene.file} alt={scene.title} loading="lazy" width="640" height="440"/><span>{scene.title}</span></a><figcaption><a href={scene.source} target="_blank" rel="noopener">{scene.desc}</a>{scene.license && <> · <a href={scene.license} target="_blank" rel="noopener">Licencia</a></>}</figcaption></figure>)}</div>
+ <a href="/turismo/" class="canton-tour-link">Descubre el cantón <span aria-hidden="true">↗</span></a>
+</section>
+<style>
+.canton-preview{margin-bottom:56px;padding-bottom:34px;border-bottom:1px solid #c4cfc4}.canton-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:35px;align-items:end;margin-bottom:23px}.canton-intro>p{font-size:16px;color:#4c6259;line-height:1.65}.canton-scenes{display:grid;grid-template-columns:1.2fr 1.2fr .85fr;gap:14px}.canton-scenes figure{margin:0;min-width:0}.canton-scenes figure>a{position:relative;display:block;background:#29473a;overflow:hidden;border-radius:3px}.canton-scenes figure img{width:100%;height:215px;object-fit:cover;display:block;transition:transform .4s}.canton-scenes figure>a:hover img{transform:scale(1.035)}.canton-scenes figure span{display:block;position:absolute;left:0;bottom:0;color:white;background:#163b30e8;padding:10px 13px;font-weight:bold;font-size:14px;max-width:95%}.canton-scenes figcaption{font-size:11px;color:#56675b;margin-top:6px;line-height:1.4}.canton-scenes figcaption a{text-decoration:underline;text-underline-offset:2px}.canton-tour-link{display:inline-flex;gap:28px;align-items:center;text-decoration:underline;text-underline-offset:6px;margin-top:22px;font-weight:700;font-size:16px}.canton-tour-link span{font-size:20px}
+@media(max-width:760px){.canton-intro{grid-template-columns:1fr;gap:8px}.canton-scenes{grid-template-columns:1fr 1fr;gap:14px}.canton-scenes figure:first-child{grid-column:1/-1}.canton-scenes figure img{height:150px}.canton-scenes figure:first-child img{height:220px}.canton-scenes figure span{font-size:12px;padding:8px}.canton-intro>p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.canton-scenes figure img{transition:none}}
+</style>
