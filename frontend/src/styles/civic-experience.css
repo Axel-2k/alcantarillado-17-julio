@@ -1,0 +1,41 @@
+/* SMB's own civic interface: disciplined type, calm surfaces, geographic storytelling. */
+:root{--paper:#f8f9f6;--ink:#182820;--civic-green:#19452f;--civic-yellow:#f1ce56}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;background:var(--paper)!important;color:var(--ink)!important}
+header{background:#fff!important;color:var(--ink)!important;border-top:0!important}
+.civic-hero{max-width:1020px;margin:0 auto;text-align:center;padding:61px 24px 30px}
+.civic-overline{font-size:14px;font-weight:650;color:#44704f;margin-bottom:15px;letter-spacing:.02em}
+.civic-hero h1{font-family:inherit;font-size:clamp(54px,8vw,111px);font-weight:770;line-height:.94;letter-spacing:-.082em;margin:0 0 24px;color:#182a21}
+.civic-hero h1 span{color:#3c7251}
+.civic-lead{font-size:clamp(18px,2vw,23px);line-height:1.45;max-width:690px;margin:0 auto;color:#4e5e54;letter-spacing:-.018em}
+.civic-actions{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}
+.pill,.draft-button{border-radius:100px;padding:13px 20px}
+.civic-actions .pill{background:#1b4932;font-size:16px;color:white;padding:14px 24px}
+.civic-actions .pill:hover{background:#306244}
+.secondary-action{color:#275d40;text-decoration:none;font-weight:650;font-size:16px;display:inline-block}
+.secondary-action:hover{text-decoration:underline;text-underline-offset:4px}
+.civic-disclaimer{font-size:12px;color:#6d786f;margin-top:18px}
+main{max-width:1280px!important;padding-top:66px!important}
+main h2{font-family:inherit!important;font-size:clamp(31px,4.1vw,54px)!important;font-weight:740;letter-spacing:-.06em;line-height:1.02}
+.eyebrow,small{font-size:13px;letter-spacing:.02em;text-transform:none;color:#3f7553;font-weight:700}
+.rain-feature{display:grid;grid-template-columns:.9fr 1.25fr;gap:42px;align-items:center;padding-bottom:48px;border-bottom:1px solid #d8ded6;margin-bottom:62px}
+.rain-feature-copy h2{margin:10px 0 16px}
+.rain-feature-copy>p:not(.eyebrow){color:#536157;line-height:1.6;font-size:18px;margin:0 0 18px}
+.rain-feature .hero-film video{border-radius:16px;box-shadow:none}
+.rain-feature .hero-film figcaption{color:#5a685f;font-size:12px}
+#registrar{background:#fff;border:1px solid #e4e8e1;border-radius:21px}
+#registrar h2,#reportes h2{font-size:clamp(31px,3.5vw,45px)!important}
+input,select,textarea{border-radius:10px!important;border-color:#c8d1c8}
+.local-archive{border:1px solid #e0e6dc;border-radius:18px}
+.evidence-box{border-radius:12px;background:#f5f7f3}
+#reportes{margin-block:60px}
+.civic-sources{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;padding-block:32px 48px;border-top:1px solid #d8ded6}
+.civic-sources h2{margin-top:11px}
+.civic-sources p:not(.eyebrow){line-height:1.6;color:#59655d;font-size:16px;margin-top:15px;max-width:520px}
+.civic-sources ul{margin:0;padding:0;list-style:none}
+.civic-sources li{border-bottom:1px solid #d8ded6}
+.civic-sources li:first-child{border-top:1px solid #d8ded6}
+.civic-sources a{display:flex;justify-content:space-between;gap:28px;color:#284d37;text-decoration:none;font-weight:600;font-size:15px;padding:18px 0}
+.civic-sources a:hover{text-decoration:underline;text-underline-offset:4px}
+footer{background:#eef0eb!important}
+@media(max-width:730px){.civic-hero{padding:42px 18px 24px}.civic-hero h1{font-size:clamp(54px,12.7vw,83px);margin-bottom:20px}.civic-lead{font-size:18px}.civic-actions{gap:12px;margin-top:21px}.civic-disclaimer{font-size:11px}main{padding-top:34px!important}.rain-feature,.civic-sources{grid-template-columns:1fr;gap:20px;padding-bottom:30px;margin-bottom:36px}.rain-feature-copy>p:not(.eyebrow){font-size:16px}main h2{font-size:clamp(31px,8.4vw,47px)!important}}
+@media print{main{padding-top:0!important}}

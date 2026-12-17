@@ -1,5 +1,6 @@
 ---
 import SiteNav from '../components/SiteNav.astro';
+import SatelliteJourney from '../components/SatelliteJourney.astro';
 import CantonPreview from '../components/CantonPreview.astro';
 import Sectores from '../components/Sectores.astro';
 import Lluvia from '../components/Lluvia.astro';
@@ -8,6 +9,7 @@ import PanelTerritorio from '../components/PanelTerritorio.astro';
 import MediaSimulacion from '../components/MediaSimulacion.astro';
 import sectores from '../sectores.json';
 import '../styles/global.css';
+import '../styles/civic-experience.css';
 const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api' : '')).replace(/\/+$/, '');
 ---
 
@@ -33,13 +35,18 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
     <header>
       <SiteNav section="alcantarillado"/>
-      <div class="hero">
-        <div class="hero-copy"><small>San Miguel de los Bancos · Pichincha</small>
-        <h1>Alcantarillado<br/><em>en Alerta.</em></h1>
-        <p>Las lluvias afectan calles, viviendas y comercios. Ubica lo que ocurre en tu sector, documenta el problema y prepara una solicitud de revisión.</p>
-        <div class="hero-actions"><a class="pill" href="#registrar">Crear mi reporte</a><a href="#territorio" class="more">Explorar el mapa</a></div>
-        <a href="#fotos" class="hero-evidence-link">Consultar evidencias y fuentes reales ↓</a>
-        <div class="hero-note"><span aria-hidden="true"></span> Iniciativa ciudadana independiente</div></div>
+      <div class="civic-hero">
+        <p class="civic-overline">San Miguel de los Bancos · Pichincha</p>
+        <h1>Alcantarillado<br/><span>en alerta.</span></h1>
+        <p class="civic-lead">El agua necesita un camino. Juntos podemos documentar los problemas de drenaje del cantón y contribuir a que sean escuchados.</p>
+        <div class="civic-actions"><a class="pill" href="#registrar">Crear un reporte</a><a href="#fotos" class="secondary-action">Consultar evidencias <span aria-hidden="true">↗</span></a></div>
+        <p class="civic-disclaimer">Iniciativa ciudadana independiente · No es un servicio municipal.</p>
+      </div>
+      <SatelliteJourney/>
+    </header>
+    <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
+      <section class="rain-feature" aria-labelledby="rain-feature-title">
+        <div class="rain-feature-copy"><p class="eyebrow">El problema</p><h2 id="rain-feature-title">Cuando el agua no encuentra salida.</h2><p>Las lluvias pueden afectar calles, viviendas y comercios. Una inspección del lugar permite determinar qué está impidiendo el drenaje.</p><a class="secondary-action" href="#simulaciones">Comprender el sistema de drenaje ↓</a></div>
         <figure class="hero-film">
           <video id="hero-video" controls muted loop playsinline preload="none" poster="/media/portada.webp" width="960" height="540" aria-label="Simulación ilustrativa de una calle durante la lluvia">
             <source src="/media/portada.mp4" type="video/mp4"/>
@@ -47,10 +54,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
           </video>
           <figcaption>Recreación visual generada con IA · No constituye evidencia de un incidente real</figcaption>
         </figure>
-      </div>
-    </header>
-    <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
-      <CantonPreview/>
+      </section>
       <Archivo/>
       <PanelTerritorio/>
       <Sectores/>
@@ -139,6 +143,11 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <section class="rain-lab" aria-labelledby="rain-title">
         <div><p class="eyebrow">Simulación interactiva</p><h2 id="rain-title">Observa la lluvia.</h2><p>Prueba distintas intensidades y observa una representación simplificada del agua acumulada en una calle con pendiente. No muestra resultados de mediciones reales.</p></div>
         <Lluvia/>
+      </section>
+      <CantonPreview/>
+      <section class="civic-sources" aria-labelledby="sources-title">
+        <div><p class="eyebrow">Referencias</p><h2 id="sources-title">Fuentes documentales.</h2><p>Consulta los documentos y mapas que respaldan los antecedentes de este proyecto. Los estudios históricos no son diagnósticos actuales de toda la red.</p></div>
+        <ul><li><a href="https://repositorio.puce.edu.ec/items/59818f84-40fa-4d4d-a5b4-a5bb4f3e975b" target="_blank" rel="noopener">PUCE · Estudio de alcantarillado de Mindo <span>↗</span></a></li><li><a href="https://gadmsmb.gob.ec/images/Ley_Transparencia/LEY%20DE%20TRANSPARENCIA/2015/PDyOT__2015_2025.pdf" target="_blank" rel="noopener">GAD San Miguel de los Bancos · PDOT 2015–2025 <span>↗</span></a></li><li><a href="https://www.radiopichincha.com/prefectura-de-pichincha-atiende-emergencias-viales-por-las-lluvias/" target="_blank" rel="noopener">Radio Pichincha · Antecedentes viales <span>↗</span></a></li><li><a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/" target="_blank" rel="noopener">NASA · Blue Marble (2002) <span>↗</span></a></li></ul>
       </section>
     </main>
 
@@ -357,16 +366,16 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     setFiles(Array.from(files));
   });
   const video = document.querySelector<HTMLVideoElement>('#hero-video');
-  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (!connection?.saveData) void video.play().catch(() => {});
-  }
   if (video) {
     video.addEventListener('play', () => document.querySelectorAll<HTMLVideoElement>('.story video').forEach(v => v.pause()));
     if ('IntersectionObserver' in window) {
+      let autoPlayed=false;
+      const motion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const saveData=(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
       const observer = new IntersectionObserver(entries => {
         if (!entries[0].isIntersecting && !video.paused) video.pause();
-      }, {threshold:0.1});
+        else if(entries[0].intersectionRatio>=.5 && !autoPlayed && !motion && !saveData){autoPlayed=true;void video.play().catch(()=>{});}
+      }, {threshold:[0.1,0.5]});
       observer.observe(video);
     }
   }

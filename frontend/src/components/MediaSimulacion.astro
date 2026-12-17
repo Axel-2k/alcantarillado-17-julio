@@ -32,7 +32,7 @@ const escenas = [
 <script>
   const videos=Array.from(document.querySelectorAll<HTMLVideoElement>('.story video'));
   videos.forEach(video=>video.addEventListener('play',()=>{
-    [...videos, ...Array.from(document.querySelectorAll<HTMLVideoElement>('.hero video'))].forEach(other=>{if(other!==video)other.pause();});
+    [...videos, ...Array.from(document.querySelectorAll<HTMLVideoElement>('#hero-video'))].forEach(other=>{if(other!==video)other.pause();});
   }));
 </script>
 <style>

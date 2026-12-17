@@ -1,0 +1,80 @@
+/* An original visual identity for the Chocó Andino: alpine editorial clarity, lush natural textures, and warm cultural detail. */
+:root{--paper:#fcfcf8;--ink:#23372b;--green:#254b32;--gold:#d5b654;--line:#dae0d5;--muted:#526158}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;color:#202e25;background:var(--paper)}
+header{border-top:0}
+h1,h2{font-family:inherit;font-weight:720;letter-spacing:-.065em}
+h2{font-size:clamp(38px,5.1vw,72px);line-height:1.02}
+h1 em,h2 em{font-style:normal;font-weight:inherit;color:inherit}
+h3{font-family:inherit;font-weight:650;letter-spacing:-.045em}
+.kicker{font-size:12px!important;letter-spacing:.03em;text-transform:none}
+.button{border-radius:100px;padding:14px 20px}
+.button.primary{background:#20462f}
+.tour-hero{position:relative;display:block;max-width:1600px;padding:0;margin:20px auto 0;min-height:0}
+.tour-hero-photo{position:relative}
+.tour-hero-photo .tour-image{aspect-ratio:2.15;min-height:515px;background:#243e2c;border-radius:12px;isolation:isolate}
+.tour-hero-photo .tour-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061b12b8 0%,#0a1c1366 38%,#05190a0a 77%);pointer-events:none}
+.tour-hero-photo img{object-position:50% 52%;filter:brightness(.92)}
+.tour-hero-photo .photo-expand{z-index:1;bottom:17px;right:17px}
+.tour-hero-photo .tour-photo figcaption{color:#58675d;margin-top:8px;font-size:11px}
+.tour-hero-content{position:absolute;z-index:2;pointer-events:none;top:50%;left:clamp(25px,6vw,88px);transform:translateY(calc(-50% - 14px));max-width:680px;width:calc(100% - 50px);color:#fff}
+.tour-hero-content .kicker{color:#f9f9f1;font-weight:650;font-size:14px!important;letter-spacing:.03em;margin-bottom:20px}
+.tour-hero h1{font-size:clamp(59px,8vw,120px);font-weight:760;letter-spacing:-.075em;line-height:.95;color:white;margin-bottom:20px;text-shadow:0 1px 23px #00130530}
+.hero-description{font-size:clamp(17px,2vw,23px);line-height:1.45;max-width:485px;color:#f5f7ed}
+.hero-links{margin-top:29px;gap:20px;pointer-events:auto}
+.hero-links .button.primary{background:white;color:#20422d;border:0;padding:15px 23px;box-shadow:none;border-radius:100px}
+.hero-links .button.primary:hover{background:#e4eddf}
+.hero-plain{color:white;text-decoration:none;font-size:15px;font-weight:650}
+.hero-plain:hover{color:#fce3a0;text-decoration:underline}
+.destination-nav{border-color:#d9ded5;margin-top:29px}
+.destination-nav>a{padding:25px 25px;border-color:#d9ded5}
+.destination-nav strong{font-family:inherit;font-weight:650;font-size:25px;letter-spacing:-.045em}
+.destination-nav span:not(.dest-arrow){color:#536459}
+.destination-nav>a:hover{background:#f0f3ec}
+.section-intro{gap:38px}
+.section-intro h2 em{font-style:normal;color:#50744e}
+.tour-section{padding-block:83px 72px}
+.bancos-layout{grid-template-columns:1.35fr .9fr;gap:45px}
+.bancos-secondary{padding-top:65px}
+.bancos-layout .tour-image,.mindo-section .tour-image{border-radius:6px}
+.experience-list{margin-top:53px}
+.experience-list h3{font-weight:650}
+.mindo-section{background:#0b2b20;color:#f3f3e9;position:relative;overflow:hidden}
+.mindo-inner{padding-block:94px 82px}
+.mindo-section .section-intro h2{font-size:clamp(51px,6.3vw,96px);line-height:.96;letter-spacing:-.065em;font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.mindo-section .section-intro h2 em{color:#ced9b5;font-weight:400;font-style:italic}
+.mindo-section .kicker{color:#c4d3b9}
+.mindo-grid{grid-template-columns:1.4fr .8fr;gap:35px}
+.mindo-feature .tour-photo img{aspect-ratio:1.22!important}
+.mindo-section h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(27px,3.2vw,40px)}
+.mindo-stories article:last-child h3{font-size:25px}
+.mindo-section .mindo-facts strong{color:#d6e0bc}
+.mindo-section .underlink{color:#e8e8bd}
+.mindo-section .mindo-facts{border-color:#ffffff35}
+.food-section,.history-section,.tour-references{--ink:#373d2e;--muted:#646556;--line:#d6d1c3;--paper:#f0ecdf}
+.food-section h2,.history-section h2,.tour-references h2,.bernabe-section h2,.practical h2,.back-to-civic h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em;color:var(--ink)}
+.food-section h2 em,.history-section h2 em{font-style:italic;color:#576e48}
+.food-section .food-row h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:30px}
+.food-filters button{border-radius:100px;padding:11px 20px}
+.food-row{padding-block:27px}
+.food-row .button.outlined{border-radius:1px}
+.history-section{background:#eae4d4}
+.history-inner{padding-block:88px;gap:72px}
+.history-inner .tour-image{border-radius:0}
+.history-inner .timeline{margin-top:35px}
+.history-inner .timeline>div{padding:19px 0;border-color:#c4c0af}
+.history-inner .tour-photo img{aspect-ratio:.89!important}
+.bernabe-section,.practical,.back-to-civic{padding-block:45px}
+.tour-references{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;padding-block:55px;border-bottom:1px solid #d7d8cc}
+.tour-references h2{font-size:clamp(34px,4.2vw,48px);margin-bottom:15px}
+.tour-references p{max-width:470px}
+.reference-list a{display:flex;justify-content:space-between;gap:20px;padding:17px 0;text-decoration:none;border-bottom:1px solid #d7d8cc;font-weight:600;font-size:15px;color:#354b35}
+.reference-list a:first-child{border-top:1px solid #d7d8cc}
+.reference-list a:hover{text-decoration:underline;text-underline-offset:4px}
+footer{background:#eae4d4}
+.footer-wrap,.footer-wrap p{color:#475346}
+.footer-wrap a{color:#294831}
+.back-to-civic{border:0}
+@media(min-width:1640px){.tour-hero{margin-inline:auto}}
+@media(max-width:1640px){.tour-hero{margin:20px 30px 0}}
+@media(max-width:1000px){.tour-hero-photo .tour-image{aspect-ratio:1.8;min-height:440px}.section-intro{gap:26px}.bancos-layout{gap:26px}.bancos-secondary{padding-top:38px}.mindo-inner{padding-block:65px}.history-inner{gap:35px}}
+@media(max-width:730px){.tour-hero{margin:9px 12px 0;display:block;padding:0}.tour-hero-photo .tour-image{aspect-ratio:auto;height:490px;min-height:0;border-radius:8px}.tour-hero-photo .tour-image::after{background:linear-gradient(180deg,#06170b1f,#071b127d 35%,#05170cb8 100%)}.tour-hero-photo img{object-position:58% center}.tour-hero-content{top:auto;bottom:55px;left:20px;transform:none;width:calc(100% - 40px)}.tour-hero h1{font-size:clamp(49px,12vw,76px);margin-bottom:15px}.tour-hero-content .kicker{margin-bottom:12px;font-size:12px!important}.hero-description{font-size:17px;max-width:330px}.hero-links{margin-top:20px;gap:14px}.hero-links .button.primary{padding:13px 16px;font-size:13px}.hero-plain{font-size:13px}.tour-hero-photo .photo-expand{bottom:11px;right:11px;width:32px;height:32px;font-size:20px}.tour-hero-photo .tour-photo figcaption{padding:0 5px;font-size:10px}.destination-nav{margin-top:20px}.destination-nav>a{padding:17px 9px}.tour-section{padding-block:48px}.section-intro h2{font-size:clamp(37px,10.2vw,62px)}.bancos-layout,.mindo-grid{grid-template-columns:1fr;gap:25px}.bancos-secondary{padding:0}.mindo-inner{padding-block:55px}.mindo-section .section-intro h2{font-size:clamp(48px,12.5vw,76px)}.mindo-stories article:last-child h3{font-size:24px}.history-inner{padding-block:52px;gap:26px}.history-inner .tour-photo img{aspect-ratio:1.17!important}.food-section .food-row h3{font-size:25px}.tour-references{grid-template-columns:1fr;gap:16px}}
