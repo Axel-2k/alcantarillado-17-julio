@@ -7,7 +7,7 @@
     <div class="sat-map" id="sat-map" aria-hidden="true"></div>
     <div class="sat-earth" id="sat-earth"><img src="/mapa/tierra.webp" alt="Imagen de la Tierra, hemisferio occidental, NASA Blue Marble" width="1152" height="1152" decoding="async" fetchpriority="high"/></div>
     <div class="sat-hud" aria-hidden="true">
-      <span class="sat-location">Vista desde el espacio</span>
+      <span class="sat-location">Recorrido satelital</span>
       <strong id="sat-place">Planeta Tierra</strong>
       <span id="sat-detail">Hemisferio occidental</span>
     </div>
@@ -30,7 +30,7 @@
   const progress=document.getElementById('sat-progress')!;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const town:[number,number]=[0.0231,-78.895];
-  let map:any,layer:any,leafletPromise:Promise<any>|undefined;
+  let map:any,layer:any,marker:any,leafletPromise:Promise<any>|undefined;
   let active=false,run=0,started=false;
   const delay=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
   function library(){
@@ -60,9 +60,10 @@
       const timer=setTimeout(()=>finish(false),9500);layer.on('tileload',success);
     });
     if(!loaded){map.remove();map=undefined;throw new Error('Imágenes satelitales no disponibles');}
-    L.circleMarker(town,{radius:9,color:'#ffffff',weight:3,fillColor:'#f6cf54',fillOpacity:1,opacity:1}).addTo(map).bindTooltip('San Miguel de los Bancos',{direction:'top',permanent:false});
+
   }
   async function flight(id:number){
+    marker?.remove();marker=undefined;
     locationLabel('Planeta Tierra','Hemisferio occidental',2);
     status.textContent='Cargando el mapa satelital…';
     stage.classList.remove('sat-map-visible','sat-zoom-earth');
@@ -70,6 +71,7 @@
     try{
       await setup();if(id!==run)return;
       map.setView([-7,-77],4,{animate:false});
+      status.textContent='Recorrido geográfico · Imágenes satelitales de referencia.';
       if(reduced.matches){
         stage.classList.add('sat-map-visible');
         map.setView(town,14,{animate:false});locationLabel('San Miguel de los Bancos','Pichincha · Ecuador',100);
@@ -84,6 +86,9 @@
         map.flyTo(town,14,{duration:2.1,easeLinearity:.25});locationLabel('San Miguel de los Bancos','Cabecera cantonal',100);
         await delay(2300);if(id!==run)return;
       }
+      map.stop();map.setView(town,14,{animate:false});
+      const L=(window as any).L;
+      marker=L.circleMarker(town,{radius:8,color:'#ffffff',weight:3,fillColor:'#f6cf54',fillOpacity:1,opacity:1}).addTo(map);
       button(false,'Repetir recorrido');
       status.textContent='Ubicación de referencia de la cabecera cantonal · No es una imagen en tiempo real.';
     }catch{
@@ -100,9 +105,9 @@
   window.addEventListener('resize',()=>map?.invalidateSize());
 </script>
 <style>
-.satellite-journey{max-width:1280px;margin:0 auto;padding:38px 32px 36px;color:#172420}
+.satellite-journey{max-width:1280px;margin:0 auto;padding:25px 32px 36px;color:#172420}
 .sat-header{display:grid;grid-template-columns:1.3fr .95fr;gap:42px;align-items:end;margin-bottom:22px}
-.sat-header h2{font-family:inherit;font-size:clamp(40px,5.6vw,76px)!important;font-weight:720;line-height:1;letter-spacing:-.065em;margin:10px 0 0}
+.sat-header h2{font-family:inherit;font-size:clamp(35px,4.4vw,57px)!important;font-weight:720;line-height:1;letter-spacing:-.065em;margin:10px 0 0}
 .sat-kicker{font-size:13px;font-weight:700;letter-spacing:.035em;color:#327153;margin:0}
 .sat-header>p{font-size:clamp(16px,1.6vw,20px);line-height:1.6;color:#55605b;max-width:440px;padding-bottom:4px}
 .sat-stage{position:relative;overflow:hidden;background:#000;border-radius:22px;isolation:isolate;min-height:440px;height:clamp(440px,49vw,610px);color:#fff}

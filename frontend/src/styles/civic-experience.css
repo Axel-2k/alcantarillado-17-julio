@@ -2,9 +2,9 @@
 :root{--paper:#f8f9f6;--ink:#182820;--civic-green:#19452f;--civic-yellow:#f1ce56}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;background:var(--paper)!important;color:var(--ink)!important}
 header{background:#fff!important;color:var(--ink)!important;border-top:0!important}
-.civic-hero{max-width:1020px;margin:0 auto;text-align:center;padding:61px 24px 30px}
+.civic-hero{max-width:1020px;margin:0 auto;text-align:center;padding:45px 24px 20px}
 .civic-overline{font-size:14px;font-weight:650;color:#44704f;margin-bottom:15px;letter-spacing:.02em}
-.civic-hero h1{font-family:inherit;font-size:clamp(54px,8vw,111px);font-weight:770;line-height:.94;letter-spacing:-.082em;margin:0 0 24px;color:#182a21}
+.civic-hero h1{font-family:inherit;font-size:clamp(54px,7vw,96px);font-weight:770;line-height:.94;letter-spacing:-.082em;margin:0 0 19px;color:#182a21}
 .civic-hero h1 span{color:#3c7251}
 .civic-lead{font-size:clamp(18px,2vw,23px);line-height:1.45;max-width:690px;margin:0 auto;color:#4e5e54;letter-spacing:-.018em}
 .civic-actions{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}
