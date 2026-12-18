@@ -135,3 +135,6 @@ html[data-dark] body .tour-hero .tour-photo figcaption{background-color:transpar
 html[data-dark] body .site-navigation{border-bottom-color:#fafaf82b!important}
 body #sat-stage .sat-controls :is(button,a){border-radius:13px}
 body #sat-stage .sat-controls button{background-color:#f5cf48;color:#102d23}
+/* Film timeline: override general form styling in both themes */
+html body .flight-toolbar #flight-seek,html[data-dark] body .flight-toolbar #flight-seek{appearance:none;-webkit-appearance:none;min-height:0!important;height:4px!important;max-height:4px!important;padding:0!important;margin:0!important;background:linear-gradient(90deg,#f5cf48 var(--played,0%),#47544e var(--played,0%))!important;border:none!important;box-shadow:none!important}
+html[data-dark] body .flight-foot p{color:#bad0c3!important}
