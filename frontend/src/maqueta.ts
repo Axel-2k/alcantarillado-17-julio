@@ -39,13 +39,13 @@ export function mount(host:HTMLElement){
  function tick(t:number){frame=0;if(!visible||paused)return;
  if(t-last>32){last=t;for(let i=0;i<drops.count;i++)drops.setMatrixAt(i,mat.makeTranslation((i*1.67)%8-4,4-((i*.371+t*.004)%4),(i*1.13)%3-1.5));drops.instanceMatrix.needsUpdate=true;draw()}
  frame=requestAnimationFrame(tick)}
- function run(){cancelAnimationFrame(frame);tick(performance.now());get('pausa').textContent=paused?'Animar':'Pausar'}
+ function run(){cancelAnimationFrame(frame);tick(performance.now());get('pausa-modelo').textContent=paused?'Animar':'Pausar'}
  function reset(){camera.position.set(5,4.6,14);controls.target.set(0,-.5,0);controls.update();ground.checked=layers.visible=true;draw()}
  controls.addEventListener('change',draw);get('modelo').addEventListener('resetview',reset);
  ground.onchange=()=>{layers.visible=ground.checked;draw()};
  get('girar').onclick=()=>{camera.position.applyAxisAngle(new T.Vector3(0,1,0),.5);controls.update()};
  for(const [id,k] of [['zoom',.84],['menos',1.19]] as const)get(id).onclick=()=>{camera.position.setLength(T.MathUtils.clamp(camera.position.length()*k,7,24));controls.update()};
- get('pausa').onclick=()=>{paused=!paused;run()};
+ get('pausa-modelo').onclick=()=>{paused=!paused;run()};
  reset();host.replaceChildren(renderer.domElement);get('orbita').hidden=false;
  new ResizeObserver(()=>{renderer.setSize(host.clientWidth,host.clientHeight,false);camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();draw()}).observe(host);
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()}).observe(host);
