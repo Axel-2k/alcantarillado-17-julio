@@ -51,3 +51,87 @@ html[data-dark] body a.button.outlined,html[data-dark] .history-source a,html[da
 html[data-dark] body .tour-section a.button.outlined:hover{background:#376b4a!important}
 html[data-dark] body :is(.bg-amber-50,.bg-slate-50,.bg-white,.draft-button,.local-actions,.evidence-box,.upload-heading,.map-top,.map-note,.local-row-header,.sector-button:not([aria-pressed=true])){background-color:#193e31!important;color:#fafaf8!important}
 html[data-dark] body .leaflet-control-attribution,html[data-dark] body .leaflet-control-attribution a{color:#102d23!important}
+/* Navigation, controls and keyboard states */
+:root{--control:#102d23;--quiet:#50655b;--edge:#102d2330;--wash:#102d230b;--accent:#265c41}
+html[data-dark]{--control:#fafaf8;--quiet:#bad0c3;--edge:#fafaf834;--wash:#fafaf810;--accent:#f5cf48}
+svg.line-arrow{display:inline-block;vertical-align:-.18em;width:1.12em;height:1.12em;flex:none}
+#menu-trigger,.site-navigation .mobile-main{display:none}
+body .site-navigation{border-bottom:1px solid var(--edge)}
+body .site-navigation .canton-cta,body .pill,body .hero-links .button.primary,body .atlas button,body button.smb-tool,body .draft-button,body .sat-controls :is(a,button){box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;border-radius:13px;font:600 14px/1.22 'Inter Variable',sans-serif;letter-spacing:-.02em;text-decoration:none;padding:12px 17px;transition:background .18s,transform .18s;box-shadow:none;cursor:pointer}
+body :is(.atlas button,button.smb-tool,.draft-button){background:var(--wash);border:1px solid var(--edge);color:var(--control)}
+body :is(.atlas button,button.smb-tool,.draft-button):hover{background:var(--accent)!important;color:var(--porcelain)!important}
+html[data-dark] body :is(.atlas button,button.smb-tool,.draft-button):hover{color:#102d23!important}
+body :is(button,.pill,.button,.canton-cta):active{transform:scale(.97)}
+body .site-navigation .mode-switch a[aria-current]{border-radius:10px}
+body .hero-links{display:flex;align-items:center;gap:20px}
+body .hero-links .hero-plain{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:550}
+body .hero-links .button.primary{background:#fff;color:#102d23}
+body #destinos,body #destinos a{border-color:var(--edge);color:var(--control)}
+body #destinos a{padding:24px 58px 24px 8px}
+body #destinos a:hover{background:var(--wash)}
+body #destinos strong{color:var(--control);font-weight:600}
+body #destinos span:not(.dest-arrow){color:var(--quiet);font-size:14px;max-width:none}
+body #destinos .dest-arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:grid;place-items:center;color:var(--control);width:40px;height:40px;border:1px solid var(--edge);border-radius:50%;font-size:17px;transition:background .2s}
+body #destinos a:hover .dest-arrow{background:var(--control);color:var(--porcelain)}
+html[data-dark] body #destinos a:hover .dest-arrow{color:#102d23}
+html[data-dark] body .tour-section h2 em{color:#b8d4ac}
+html[data-dark] body .tour-photo figcaption,html[data-dark] body .tour-photo figcaption :is(a,b),html[data-dark] body .sat-caption,html[data-dark] body .sat-caption a{background:transparent!important;color:var(--quiet)!important}
+html[data-dark] body .tour-section .tour-photo .photo-expand{background:#102d23;color:white!important}
+body .journey-bar{display:flex;align-items:center;gap:24px;color:var(--control);padding:16px 0;border-bottom:1px solid var(--edge)}
+body .route-picker{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-right:auto}
+body .route-picker button,#menu-trigger{border:1px solid var(--edge);color:var(--control);border-radius:50%;width:44px;height:44px;background:transparent;align-items:center;justify-content:center;padding:0;cursor:pointer}
+body .route-picker button{display:flex}
+body .route-picker button:disabled{opacity:.32;cursor:default}
+body .route-picker button:enabled:hover,#menu-trigger:hover{background:var(--wash)}
+.scale-name{text-align:center}
+.scale-name label{display:flex;justify-content:center;align-items:center;position:relative}
+body #scale{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;border:none;background:transparent!important;cursor:pointer;padding:0 15px 0 0;color:var(--control);font:650 16px/1.2 'Inter Variable',sans-serif;width:145px;height:42px;margin:0}
+.scale-name label svg{position:absolute;right:3px;pointer-events:none}
+.ticks{display:flex;justify-content:center;align-items:center;gap:5px}
+.ticks i{width:5px;height:5px;border-radius:8px;background:var(--edge)}
+.ticks i.current{background:var(--accent);width:19px}
+body .scroll-choice,body .skip-flight{display:flex;align-items:center;gap:10px;font:550 13px/1.3 'Inter Variable',sans-serif;min-height:44px;cursor:pointer;text-decoration:none;color:var(--control)}
+body .skip-flight{color:var(--quiet);gap:4px}
+html body #scroll-flight{appearance:none;-webkit-appearance:none;border:0!important;border-radius:30px!important;background:#85988e!important;width:38px;height:23px;min-height:0;margin:0;padding:3px;cursor:pointer;display:block}
+html body #scroll-flight:checked{background:var(--accent)!important}
+#scroll-flight:before{content:'';display:block;width:17px;height:17px;border-radius:50%;background:white;transition:transform .2s}
+#scroll-flight:checked:before{transform:translateX(15px)}
+html[data-dark] #scroll-flight:checked:before{background:#102d23}
+body .sat-controls{bottom:42px}
+body .sat-controls button{background:#f5cf48;color:#102d23}
+body .sat-controls a{background:#102d23ed;color:white}
+@media(max-width:820px){
+body .site-navigation .canton-nav{display:flex;flex-wrap:nowrap;gap:10px;padding:12px 4vw;min-height:0}
+body .site-navigation .mode-switch,.site-navigation .brand-caption{display:none}
+body .site-navigation .canton-brand{font-size:14px;gap:8px}
+body .site-navigation .canton-brand strong{font-size:14px}
+body .site-navigation .canton-brand img{width:36px;height:36px;border-radius:7px}
+#menu-trigger{display:flex;border:0;width:40px;flex-shrink:0}
+#menu-trigger path{transform-origin:center;transition:transform .2s}
+#menu-trigger[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(4px)}
+#menu-trigger[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-4px)}
+body .site-navigation .canton-cta{font-size:13px;padding:10px 16px;min-height:40px}
+body #site-links{display:none}
+body #site-links.expanded{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;text-align:left;padding:8px 5vw 20px;white-space:normal}
+body #site-links a{display:flex;align-items:center;min-height:46px;font-size:14px;font-weight:550;border-top:1px solid var(--edge)}
+body #site-links #theme{width:100%;font-size:16px}
+body .journey-bar{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0 6px}
+body .route-picker{grid-column:1/-1;margin:0;gap:0}
+body .hero-links,body .sat-controls{gap:10px;flex-wrap:wrap}
+body .hero-links .button.primary,body .hero-links .hero-plain,body .sat-controls :is(a,button){font-size:13px;gap:5px;min-height:44px}
+body .hero-links .button.primary,body .sat-controls :is(a,button){padding:12px}
+body .hero-links .hero-plain{padding:8px 0}
+body .tour-hero .photo-expand{top:14px;right:14px;bottom:auto}
+body .tour-hero .tour-photo figcaption{font-size:11px;gap:4px 10px}
+body .civic-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body .civic-actions .pill{grid-column:1/-1;min-height:49px}
+body .civic-actions a:not(.pill){font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:44px;color:var(--control);text-decoration:none}
+}
+@media(max-width:370px){body .site-navigation .canton-nav{gap:4px}body .site-navigation .canton-cta{padding:9px 11px}body .sat-controls{gap:5px}body .sat-controls :is(a,button){font-size:12px;padding:10px 8px}}
+html[data-dark] body .journey-bar #scroll-flight:not(:checked){background-color:#658276!important}
+html[data-dark] body .journey-bar #scroll-flight:checked{background-color:#f5cf48!important}
+html[data-dark] body .satellite-journey .route-picker #scale{background-color:transparent!important}
+html[data-dark] body .tour-hero .tour-photo figcaption{background-color:transparent!important}
+html[data-dark] body .site-navigation{border-bottom-color:#fafaf82b!important}
+body #sat-stage .sat-controls :is(button,a){border-radius:13px}
+body #sat-stage .sat-controls button{background-color:#f5cf48;color:#102d23}

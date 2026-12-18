@@ -12,11 +12,13 @@ const tourism=section==='turismo';
     </a>
     <div class="mode-switch" aria-label="Secciones de la plataforma">
       <a href="/" aria-current={section==='alcantarillado'?'page':undefined}>Alcantarillado</a>
-      <a href="/turismo/" aria-current={tourism?'page':undefined}>Turismo <span aria-hidden="true">↗</span></a>
+      <a href="/turismo/" aria-current={tourism?'page':undefined}>Turismo</a>
     </div>
     <a href={'/#registrar'} class="canton-cta">Reportar</a>
+    <button id="menu-trigger" aria-controls="site-links" aria-expanded="false" aria-label="Menú de navegación"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
   </nav>
-  <div class="sub-navigation" aria-label={tourism?'Navegación turística':'Navegación de alcantarillado'}>
+  <div id="site-links" class="sub-navigation" aria-label={tourism?'Navegación turística':'Navegación de alcantarillado'}>
+    <a class="mobile-main" href="/">Alcantarillado</a><a class="mobile-main" href="/turismo/">Turismo</a>
     <a href="/naturaleza/" aria-current={section==='naturaleza'?'page':undefined}>Naturaleza</a>
     <a href="/turismo/#gastronomia">Gastronomía</a>
     {tourism?<><a href="#los-bancos">Los Bancos</a><a href="#mindo">Mindo</a><a href="#historia-local">Historia</a></>:<><a href="/#fotos">Evidencias</a><a href="/#recorrido-satelital">Territorio</a><a href="/#modelo">Modelo 3D</a><a href="/#simulaciones">Simulaciones</a><a href="/#reportes">Seguimiento</a></>}
@@ -42,6 +44,12 @@ const tourism=section==='turismo';
 </style>
 
 <script>
+const trigger=document.getElementById('menu-trigger')!;
+const links=document.getElementById('site-links')!;
+function toggle(open:boolean){trigger.setAttribute('aria-expanded',String(open));links.classList.toggle('expanded',open)}
+trigger.onclick=()=>toggle(!links.classList.contains('expanded'));
+links.addEventListener('click',e=>{if((e.target as Element).closest('a'))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('expanded')){toggle(false);trigger.focus()}});
 const theme=document.querySelector<HTMLSelectElement>('#theme')!;
 const os=matchMedia('(prefers-color-scheme: dark)');
 function apply(){document.documentElement.toggleAttribute('data-dark',theme.value==='dark'||theme.value==='auto'&&os.matches)}

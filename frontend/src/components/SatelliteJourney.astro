@@ -11,10 +11,19 @@
       <strong id="sat-place">Planeta Tierra</strong>
       <span id="sat-detail">Hemisferio occidental</span>
     </div>
-    <div class="sat-controls"><button id="sat-play" type="button" aria-label="Reproducir recorrido satelital"><span id="sat-icon" aria-hidden="true">▶</span> <span id="sat-button-text">Ver recorrido</span></button><a href="#territorio">Explorar sectores <span aria-hidden="true">↗</span></a></div>
+    <div class="sat-controls"><button id="sat-play" type="button" aria-label="Reproducir recorrido satelital"><span id="sat-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13L14 8z"/></svg></span> <span id="sat-button-text">Ver recorrido</span></button><a href="#territorio">Explorar sectores <span aria-hidden="true"><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div>
     <div class="sat-track" aria-hidden="true"><span id="sat-progress"></span></div>
   </div>
-  <label class="scroll-choice"><input type="checkbox" id="scroll-flight"/> Recorrer al desplazar la página</label><div class="steps">{['Tierra','Sudamérica','Ecuador','Pichincha','Los Bancos','Calles'].map((t,i)=><button data-step={i}>{t}</button>)}<a href="#territorio">Omitir ↓</a></div>
+  <div class="journey-bar">
+    <div class="route-picker">
+      <button id="back-scale" aria-label="Escala anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="scale-name"><label><select id="scale" aria-label="Ir a una escala">{['Tierra','Sudamérica','Ecuador','Pichincha','Los Bancos','Calles'].map((t,i)=><option value={i}>{t}</option>)}</select><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg></label>
+      <div class="ticks" aria-hidden="true">{Array.from({length:6},()=><i></i>)}</div></div>
+      <button id="next-scale" aria-label="Escala siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <label class="scroll-choice"><input type="checkbox" role="switch" id="scroll-flight"/>Avanzar al deslizar</label>
+    <a class="skip-flight" href="#territorio">Omitir <svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+  </div>
   <div class="sat-caption"><p id="sat-status" role="status" aria-live="polite">Mapa geográfico de referencia · No representa inundaciones en tiempo real.</p><p><a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/" target="_blank" rel="noopener">NASA Blue Marble</a> · <a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener">Esri World Imagery</a> · <a href="https://www.openstreetmap.org/node/249597923" target="_blank" rel="noopener">Ubicación OSM</a></p></div>
   <noscript><p>Activa JavaScript para ver el acercamiento satelital. <a href="https://www.google.com/maps/search/?api=1&amp;query=0.0231,-78.895" target="_blank" rel="noopener">Ver ubicación en el mapa.</a></p></noscript>
 </section>
@@ -42,10 +51,11 @@
     return leafletPromise;
   }
   const locationLabel=(name:string,description:string,pct:number)=>{
+    highlight(name==='San Miguel de los Bancos'&&pct?4:Math.max(0,Array.from(steps).findIndex(o=>o.text===name)));
     place.textContent=name;detail.textContent=description;progress.style.width=pct+'%';
   };
   function button(running:boolean,label:string){
-    active=running;btnText.textContent=label;icon.textContent=running?'Ⅱ':'▶';btn.setAttribute('aria-label',label);
+    active=running;btnText.textContent=label;icon.querySelector('path')!.setAttribute('d',running?'M3 2h4v12H3zM10 2h4v12h-4z':'M3 1.5v13L14 8z');btn.setAttribute('aria-label',label);
   }
   async function setup(){
     const L=await library();
@@ -108,11 +118,19 @@
   }
   scrollMode.onchange=()=>{section.classList.toggle('guided',scrollMode.checked);previous=-1;if(scrollMode.checked)section.scrollIntoView();syncScroll()};
   window.addEventListener('scroll',syncScroll,{passive:true});
-  const steps=[...document.querySelectorAll<HTMLButtonElement>('[data-step]')];
+  const scale=document.querySelector<HTMLSelectElement>('#scale')!;
+  const steps=scale.options;
+  const prev=document.querySelector<HTMLButtonElement>('#back-scale')!;
+  const next=document.querySelector<HTMLButtonElement>('#next-scale')!;
+  function highlight(i:number){
+    scale.selectedIndex=i;prev.disabled=i===0;next.disabled=i===5;
+    document.querySelectorAll('.ticks i').forEach((el,k)=>el.classList.toggle('current',i===k))
+  }
+  highlight(0);
   const centers:[number,number][]=[[0,0],[-7,-77],[-1.3,-78.4],town,town,town];
   let ready:Promise<void>|undefined;
   async function seek(i:number){
-    const id=++run;started=true;map?.stop();button(false,'Repetir recorrido');
+    highlight(i);const id=++run;started=true;map?.stop();button(false,'Repetir recorrido');
     stage.classList.remove('sat-zoom-earth');marker?.remove();
     if(!i){stage.classList.remove('sat-map-visible');locationLabel('Planeta Tierra','Hemisferio occidental',0);return}
     status.textContent='Cargando cartografía…';
@@ -122,17 +140,16 @@
       map.setView(centers[i],[2,4,7,10,14,16][i],{animate:!reduced.matches});
       locationLabel(steps[i].textContent!,i===5?'San Miguel de los Bancos':'Vista satelital',i*20);
       status.textContent='Cartografía de referencia · Sin incidentes señalados.';
-    }catch{ready=undefined;if(id===run)status.textContent='Mapa no disponible. Usa Explorar sectores.'}
+    }catch{ready=undefined;if(id===run){highlight(0);stage.classList.remove('sat-map-visible');locationLabel('Planeta Tierra','Hemisferio occidental',0);status.textContent='Mapa no disponible. Usa Explorar sectores.'}}
   }
-  steps.forEach((b,i)=>b.onclick=()=>void seek(i));
-  document.querySelector('.steps a')!.addEventListener('click',()=>{++run;map?.stop();button(false,'Repetir recorrido')});
+  scale.onchange=()=>void seek(scale.selectedIndex);
+  prev.onclick=()=>void seek(scale.selectedIndex-1);
+  next.onclick=()=>void seek(scale.selectedIndex+1);
+  document.querySelector('.skip-flight')!.addEventListener('click',()=>{++run;map?.stop();button(false,'Repetir recorrido')});
   window.addEventListener('resize',()=>map?.invalidateSize());
 </script>
 <style>
-.scroll-choice{display:block;font-size:14px;padding:16px 0 0}.scroll-choice input{width:auto;display:inline-block}.guided{min-height:290vh}.guided .sat-stage{position:sticky;top:10px;height:65vh;z-index:2}.guided .scroll-choice{position:sticky;top:calc(65vh + 10px)}.guided .steps{position:sticky;top:calc(65vh + 50px)}
-
-.steps{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 0}.steps button,.steps a{font:inherit;color:inherit;font-size:14px;cursor:pointer;padding:8px 4px;border-bottom:1px solid #66785c}.steps a{margin-left:auto}
-
+.guided{min-height:290vh}.guided .sat-stage{position:sticky;top:10px;height:62svh;min-height:0;z-index:2}.guided .journey-bar{position:sticky;top:calc(62svh + 12px)}
 .satellite-journey{max-width:1280px;margin:0 auto;padding:25px 32px 36px;color:#172420}
 .sat-header{display:grid;grid-template-columns:1.3fr .95fr;gap:42px;align-items:end;margin-bottom:22px}
 .sat-header h2{font-family:inherit;font-size:clamp(35px,4.4vw,57px)!important;font-weight:720;line-height:1;letter-spacing:-.065em;margin:10px 0 0}
