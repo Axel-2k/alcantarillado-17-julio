@@ -1,0 +1,54 @@
+---
+import '../styles/smb.css';
+import {fotografias as f,restaurantes,maps,fuentes} from '../turismo-data';
+import sectores from '../sectores.json';
+---
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>San Miguel de los Bancos · Visitor and drainage guide</title><meta name="description" content="Discover Milpe and Mindo, find places to eat and document drainage issues locally."/><link rel="canonical" href="https://alcantarillado-en-alerta-smb.vercel.app/en/"/><link rel="icon" href="/escudo-smb.webp"/></head>
+<body><main class="atlas">
+<nav><a href="/"><img src="/escudo-smb.webp" width="48" height="46" alt="San Miguel de los Bancos"/></a><a href="/">Español</a><a href="#report">Report</a><a href="#visit">Visit</a><a href="#food">Food</a></nav>
+<article><small>INDEPENDENT COMMUNITY PROJECT · ECUADOR</small><h1>Water needs <em class="smb-serif">a way through.</em></h1>
+<p>Rainwater runs downhill. When a grate is blocked, water can collect on the road. Document what you see from a safe place. Reports stay in this browser and are not submitted to the municipality.</p>
+<a href="/#modelo">Explore the drainage model (Spanish)</a></article>
+<section id="report"><h2>Record an incident.</h2>
+<form><label>Area<select required name="calle_id"><option value="">Select a location</option>{sectores.map(s=><option>{s}</option>)}</select></label>
+<label>Street or landmark<input maxlength="105" name="referencia"/></label><label>Date<input type="date" name="fecha"/></label>
+<label>Incident<select name="tipo">{Object.entries({inundacion:'Standing water',tapada:'Blocked drain',rota:'Broken cover',olor:'Odour',rejilla:'Damaged grate',desborde:'Overflow',calzada:'Road damage',otro:'Other'}).map(([k,v])=><option value={k}>{v}</option>)}</select></label>
+<label>Impact<select name="gravedad"><option value="1">Passable</option><option value="2">Restricted access</option><option value="3">Impassable</option></select></label>
+<label>What happened?<textarea name="descripcion" maxlength="500" required></textarea></label>
+<label>Photos · up to 5 JPG, PNG or WebP files, 5 MB each<input name="photos" type="file" multiple accept="image/jpeg,image/png,image/webp"/></label>
+<p>Keep faces, plates and private addresses out of your report. Anyone using this browser may see the originals. Clearing browser data can erase them.</p>
+<button>Save on this device</button> <button type="button" id="print">Print / PDF</button><p role="status" id="status"></p></form>
+<a href="/#reportes">View saved records and manage photos (Spanish)</a></section>
+<section id="visit"><h2>Into the cloud forest.</h2>
+<p>Start at the central square and Iglesia Matriz in San Miguel de los Bancos. Local tradition links the name Los Bancos to logs used as resting benches. The canton was established on 14 February 1991.</p>
+<p>Watch for toucans at Milpe, follow marked trails in Mindo-Nambillo and ask a local guide about the waterfalls. Keep your distance from birds and leave orchids on their branches.</p>
+<div class="atlas-grid">{[f.milpe,f.valle].map((photo,i)=><figure><img src={'/turismo/'+photo.file} alt={i?'The Mindo valley':'A toucan in Milpe'} loading="lazy"/><figcaption><a href={photo.source}>{photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a></figcaption></figure>)}</div>
+<a href={fuentes.municipio}>Municipal visitor map</a> · <a href="/naturaleza/">Nature film (AI recreation)</a></section>
+<section id="food"><h2>Where to eat.</h2><p>Confirm opening hours with the business before travelling. Select a name to search Google Maps.</p>
+{['Los Bancos','Mindo'].map(zone=><div><h3>{zone}</h3>{restaurantes.filter(r=>r.zone===zone).map(r=><a class="place" href={maps(r.query)}>{r.name}</a>)}</div>)}</section>
+</main></body></html>
+<style>
+body{background:#fafaf8}nav{display:flex;align-items:center;gap:3vw;flex-wrap:wrap}nav a:first-child{margin-right:auto}a{color:inherit;text-underline-offset:4px}article,section{padding:6vh 0;border-bottom:1px solid #66785c}form{max-width:680px}input,select,textarea{display:block;width:100%;padding:12px;background:transparent;font:inherit;box-sizing:border-box;border:1px solid #66785c}figure{margin:0}figure img{width:100%}.place{display:block;padding:12px 0;border-top:1px solid #dcdcd9}
+@media print{main>:not(#report),button,form+a{display:none}textarea{height:16em}}
+</style>
+<script>
+import {guardarFicha} from '../local-incidentes';
+const form=document.querySelector('form')!,msg=document.getElementById('status')!;
+document.getElementById('print')!.onclick=()=>print();
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const data=new FormData(form),field=(name:string)=>String(data.get(name)||'').trim();
+ const fotos=[...form.querySelector<HTMLInputElement>('[name=photos]')!.files!];
+ if(!field('descripcion')){msg.textContent='Please describe the incident.';return}
+ try{
+ if(fotos.length>5)throw Error();
+ for(const file of fotos){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880)throw Error();
+ const img=await createImageBitmap(file),pixels=img.width*img.height;img.close();if(pixels>20000000)throw Error();
+ }
+ }catch{msg.textContent='Check file count, type and size. Maximum 20 megapixels per photo.';return}
+ const id='SMB-'+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase();
+ try{await guardarFicha({id,actualizado:new Date().toISOString(),calle_id:field('calle_id'),referencia:field('referencia'),fecha:field('fecha'),tipo:field('tipo'),gravedad:field('gravedad'),descripcion:field('descripcion'),fotos});msg.textContent=id+' · Saved locally. Not sent.'}
+ catch{msg.textContent='Could not save. Check browser storage.'}
+}
+</script>

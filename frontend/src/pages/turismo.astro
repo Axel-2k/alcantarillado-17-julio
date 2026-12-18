@@ -1,4 +1,5 @@
 ---
+import Clima from '../components/Clima.astro';
 import SiteNav from '../components/SiteNav.astro';
 import TourPhoto from '../components/TourPhoto.astro';
 import { fotografias as f, fuentes, restaurantes, maps } from '../turismo-data';
@@ -41,13 +42,15 @@ import '../styles/tourism-experience.css';
     </div>
   </section>
   <section class="tour-section food-section" id="gastronomia">
-    <div class="section-intro"><div><p class="kicker">Gastronomía local</p><h2>Sabores que <em>te hacen volver.</em></h2></div><p>Consulta una selección de comercios de Los Bancos y Mindo. Confirma horarios, menú y disponibilidad directamente antes de ir.</p></div>
+    <div class="section-intro"><div><p class="kicker">Gastronomía local</p><h2>Sabores que <em>nos representan.</em></h2></div><p>Un territorio que también se descubre a través del sabor. Confirma horarios, menú y disponibilidad directamente antes de ir.</p></div>
     <div class="food-filters" role="group" aria-label="Filtrar restaurantes por zona"><button aria-pressed="true" data-food-filter="Todos" type="button">Todos</button><button aria-pressed="false" data-food-filter="Los Bancos" type="button">Los Bancos</button><button aria-pressed="false" data-food-filter="Mindo" type="button">Mindo</button></div>
-    <div class="food-list" aria-live="polite">{restaurantes.map(r=><article class="food-row" data-food-zone={r.zone}><div class="food-zone"><span>{r.zone}</span><span>{r.type}</span></div><div><h3>{r.name}</h3><p>{r.desc}</p><p class="food-address">{r.loc}{'source' in r && r.source && <> · <a href={r.source} target="_blank" rel="noopener">Mapa municipal</a></>}</p></div><div class="food-actions"><a class="button outlined" href={maps(r.query)} target="_blank" rel="noopener">Ver en Maps ↗</a>{'tel' in r && r.tel && <a class="underlink" href={'tel:'+r.tel}>Llamar</a>}</div></article>)}</div>
-    <p class="food-note">Selección informativa, no patrocinada. Los negocios pueden cambiar de ubicación o de horarios.</p>
+    <label class="kind">Tipo de cocina <select id="kind" class="smb-tool"><option value="">Todas</option>{['Cafetería','Mariscos','Cocina costeña','Parrilla','Chocolatería','Pizzas','Mirador','Tradicional','Bar'].map(t=><option value={t.toLowerCase()}>{t}</option>)}</select></label><p id="total" role="status"></p>
+    <div class="food-list" aria-live="polite">{restaurantes.map(r=><article class="food-row" data-food-zone={r.zone} data-kind={r.type.toLowerCase()}><div class="food-zone"><span>{r.zone}</span><span>{r.type}</span></div><div><h3>{r.name}</h3><p>{r.desc}</p><p class="food-address">{r.loc}{'source' in r && r.source && <> · <a href={r.source} target="_blank" rel="noopener">Fuente</a></>}</p></div><div class="food-actions"><a class="button outlined" href={maps(r.query)} target="_blank" rel="noopener">Ver en Maps ↗</a>{'tel' in r && r.tel && <a class="underlink" href={'tel:'+r.tel}>Llamar</a>}<button class="underlink" data-locate={r.query}>Ver ubicación</button></div></article>)}</div>
+    <dialog id="where"><form method="dialog"><button class="smb-tool">Cerrar</button></form><h3></h3><iframe title="Búsqueda de ubicación en Google Maps" width="100%" height="360" loading="lazy"></iframe></dialog><p class="food-note">Selección informativa, no patrocinada. Los negocios pueden cambiar de ubicación o de horarios.</p>
   </section>
   <section class="history-section" id="historia-local"><div class="tour-section history-inner"><div><p class="kicker">Historias de nuestro cantón</p><h2>El nombre, <em>la memoria.</em></h2><p>La identidad de San Miguel de los Bancos nace de sus primeros pobladores, su paisaje y la tradición religiosa.</p><dl class="timeline"><div><dt>Los Bancos</dt><dd>Según la tradición local, los troncos donde descansaban los colonos inspiraron el nombre del lugar.</dd></div><div><dt>San Miguel Arcángel</dt><dd>El padre capuchino Bernabé de Larraul habría dado al poblado su nombre en honor al arcángel. Miguel significa «¿Quién como Dios?» y su celebración católica es el 29 de septiembre.</dd></div><div><dt>14 de febrero de 1991</dt><dd>Los Bancos se convirtió en cantón mediante el Decreto 115. De allí la denominación popular de «cantón del amor».</dd></div></dl><p class="history-source">Fuentes: <a href={fuentes.historia} target="_blank" rel="noopener">El Comercio</a> · <a href={fuentes.pdot} target="_blank" rel="noopener">Plan cantonal</a> · <a href={fuentes.arcangel} target="_blank" rel="noopener">Vaticano</a></p></div><TourPhoto foto={f.iglesia}/></div></section>
   <section class="tour-section bernabe-section" id="san-bernabe"><div><p class="kicker">Más allá de la cabecera</p><h2>San Bernabé.</h2><p>Es una de las comunidades del cantón. Conoce sus caminos y paisajes rurales con respeto por quienes viven allí. Infórmate sobre el estado de las vías antes de salir.</p></div><div><a class="button outlined" href={maps('San Bernabé San Miguel de los Bancos Pichincha Ecuador')} target="_blank" rel="noopener">Ubicar la comunidad ↗</a><a class="underlink" href="/#afectaciones">Consultar antecedentes de las vías</a></div></section>
+  <Clima/>
   <section class="tour-section practical" aria-labelledby="visit-title"><div><p class="kicker">Planea tu visita</p><h2 id="visit-title">Viaja con respeto.</h2><p>Revisa el clima, las condiciones de las vías y los horarios de cada atractivo. Lleva ropa para lluvia y calzado adecuado; respeta la fauna y no dejes residuos.</p></div><div><a class="button primary" href={fuentes.municipio} target="_blank" rel="noopener">Mapas turísticos oficiales ↗</a><a class="underlink" href={fuentes.ministerio} target="_blank" rel="noopener">Guía del Ministerio de Turismo ↗</a></div></section>
   <section class="tour-section tour-references" aria-labelledby="reference-heading"><div><p class="kicker">Información y fuentes</p><h2 id="reference-heading">Conoce más.</h2><p>Profundiza en la historia, los destinos y el territorio a través de las guías y documentos consultados.</p></div><div class="reference-list"><a href={fuentes.municipio} target="_blank" rel="noopener">Mapa turístico del cantón <span>↗</span></a><a href={fuentes.ministerio} target="_blank" rel="noopener">Ministerio de Turismo <span>↗</span></a><a href={fuentes.provincia} target="_blank" rel="noopener">Guía de turismo de Pichincha <span>↗</span></a><a href={fuentes.pdot} target="_blank" rel="noopener">Plan de desarrollo cantonal <span>↗</span></a></div></section>
   <section class="tour-section back-to-civic"><div><p class="kicker">Cuidemos el cantón</p><h2>Lo que amamos, lo protegemos.</h2><p>Si encuentras un problema de drenaje, puedes documentarlo en nuestra plataforma ciudadana.</p></div><a class="button primary" href="/#registrar">Registrar una observación →</a></section>
@@ -58,8 +61,24 @@ import '../styles/tourism-experience.css';
   const filters=document.querySelectorAll<HTMLButtonElement>('[data-food-filter]');
   filters.forEach(btn=>btn.addEventListener('click',()=>{
     filters.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
-    document.querySelectorAll<HTMLElement>('[data-food-zone]').forEach(row=>row.hidden=btn.dataset.foodFilter!=='Todos'&&row.dataset.foodZone!==btn.dataset.foodFilter);
+    filterFood()
   }));
+  const kind=document.querySelector<HTMLSelectElement>('#kind')!;
+  function filterFood(){
+    const zone=document.querySelector<HTMLElement>('[data-food-filter][aria-pressed=true]')!.dataset.foodFilter;
+    let count=0;
+    document.querySelectorAll<HTMLElement>('[data-food-zone]').forEach(row=>{
+      row.hidden=(zone!=='Todos'&&row.dataset.foodZone!==zone)||!row.dataset.kind!.includes(kind.value);if(!row.hidden)count++;
+    });
+    document.getElementById('total')!.textContent=count?count+' en la selección':'Sin coincidencias. Cambia la zona o la categoría.';
+  }
+  kind.onchange=filterFood;filterFood();
+  const where=document.querySelector<HTMLDialogElement>('#where')!;
+  document.querySelectorAll<HTMLElement>('[data-locate]').forEach(btn=>btn.onclick=()=>{
+    where.querySelector('h3')!.textContent=btn.dataset.locate!;
+    where.querySelector('iframe')!.src='https://maps.google.com/maps?output=embed&q='+encodeURIComponent(btn.dataset.locate!);where.showModal()
+  });
+  where.onclose=()=>where.querySelector('iframe')!.removeAttribute('src');
   const dialog=document.querySelector<HTMLDialogElement>('#photo-dialog')!;
   const large=document.querySelector<HTMLImageElement>('#photo-large')!;
   const title=document.querySelector<HTMLElement>('#photo-title')!;
@@ -76,3 +95,6 @@ import '../styles/tourism-experience.css';
   }
 </script>
 </body></html>
+<style>
+#where{margin:auto;width:min(92vw,760px);padding:24px;background:#fafaf8;color:#102d23}#where::backdrop{background:#102d23bb}.kind{display:flex;gap:14px;align-items:center;margin:20px 0}#total{font-size:14px;margin-bottom:20px}.food-actions{flex-wrap:wrap}button[data-locate]{cursor:pointer}
+</style>

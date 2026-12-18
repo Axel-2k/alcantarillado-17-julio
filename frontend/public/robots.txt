@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alcantarillado-en-alerta-smb.vercel.app/sitemap.xml

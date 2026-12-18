@@ -2,9 +2,10 @@
 const zonas = [
   { nombre: 'Cabecera cantonal', lugar: 'San Miguel de los Bancos · Cabecera cantonal', buscar: 'San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Calles urbanas, comercios y viviendas. Registra el punto exacto donde se acumula agua.', referencia: '' },
   { nombre: 'Av. 17 de Julio', lugar: 'Av. 17 de Julio', buscar: 'Avenida 17 de Julio, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Identifica la intersección, los sumideros y el tramo en pendiente. La avenida es una zona de interés, no una clasificación de gravedad.', referencia: '' },
-  { nombre: 'Bajada y calles aledañas', lugar: 'Av. 17 de Julio', buscar: 'Avenida 17 de Julio, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'La bajada junto al sector de Poncha Café sirve únicamente como referencia local. Señala el punto concreto y las calles aledañas afectadas.', referencia: 'Bajada del sector de Poncha Café (referencia)' },
+  { nombre: 'Bajada y calles aledañas', lugar: 'Av. 17 de Julio', buscar: 'Avenida 17 de Julio, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'La bajada junto al sector de Boncha Café sirve únicamente como referencia local. Señala el punto concreto y las calles aledañas afectadas.', referencia: 'Bajada del sector de Boncha Café (referencia)' },
   { nombre: 'Mindo', lugar: 'Mindo', buscar: 'Mindo, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Registra problemas en la red urbana o cerca de sus vías con una referencia clara.', referencia: '' },
   { nombre: 'San Bernabé', lugar: 'San Bernabé', buscar: 'San Bernabé, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Documenta afectaciones en vías y alcantarillas de este sector.', referencia: '' },
+  ...['San Pedro','El Salazar','La Mina','Playas del Río Blanco','Unión Provincial'].map(nombre=>({nombre,lugar:nombre,buscar:nombre+', San Miguel de los Bancos, Ecuador',detalle:'Comprueba el lugar en el mapa y añade una referencia de la vía al reportar.',referencia:''})),
   { nombre: 'Otros sectores', lugar: 'Otro punto del cantón', buscar: 'Cantón San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'El proyecto cubre todo el cantón. Especifica el recinto, calle o kilómetro.', referencia: '' },
 ];
 const maps = (q:string) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
@@ -21,7 +22,7 @@ const maps = (q:string) => 'https://www.google.com/maps/search/?api=1&query=' + 
     </div>
     <div class="map-main">
       <div class="map-top"><div><span class="map-label">Mapa de referencia</span><h3 id="zona-elegida">{zonas[0].nombre}</h3></div><a id="map-external" href={maps(zonas[0].buscar)} target="_blank" rel="noopener">Abrir en Maps</a></div>
-      <div id="map-canvas"><div class="map-cover"><span class="map-symbol" aria-hidden="true">⌖</span><strong>San Miguel de los Bancos</strong><p>Carga el mapa interactivo para explorar la zona.</p><button id="map-load" type="button" class="pill">Cargar mapa</button></div></div>
+      <div><button class="smb-tool" id="satelite" aria-pressed="false">Vista satelital</button> <button class="smb-tool" id="ampliar">Pantalla completa</button></div><div id="map-canvas"><div class="map-cover"><span class="map-symbol" aria-hidden="true">⌖</span><strong>San Miguel de los Bancos</strong><p>Carga el mapa interactivo para explorar la zona.</p><button id="map-load" type="button" class="pill">Cargar mapa</button></div></div>
       <div class="map-info"><p id="zona-detalle">{zonas[0].detalle}</p><a id="zona-reportar" class="pill" href="#registrar" data-place={zonas[0].lugar}>Reportar aquí</a></div>
     </div>
   </div>
@@ -34,7 +35,10 @@ const maps = (q:string) => 'https://www.google.com/maps/search/?api=1&query=' + 
   const report = document.querySelector<HTMLAnchorElement>('#zona-reportar')!;
   const canvas = document.querySelector<HTMLElement>('#map-canvas')!;
   let query = buttons[0].dataset.query!;
-  let loaded = false;
+  let loaded = false,satellite=false;
+  const toggle=document.getElementById('satelite')!;
+  toggle.onclick=()=>{satellite=!satellite;toggle.setAttribute('aria-pressed',String(satellite));toggle.textContent=satellite?'Vista de calles':'Vista satelital';loaded=true;displayMap()};
+  document.getElementById('ampliar')!.onclick=async()=>{loaded=true;displayMap();try{await canvas.requestFullscreen()}catch{external.click()}};
   function displayMap() {
     let iframe = canvas.querySelector<HTMLIFrameElement>('iframe');
     if (!iframe) {
@@ -46,7 +50,7 @@ const maps = (q:string) => 'https://www.google.com/maps/search/?api=1&query=' + 
       canvas.replaceChildren(iframe);
     }
     iframe.title = 'Mapa de referencia: ' + heading.textContent;
-    iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&output=embed';
+    iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&output=embed'+(satellite?'&t=k':'');
   }
   document.querySelector('#map-load')!.addEventListener('click',()=>{loaded=true;displayMap();});
   buttons.forEach(button=>button.addEventListener('click',()=>{

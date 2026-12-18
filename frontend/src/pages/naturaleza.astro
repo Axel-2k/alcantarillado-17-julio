@@ -1,0 +1,31 @@
+---
+import SiteNav from '../components/SiteNav.astro';
+import TourPhoto from '../components/TourPhoto.astro';
+import {fotografias as f,fuentes} from '../turismo-data';
+---
+<html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>El bosque, sin prisa · San Miguel de los Bancos</title>
+<meta name="description" content="Un recorrido fotográfico por Milpe y el bosque nublado de Mindo-Nambillo en el noroccidente de Pichincha."/>
+<link rel="icon" href="/escudo-smb.webp"/><link rel="canonical" href="https://alcantarillado-en-alerta-smb.vercel.app/naturaleza/"/>
+<meta property="og:image" content="https://alcantarillado-en-alerta-smb.vercel.app/turismo/smb-milpe.webp"/>
+<meta property="og:title" content="El bosque, sin prisa · Chocó Andino"/></head>
+<body><SiteNav section="naturaleza"/>
+<main>
+<section class="forest"><div class="atlas"><small>ECUADOR　 /　 CHOCÓ ANDINO</small><h1>El bosque, <em class="smb-serif">sin prisa.</em></h1>
+<video src="/media/bosque.mp4" poster="/turismo/mindo-valle.webp" aria-label="Recreación de un río en la neblina, generada con IA" controls muted playsinline loop preload="none"></video>
+<p>Recreación audiovisual con IA · Higgsfield. Portada fotográfica de {f.valle.credit} · <a href={f.valle.source}>Original</a> · <a href={f.valle.licenseUrl}>{f.valle.license}</a></p></div></section>
+<section class="atlas atlas-grid"><TourPhoto foto={f.milpe}/><div><small>FOTOGRAFÍA DOCUMENTAL · MILPE</small><h2>Entre las ramas.</h2><p>Antes de levantar los binoculares, escucha. Una rama que se mueve puede delatar al tucán del Chocó. Deja espacio a las aves y evita reproducir sus cantos para atraerlas.</p><a href="/turismo/#los-bancos">Conocer Los Bancos →</a></div></section>
+<section class="atlas atlas-grid"><div><small>MINDO · NAMBILLO</small><h2>El sonido del agua.</h2><p>En el camino a las cascadas, mira a distintas alturas. Busca orquídeas sobre las ramas, colibríes junto a las flores y mariposas en la orilla. Observa desde el sendero y deja las plantas donde crecen.</p><a href="/turismo/#mindo">Planear la visita →</a></div><TourPhoto foto={f.cascada}/></section>
+<footer class="atlas"><a href={fuentes.ministerio}>Ministerio de Turismo · Naturaleza y aventura</a>　<a href="/turismo/#gastronomia">Dónde comer</a></footer>
+</main></body></html>
+<style>
+.forest{background:#102d23}.forest .atlas{color:#fafaf8}.forest h1{font-size:clamp(54px,8vw,118px);margin:25px 0 40px}.forest p{font-size:12px;max-width:none}video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}a{color:inherit;text-underline-offset:5px}footer{border-top:1px solid #66785c}
+</style>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const {gsap}=await import('gsap');
+ const {ScrollTrigger}=await import('gsap/ScrollTrigger');
+ gsap.registerPlugin(ScrollTrigger);
+ document.querySelectorAll('.atlas-grid figure').forEach(el=>gsap.from(el,{y:32,scrollTrigger:{trigger:el,start:'top bottom',end:'top 50%',scrub:true}}))
+}
+</script>

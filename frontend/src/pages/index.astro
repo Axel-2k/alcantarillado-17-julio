@@ -1,4 +1,5 @@
 ---
+import Modelo from '../components/Modelo.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SatelliteJourney from '../components/SatelliteJourney.astro';
 import CantonPreview from '../components/CantonPreview.astro';
@@ -29,19 +30,20 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     <link rel="canonical" href="https://alcantarillado-en-alerta-smb.vercel.app/" />
     <meta property="og:title" content="Alcantarillado en Alerta SMB" />
     <meta property="og:url" content="https://alcantarillado-en-alerta-smb.vercel.app/" />
-    <title>Alcantarillado en Alerta SMB · San Miguel de los Bancos</title>
+    <meta property="og:image" content="https://alcantarillado-en-alerta-smb.vercel.app/turismo/smb-parque.webp"/><title>Alcantarillado en Alerta SMB · San Miguel de los Bancos</title>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
     <header>
       <SiteNav section="alcantarillado"/>
-      <div class="civic-hero">
+      <div class="civic-hero"><div>
         <p class="civic-overline">San Miguel de los Bancos · Pichincha</p>
-        <h1>Alcantarillado<br/><span>en alerta.</span></h1>
-        <p class="civic-lead">El agua necesita un camino. Juntos podemos documentar los problemas de drenaje del cantón y contribuir a que sean escuchados.</p>
-        <div class="civic-actions"><a class="pill" href="#registrar">Crear un reporte</a><a href="#fotos" class="secondary-action">Consultar evidencias <span aria-hidden="true">↗</span></a></div>
+        <h1>Alcantarillado<br/><span>en Alerta.</span></h1>
+        <p class="civic-lead"><strong>El agua necesita un camino.</strong><br/>Una iniciativa ciudadana para documentar y comprender los problemas de drenaje de San Miguel de los Bancos.</p>
+        <div class="civic-actions"><a class="pill" href="#registrar">Crear un reporte</a><a href="#fotos" class="secondary-action">Consultar evidencias <span aria-hidden="true">↗</span></a><a href="#recorrido-satelital">Explorar el territorio ↓</a></div>
         <p class="civic-disclaimer">Iniciativa ciudadana independiente · No es un servicio municipal.</p>
       </div>
+      <figure><img src="/media/portada.webp" fetchpriority="high" alt="Recreación de lluvia en una calle en pendiente"/><figcaption>Simulación ilustrativa con IA · Higgsfield</figcaption></figure></div>
       <SatelliteJourney/>
     </header>
     <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
@@ -56,7 +58,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         </figure>
       </section>
       <Archivo/>
-      <PanelTerritorio/>
+      <Modelo/><PanelTerritorio/>
       <Sectores/>
       <section id="zonas">
         <details><summary>Sectores y calles del cantón</summary>
@@ -80,10 +82,11 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
             <p class="text-sm font-semibold text-sky-950">Sesión iniciada</p>
             <button id="cerrar-sesion" type="button" class="text-sm font-semibold text-sky-900 underline">Cerrar sesión</button>
           </div>
+          {!API&&<div id="pasos"><p id="paso" role="status"></p><progress max="5" value="1"></progress></div>}
           <fieldset id="campos-reporte" class="grid gap-3 sm:grid-cols-2">
             <label class="block font-medium sm:col-span-2">Calle, recinto o sector<select name="calle_id" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal"><option value="">Elige una ubicación</option>{!API && sectores.map(s=><option value={s}>{s}</option>)}</select></label>
             <label class="sm:col-span-2">Referencia del lugar<input id="referencia" maxlength="105" pattern=".*\S.*" placeholder="Ej.: junto al parque, frente al puente o en el km 6"/></label>
-            <label>Problema<select name="tipo"><option value="inundacion">Agua acumulada</option><option value="tapada">Alcantarilla tapada</option><option value="rota">Tapa rota o hundida</option><option value="olor">Malos olores</option></select></label>
+            <label>Problema<select name="tipo"><option value="inundacion">Agua acumulada</option><option value="tapada">Alcantarilla tapada</option><option value="rota">Tapa rota o hundida</option><option value="olor">Malos olores</option>{!API&&<><option value="rejilla">Rejilla deteriorada</option><option value="desborde">Desbordamiento</option><option value="calzada">Daños en la calzada</option><option value="otro">Otro problema de drenaje</option></>}</select></label>
             <label class="block font-medium ">Gravedad<select name="gravedad" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal">
               <option value="1">Leve · se puede pasar</option><option value="2" selected>Media · dificulta el paso</option><option value="3">Grave · impide el paso</option>
             </select></label>
@@ -96,8 +99,11 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
               <div class="upload-bottom"><span id="foto-estado" role="status">Sin imágenes seleccionadas</span><button type="button" id="quitar" class="draft-button" hidden>Quitar imágenes</button></div>
             </div>
           </fieldset>
+          {!API&&<div id="gps"><button type="button" class="smb-tool">Añadir ubicación aproximada</button><p role="status">Opcional. Se añadirá a la referencia y al PDF. Evita señalar tu vivienda.</p></div>}
           <div id="ficha"></div>
+          <dialog id="ampliacion"><button class="smb-tool" type="button">Cerrar</button><img alt="Ampliación de evidencia local"/></dialog>
           <div id="previa" hidden class="evidence-grid" aria-label="Vista previa de las imágenes"></div>
+          {!API&&<><div id="revision"></div><div id="avances"><button type="button" class="smb-tool" id="atras">Volver</button> <button type="button" class="pill" id="seguir">Continuar</button></div></>}
           <div class="report-actions"><button id="imprimir" type="button" class="pill">Imprimir / guardar PDF</button><button id="guardar-borrador" type="button" class="draft-button" hidden={!!API}>Guardar borrador</button><button id="borrar-borrador" type="button" class="draft-button" hidden>Eliminar borrador</button></div>
           <p id="estado-borrador" role="status" class="text-sm text-slate-600" hidden={!!API}>Tu borrador se guarda solo si lo solicitas. Puedes guardar varias fichas con sus fotografías. No se envían a terceros.</p>
           <p id="privacidad-reporte" class="mt-2 text-sm text-slate-600">Evita datos personales en el texto y las fotos. Guardar una ficha no equivale a ingresar una solicitud al Municipio.</p>
@@ -117,7 +123,8 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       </div>
       {!API && <div id="archivo-local" class="local-archive">
         <div class="local-toolbar"><label for="buscar-local">Buscar mis fichas<input id="buscar-local" type="search" placeholder="Sector, descripción o código"/></label><button id="nueva-observacion" type="button" class="pill">Nueva observación</button></div>
-        <p id="archivo-estado" role="status">Cargando fichas guardadas…</p>
+        <div class="filtros"><label>Fecha del incidente <input type="date" id="dia"/></label><label>Problema <select id="categoria"><option value="">Todos</option></select></label></div>
+        <p id="resumen"></p><p id="archivo-estado" role="status">Cargando fichas guardadas…</p>
         <ul id="archivo-lista" aria-label="Fichas guardadas en este dispositivo"></ul>
         <p class="local-note">Las fichas permanecen en este navegador; cualquier persona con acceso al dispositivo podría abrirlas. Pueden perderse si borras los datos del navegador. Exporta las importantes como PDF.</p>
       </div>}
@@ -333,10 +340,30 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         remove.className = 'photo-remove'; remove.setAttribute('aria-label','Quitar fotografía ' + (nodes.length + 1));
         const index = nodes.length;
         remove.onclick = () => setFiles(Array.from(foto.files || []).filter((_,i)=>i!==index));
-        item.append(img,remove); nodes.push(item);
+        item.append(img,remove);
+        const action=(title:string,fn:()=>void)=>{
+          const b=document.createElement('button');b.type='button';b.className='smb-tool';b.textContent=title;b.onclick=fn;item.append(b);
+        };
+        action('Ampliar',()=>{
+          const modal=document.querySelector<HTMLDialogElement>('#ampliacion')!;
+          modal.querySelector('img')!.src=img.src;modal.querySelector('button')!.onclick=()=>modal.close();modal.showModal()
+        });
+        if(index)action('Mover antes',()=>{const copy=files.slice();copy.splice(index,1);copy.splice(index-1,0,file);setFiles(copy)});
+        action('Exportar',()=>{const canvas=document.createElement('canvas');const ratio=Math.min(1,1920/Math.max(img.naturalWidth,img.naturalHeight));
+          canvas.width=img.naturalWidth*ratio;canvas.height=img.naturalHeight*ratio;canvas.getContext('2d')!.drawImage(img,0,0,canvas.width,canvas.height);
+          canvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='evidencia-'+(index+1)+(blob.type==='image/webp'?'.webp':'.png');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)},'image/webp',.86)
+        });
+        nodes.push(item);
       }
       previa.replaceChildren(...nodes);
-      previa.hidden = false;
+      if(files.length>1){
+        const pair=document.createElement('div');pair.className='par';
+        const before=new Image(),after=new Image(),slider=document.createElement('input');
+        before.src=urls[0];after.src=urls[1];before.alt='Primera foto';after.alt='Segunda foto';slider.type='range';slider.setAttribute('aria-label','Comparar las dos primeras fotos');
+        slider.oninput=()=>after.style.clipPath='inset(0 0 0 '+slider.value+'%)';slider.dispatchEvent(new Event('input'));
+        pair.append(before,after,slider);previa.append(pair)
+      }
+      previa.hidden = !!zonaFotos.hidden && !document.getElementById("revision")?.textContent;
       foto.setCustomValidity('');
       fotoEstado.textContent = files.length === 1 ? '1 fotografía lista' : files.length + ' fotografías listas';
     } catch {
@@ -403,10 +430,50 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     const archivoEstado = document.querySelector<HTMLElement>('#archivo-estado')!;
     const archivoLista = document.querySelector<HTMLUListElement>('#archivo-lista')!;
     const archivoBuscar = document.querySelector<HTMLInputElement>('#buscar-local')!;
+    const gps=document.getElementById('gps')!;
+    const stepNames=['Ubicación','Tipo de incidente','Descripción','Evidencias','Revisión'];
+    const back=document.getElementById('atras')!,next=document.getElementById('seguir')!,review=document.getElementById('revision')!;
+    const actions=form.querySelector<HTMLElement>('.report-actions')!;
+    const kind=form.elements.namedItem('tipo') as HTMLSelectElement;
+    const area=form.elements.namedItem('descripcion') as HTMLTextAreaElement;
+    let current=0;
+    function step(n:number){
+      current=n;
+      document.getElementById('paso')!.textContent=stepNames[n]+' · '+(n+1)+' de 5';
+      form.querySelector('progress')!.value=n+1;
+      [...campos.children].forEach((el,i)=>(el as HTMLElement).hidden=[0,0,1,1,2,2,3][i]!==n);
+      gps.hidden=n!==0;back.hidden=n===0;next.hidden=n===4;actions.hidden=n!==4;
+      previa.hidden=n<3||!previa.childElementCount;
+      review.textContent=n===4?[calle.selectedOptions[0].text,kind.selectedOptions[0].text,(form.elements.namedItem('gravedad') as HTMLSelectElement).selectedOptions[0].text,detalle(),String(foto.files?.length||0)+' fotos · Solo en este dispositivo'].join(' · '):'';
+    }
+    step(0);draftSave.textContent='Guardar ficha local';
+    form.addEventListener('reset',()=>step(0));
+    document.querySelectorAll('[data-place]').forEach(a=>a.addEventListener('click',()=>step(0)));
+    back.onclick=()=>step(current-1);
+    next.onclick=()=>{
+      if(current===2&&!area.value.trim()){area.value='';area.reportValidity();return}
+      for(const input of campos.querySelectorAll<HTMLInputElement>('input,textarea,select'))if(!input.closest('[hidden]')&&!input.reportValidity())return;
+      step(current+1)
+    };
+    form.addEventListener('submit',e=>{e.preventDefault();if(current<4)next.click()});
+    gps.querySelector('button')!.onclick=()=>{
+      const msg=gps.querySelector('p')!;
+      if(!navigator.geolocation){msg.textContent='Ubicación no disponible.';return}
+      msg.textContent='Buscando ubicación…';
+      navigator.geolocation.getCurrentPosition(pos=>{
+        const value=(referencia.value+' '+pos.coords.latitude.toFixed(3)+', '+pos.coords.longitude.toFixed(3)).trim();
+        if(value.length>105){msg.textContent='Acorta la referencia antes de añadir coordenadas.';return}
+        referencia.value=value;msg.textContent='Revisa las coordenadas antes de guardar.';
+      },()=>msg.textContent='No se obtuvo la ubicación. Puedes continuar sin ella.',{timeout:9000})
+    };
+    const day=document.querySelector<HTMLInputElement>('#dia')!,category=document.querySelector<HTMLSelectElement>('#categoria')!;
+    category.append(...[...kind.options].map(o=>o.cloneNode(true)));
+    day.onchange=category.onchange=()=>mostrarArchivo();
     let fichas: FichaLocal[] = [];
     function mostrarArchivo() {
       const termino = normalizar(archivoBuscar.value);
-      const visibles = fichas.filter(r=>normalizar([r.id,r.calle_id,r.referencia,r.descripcion].join(' ')).includes(termino));
+      const visibles = fichas.filter(r=>(!day.value||day.value===r.fecha)&&(!category.value||category.value===r.tipo)&&normalizar([r.id,r.calle_id,r.referencia,r.descripcion].join(' ')).includes(termino));
+      document.getElementById('resumen')!.textContent=visibles.length?'En este dispositivo · '+new Set(visibles.map(r=>r.calle_id)).size+' ubicaciones · '+visibles.reduce((n,r)=>n+r.fotos.length,0)+' fotografías':'';
       archivoEstado.textContent = visibles.length ? `${visibles.length} ${visibles.length===1?'ficha guardada':'fichas guardadas'} · Solo en este dispositivo` : fichas.length ? 'Ninguna ficha coincide con tu búsqueda.' : 'Aún no hay fichas guardadas. Registra tu primera observación.';
       archivoLista.replaceChildren(...visibles.map(r=>{
         const row = texto('li','local-row','');
@@ -423,7 +490,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
             for(const field of draftFields) (form.elements.namedItem(field) as HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement).value=saved[field];
             referencia.value=saved.referencia; fecha.value=saved.fecha;
             actualizarReferencia(); fichaActual=saved.id;
-            setFiles(saved.fotos); draftStatus.textContent=`Editando ${saved.id} · No enviada.`;
+            step(0);setFiles(saved.fotos); draftStatus.textContent=`Editando ${saved.id} · No enviada.`;
             draftDelete.hidden=false; document.querySelector('#registrar')!.scrollIntoView({block:'start'}); calle.focus({preventScroll:true});
           } catch {archivoEstado.textContent='No se pudo abrir la ficha. Vuelve a intentarlo.';}
         };
