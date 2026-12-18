@@ -36,13 +36,9 @@
   const delay=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
   function library(){
     if(leafletPromise)return leafletPromise;
-    leafletPromise=new Promise((resolve,reject)=>{
-      const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='anonymous';document.head.append(css);
-      const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';script.crossOrigin='anonymous';
-      const timer=setTimeout(()=>{script.remove();reject(new Error('Mapa no disponible'));},12000);
-      script.onload=()=>{clearTimeout(timer);resolve((window as any).L);};
-      script.onerror=()=>{clearTimeout(timer);reject(new Error('Mapa no disponible'));};document.head.append(script);
-    }).catch(error=>{leafletPromise=undefined;throw error;});
+    leafletPromise=Promise.all([import('leaflet'),import('leaflet/dist/leaflet.css')])
+      .then(([module])=>module.default||module)
+      .catch(error=>{leafletPromise=undefined;throw error});
     return leafletPromise;
   }
   const locationLabel=(name:string,description:string,pct:number)=>{
@@ -88,7 +84,7 @@
         await delay(2300);if(id!==run)return;
       }
       map.stop();map.setView(town,14,{animate:false});
-      const L=(window as any).L;
+      const L=await library();if(id!==run)return;
       marker=L.circleMarker(town,{radius:8,color:'#ffffff',weight:3,fillColor:'#f6cf54',fillOpacity:1,opacity:1}).addTo(map);
       button(false,'Repetir recorrido');
       status.textContent='Ubicación de referencia de la cabecera cantonal · No es una imagen en tiempo real.';
