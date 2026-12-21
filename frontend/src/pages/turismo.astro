@@ -333,11 +333,11 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
 @media(max-width:730px){.food-list .food-row{grid-template-columns:1fr;gap:12px}.food-list .food-actions{grid-column:auto}.food-gallery{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.food-photo-link img{aspect-ratio:1.5}.food-picture figcaption{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.food-photo-link img{transition:none}}
 
-.park-photos{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:12px;align-items:start}
-.park-photos :global(.tour-image){height:clamp(230px,25vw,350px);border-radius:12px;box-shadow:0 6px 20px #1936250d}
+.park-photos{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:12px;align-items:start}
+.park-photos :global(.tour-image){aspect-ratio:16/9;height:auto;border-radius:12px;box-shadow:0 6px 20px #1936250d}
 .park-photos :global(.tour-photo img){height:100%;width:100%;aspect-ratio:auto!important;object-fit:cover}
 .park-photos :global(.park-current img){object-position:50% 50%}
-.park-photos :global(.park-context img){object-position:50% 59%}
+.park-photos :global(.park-context .tour-image){aspect-ratio:0.76}.park-photos :global(.park-context img){object-position:50% 59%}
 .park-photos :global(.tour-photo figcaption){font-size:11px;line-height:1.5;gap:4px}
 .park-feature h3{margin-top:22px}
 .food-list .food-actions{gap:8px;align-items:stretch}
@@ -349,6 +349,6 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
 .kind select.smb-tool{appearance:auto;min-height:44px;min-width:155px;border:1px solid #aebea9;border-radius:10px;padding:10px 14px;background:#fff;color:#254b32;font:inherit}
 #where{border-radius:16px}#where form{display:flex;justify-content:flex-end;margin-bottom:10px}#where form button{min-height:44px;padding:10px 17px;border-radius:10px;border:1px solid #b8c7b4;background:white;color:#254b32;font-weight:650}#where iframe{border:0;border-radius:10px;margin-top:15px}
 @media(max-width:1000px){.food-list .food-actions{align-items:center}.food-actions .button,.food-actions button[data-locate]{width:auto}}
-@media(max-width:730px){.park-photos{gap:9px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.park-photos :global(.tour-image){height:clamp(180px,48vw,280px);border-radius:9px}.park-photos :global(.tour-photo figcaption){font-size:10px}.food-list .food-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.food-actions .button,.food-actions button[data-locate]{width:100%;padding-inline:8px}}
+@media(max-width:730px){.park-photos{gap:10px;grid-template-columns:1fr}.park-photos :global(.tour-image){height:auto;border-radius:9px}.park-photos :global(.park-context .tour-image){aspect-ratio:1.6}.park-photos :global(.park-context img){object-position:50% 63%}.park-photos :global(.tour-photo figcaption){font-size:10px}.food-list .food-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.food-actions .button,.food-actions button[data-locate]{width:100%;padding-inline:8px}}
 @media(max-width:350px){.food-list .food-actions{grid-template-columns:1fr}}
 </style>
