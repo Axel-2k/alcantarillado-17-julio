@@ -5,6 +5,130 @@ import TourPhoto from '../components/TourPhoto.astro';
 import { fotografias as f, fuentes, restaurantes, maps } from '../turismo-data';
 import '../styles/turismo.css';
 import '../styles/tourism-experience.css';
+const foodPhotos: Record<string, [string, string, string, string][]> = {
+  "El Mesón de la Costa": [
+    [
+      "https://img4.restaurantguru.com/w166/rfb6-dishes-Cangrejada-el-meson-de-la-costa.jpg",
+      "Plato fotografiado por un visitante",
+      "Restaurant Guru · Google",
+      "https://restaurantguru.com/Cangrejada-el-meson-de-la-costa-San-Miguel-de-Los-Bancos"
+    ],
+    [
+      "https://img4.restaurantguru.com/w166/r556-Cangrejada-el-meson-de-la-costa-beverage.jpg",
+      "Bebida fotografiada por un visitante",
+      "Restaurant Guru · Google",
+      "https://restaurantguru.com/Cangrejada-el-meson-de-la-costa-San-Miguel-de-Los-Bancos"
+    ]
+  ],
+  "Sisakuna Lodge": [
+    [
+      "https://www.sisakunalodge.com/images/restaurante-sisakuna.jpg",
+      "Restaurante del alojamiento",
+      "Sisakuna Lodge",
+      "https://www.sisakunalodge.com/restaurante_en_mindo.php"
+    ],
+    [
+      "https://cf.bstatic.com/xdata/images/hotel/max1024x768/575716125.jpg?k=c2e1f3dd655a4135838d132db7ebdcb7c3f57e20370df97f00f80caebe2356d3&o=",
+      "Exterior de Sisakuna Lodge",
+      "Booking.com",
+      "https://www.booking.com/hotel/ec/sisakuna-lodge-mindo.html"
+    ]
+  ],
+  "Resto Café Gastropub": [
+    [
+      "https://mindo.info/image/businesses/5781018380337152/1768080899827_resto.webp",
+      "Salón del gastropub",
+      "Mindo Tourism",
+      "https://www.mindo.info/es/gastronomia/resto-cafe-gastropub"
+    ]
+  ],
+  "Parrilladas Argentinas Steak House": [
+    [
+      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/dd/60/d7/lo-mejor-en-carnes-a.jpg?h=300&s=1&w=500",
+      "Fotografía de las parrilladas",
+      "Tripadvisor",
+      "https://www.tripadvisor.co/Restaurant_Review-g1587798-d17346829-Reviews-Parrilladas_Argentinas_Steak_House-San_Miguel_de_los_Bancos_Pichincha_Province.html"
+    ]
+  ],
+  "El Quetzal de Mindo": [
+    [
+      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/f6/de/36/mindo-chocolate-tour.jpg?h=600&s=1&w=600",
+      "Entrada al café y chocolatería",
+      "Tripadvisor",
+      "https://www.tripadvisor.com/Restaurants-g609138-zfp10955-Mindo_Pichincha_Province.html"
+    ],
+    [
+      "https://images.squarespace-cdn.com/content/v1/53710b15e4b060b2a3cdf5d5/c52ee23f-cf95-4be0-9d6d-fe7b9459b02b/IMG_2153.JPG?format=1000w",
+      "Experiencia de elaboración de chocolate",
+      "El Quetzal de Mindo",
+      "https://www.elquetzaldemindo.com/"
+    ]
+  ],
+  "El Tigrillo": [
+    [
+      "https://mindo.info/image/businesses/4986767316877312/1769370146607_tigri.webp",
+      "Pizza del restaurante",
+      "Mindo Tourism",
+      "https://mindo.info/es/gastronomia/el-tigrillo"
+    ]
+  ],
+  "Serenity Mindo Lounge Bar": [
+    [
+      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/e1/12/2a/caption.jpg?h=1200&s=1&w=1200",
+      "Entrada de Serenity",
+      "Tripadvisor",
+      "https://www.tripadvisor.it/Restaurant_Review-g609138-d24184308-Reviews-Serenity_Lounge_Bar-Mindo_Pichincha_Province.html"
+    ],
+    [
+      "https://images.happycow.net/venues/1024/32/54/hcmp325400_1869063.jpeg",
+      "Interior del restaurante",
+      "HappyCow",
+      "https://www.happycow.net/reviews/serenity-mindo-325400"
+    ]
+  ],
+  "Mirador Río Blanco": [
+    [
+      "https://birdinggalapagos2016.weebly.com/uploads/2/7/8/7/27872607/img-4026-rio-blanco-mirador-restaurante_1_orig.jpg",
+      "Entrada al hostal restaurante",
+      "Birding Galapagos 2016",
+      "https://birdinggalapagos2016.weebly.com/jun-3.html"
+    ],
+    [
+      "https://travel.nyc3.cdn.digitaloceanspaces.com/image/ecuador/pichincha/san-miguel-de-los-bancos/restaurante-mirador-rio-blanco-san-miguel-de-los-bancos-1607619519.jpg",
+      "Terraza con vista al bosque",
+      "HotelContact",
+      "https://www.hotelcontact.net/restaurante-mirador-rio-blanco-san-miguel-de-los-bancos-en.html"
+    ]
+  ],
+  "Guarumo Mindo Bar & Food": [
+    [
+      "https://mindo.info/image/businesses/6584283657404416/1768080232609_guar.webp",
+      "Bar de Guarumo",
+      "Mindo Tourism",
+      "https://mindo.info/es/gastronomia/guarumo-mindo-bar-food"
+    ],
+    [
+      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/05/ad/aa/caption.jpg?h=1200&s=1&w=1200",
+      "Pizza del establecimiento",
+      "Tripadvisor",
+      "https://www.tripadvisor.com/Restaurant_Review-g609138-d25146962-Reviews-Guarumo_Mindo-Mindo_Pichincha_Province.html"
+    ]
+  ],
+  "Restaurante A lo Original": [
+    [
+      "https://mindo.info/image/businesses/4581698264104960/1769287961932_alo1.jpg",
+      "Pulpo a la parrilla",
+      "Mindo Tourism",
+      "https://mindo.info/es/gastronomia/restaurante-a-lo-original"
+    ],
+    [
+      "https://mindo.info/image/businesses/4581698264104960/1769287951424_alo5.jpg",
+      "Plato de parrilla mixta",
+      "Mindo Tourism",
+      "https://mindo.info/es/gastronomia/restaurante-a-lo-original"
+    ]
+  ]
+};
 ---
 <!doctype html>
 <html lang="es">
@@ -45,7 +169,7 @@ import '../styles/tourism-experience.css';
     <div class="section-intro"><div><p class="kicker">Gastronomía local</p><h2>Sabores que <em>nos representan.</em></h2></div><p>Un territorio que también se descubre a través del sabor. Confirma horarios, menú y disponibilidad directamente antes de ir.</p></div>
     <div class="food-filters" role="group" aria-label="Filtrar restaurantes por zona"><button aria-pressed="true" data-food-filter="Todos" type="button">Todos</button><button aria-pressed="false" data-food-filter="Los Bancos" type="button">Los Bancos</button><button aria-pressed="false" data-food-filter="Mindo" type="button">Mindo</button></div>
     <label class="kind">Tipo de cocina <select id="kind" class="smb-tool"><option value="">Todas</option>{['Cafetería','Mariscos','Cocina costeña','Parrilla','Chocolatería','Pizzas','Mirador','Tradicional','Bar'].map(t=><option value={t.toLowerCase()}>{t}</option>)}</select></label><p id="total" role="status"></p>
-    <div class="food-list" aria-live="polite">{restaurantes.map(r=><article class="food-row" data-food-zone={r.zone} data-kind={r.type.toLowerCase()}><div class="food-zone"><span>{r.zone}</span><span>{r.type}</span></div><div><h3>{r.name}</h3><p>{r.desc}</p><p class="food-address">{r.loc}{'source' in r && r.source && <> · <a href={r.source} target="_blank" rel="noopener">Fuente</a></>}</p></div><div class="food-actions"><a class="button outlined" href={maps(r.query)} target="_blank" rel="noopener">Ver en Maps <svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>{'tel' in r && r.tel && <a class="underlink" href={'tel:'+r.tel}>Llamar</a>}<button class="underlink" data-locate={r.query}>Ver ubicación</button></div></article>)}</div>
+    <div class="food-list" aria-live="polite">{restaurantes.map(r=><article class="food-row" data-food-zone={r.zone} data-kind={r.type.toLowerCase()}><div class="food-zone"><span>{r.zone}</span><span>{r.type}</span></div><div><h3>{r.name}</h3><p>{r.desc}</p><p class="food-address">{r.loc}{'source' in r && r.source && <> · <a href={r.source} target="_blank" rel="noopener">Fuente</a></>}</p></div>{foodPhotos[r.name]?.length ? <div class="food-gallery" aria-label={'Fotografías de '+r.name}>{foodPhotos[r.name].map(([url,caption,credit,source])=><figure class="food-picture"><a class="food-photo-link" href={url} data-photo data-photo-alt={r.name+' · '+caption} data-photo-title={r.name+' · '+caption} aria-label={'Ampliar: '+caption}><img src={url} alt={r.name+' · '+caption} loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="330"/><span aria-hidden="true">↗</span></a><figcaption><a href={source} target="_blank" rel="noopener">{credit}</a></figcaption></figure>)}</div> : <div class="food-gallery-source"><a href={'source' in r && r.source && r.source.startsWith('http') && !r.source.endsWith('.pdf') ? r.source : maps(r.query)} target="_blank" rel="noopener">Consultar fotos y ficha del lugar ↗</a></div>}<div class="food-actions"><a class="button outlined" href={maps(r.query)} target="_blank" rel="noopener">Ver en Maps <svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>{'tel' in r && r.tel && <a class="underlink" href={'tel:'+r.tel}>Llamar</a>}<button class="underlink" data-locate={r.query}>Ver ubicación</button></div></article>)}</div>
     <dialog id="where"><form method="dialog"><button class="smb-tool">Cerrar</button></form><h3></h3><iframe title="Búsqueda de ubicación en Google Maps" width="100%" height="360" loading="lazy"></iframe></dialog><p class="food-note">Selección informativa, no patrocinada. Los negocios pueden cambiar de ubicación o de horarios.</p>
   </section>
   <section class="history-section" id="historia-local"><div class="tour-section history-inner"><div><p class="kicker">Historias de nuestro cantón</p><h2>El nombre, <em>la memoria.</em></h2><p>La identidad de San Miguel de los Bancos nace de sus primeros pobladores, su paisaje y la tradición religiosa.</p><dl class="timeline"><div><dt>Los Bancos</dt><dd>Según la tradición local, los troncos donde descansaban los colonos inspiraron el nombre del lugar.</dd></div><div><dt>San Miguel Arcángel</dt><dd>El padre capuchino Bernabé de Larraul habría dado al poblado su nombre en honor al arcángel. Miguel significa «¿Quién como Dios?» y su celebración católica es el 29 de septiembre.</dd></div><div><dt>14 de febrero de 1991</dt><dd>Los Bancos se convirtió en cantón mediante el Decreto 115. De allí la denominación popular de «cantón del amor».</dd></div></dl><p class="history-source">Fuentes: <a href={fuentes.historia} target="_blank" rel="noopener">El Comercio</a> · <a href={fuentes.pdot} target="_blank" rel="noopener">Plan cantonal</a> · <a href={fuentes.arcangel} target="_blank" rel="noopener">Vaticano</a></p></div><TourPhoto foto={f.iglesia}/></div></section>
@@ -55,7 +179,7 @@ import '../styles/tourism-experience.css';
   <section class="tour-section tour-references" aria-labelledby="reference-heading"><div><p class="kicker">Información y fuentes</p><h2 id="reference-heading">Conoce más.</h2><p>Profundiza en la historia, los destinos y el territorio a través de las guías y documentos consultados.</p></div><div class="reference-list"><a href={fuentes.municipio} target="_blank" rel="noopener">Mapa turístico del cantón <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a href={fuentes.ministerio} target="_blank" rel="noopener">Ministerio de Turismo <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a href={fuentes.provincia} target="_blank" rel="noopener">Guía de turismo de Pichincha <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a href={fuentes.pdot} target="_blank" rel="noopener">Plan de desarrollo cantonal <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div></section>
   <section class="tour-section back-to-civic"><div><p class="kicker">Cuidemos el cantón</p><h2>Lo que amamos, lo protegemos.</h2><p>Si encuentras un problema de drenaje, puedes documentarlo en nuestra plataforma ciudadana.</p></div><a class="button primary" href="/#registrar">Registrar una observación →</a></section>
 </main>
-<footer><div class="footer-wrap"><div class="footer-identity"><img src="/escudo-smb.webp" width="48" height="48" alt=""/><div><strong>San Miguel de los Bancos</strong><p>Guía ciudadana independiente · Ecuador</p></div></div><div><p>Fotografías fechadas y acreditadas junto a cada imagen; adaptadas a formato WebP para la web.</p><p>No es el sitio oficial del Municipio.</p><a href="/">Volver a Alcantarillado en Alerta</a></div></div></footer>
+<footer><div class="footer-wrap"><div class="footer-identity"><img src="/escudo-smb.webp" width="48" height="48" alt=""/><div><strong>San Miguel de los Bancos</strong><p>Guía ciudadana independiente · Ecuador</p></div></div><div><p>Fotografías acreditadas junto a cada imagen. Las fotos de restaurantes se muestran desde sus fuentes públicas originales.</p><p>No es el sitio oficial del Municipio.</p><a href="/">Volver a Alcantarillado en Alerta</a></div></div></footer>
 <dialog id="photo-dialog" aria-labelledby="photo-title"><div class="dialog-heading"><h2 id="photo-title">Fotografía</h2><button id="photo-close" type="button" aria-label="Cerrar fotografía">Cerrar ×</button></div><img id="photo-large" alt=""/><p>Fotografía documental · Consulta su fuente junto a la imagen original.</p></dialog>
 <script>
   const filters=document.querySelectorAll<HTMLButtonElement>('[data-food-filter]');
@@ -82,6 +206,11 @@ import '../styles/tourism-experience.css';
   const dialog=document.querySelector<HTMLDialogElement>('#photo-dialog')!;
   const large=document.querySelector<HTMLImageElement>('#photo-large')!;
   const title=document.querySelector<HTMLElement>('#photo-title')!;
+  document.querySelectorAll<HTMLImageElement>('.food-picture img').forEach(img=>{
+    const fallback=()=>{img.closest('.food-picture')?.classList.add('photo-unavailable');};
+    img.addEventListener('error',fallback);
+    if(img.complete && !img.naturalWidth)fallback();
+  });
   document.querySelectorAll<HTMLAnchorElement>('[data-photo]').forEach(a=>a.addEventListener('click',e=>{
     if(typeof dialog.showModal!=='function'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     e.preventDefault();large.src=a.href;large.alt=a.dataset.photoAlt||'';title.textContent=a.dataset.photoTitle||'Fotografía';dialog.showModal();
@@ -97,4 +226,20 @@ import '../styles/tourism-experience.css';
 </body></html>
 <style>
 #where{margin:auto;width:min(92vw,760px);padding:24px;background:#fafaf8;color:#102d23}#where::backdrop{background:#102d23bb}.kind{display:flex;gap:14px;align-items:center;margin:20px 0}#total{font-size:14px;margin-bottom:20px}.food-actions{flex-wrap:wrap}button[data-locate]{cursor:pointer}
+
+.food-list .food-row{grid-template-columns:minmax(110px, .65fr) minmax(0, 1.6fr) minmax(190px,1.35fr) minmax(130px,.75fr);align-items:center;gap:20px}
+.food-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:8px;align-items:start;min-width:0}
+.food-picture{margin:0;min-width:0}
+.food-photo-link{position:relative;display:block;overflow:hidden;border-radius:6px;background:#e8e6db}
+.food-photo-link img{display:block;width:100%;height:auto;aspect-ratio:1.38;object-fit:cover;transition:transform .25s ease}
+.food-photo-link:hover img{transform:scale(1.045)}
+.food-photo-link span{position:absolute;bottom:6px;right:6px;border-radius:50%;background:#fff;color:#234a32;width:25px;height:25px;display:grid;place-items:center;font-size:16px}
+.food-picture figcaption{font-size:10px;line-height:1.35;color:#697265;margin-top:6px}
+.food-picture figcaption a,.food-gallery-source a{text-underline-offset:3px}
+.food-gallery-source{font-size:12px;color:#526158}
+.photo-unavailable .food-photo-link{display:none}
+.photo-unavailable figcaption::before{content:'Ver fotos en ';font-size:11px}
+@media(max-width:1000px){.food-list .food-row{grid-template-columns:minmax(90px,.55fr) minmax(0,1.5fr) minmax(170px,1.2fr);gap:14px}.food-list .food-actions{grid-column:2/-1;flex-direction:row;align-items:center;justify-content:flex-start}}
+@media(max-width:730px){.food-list .food-row{grid-template-columns:1fr;gap:12px}.food-list .food-actions{grid-column:auto}.food-gallery{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.food-photo-link img{aspect-ratio:1.5}.food-picture figcaption{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.food-photo-link img{transition:none}}
 </style>
