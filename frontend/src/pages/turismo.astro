@@ -227,7 +227,7 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
 <link rel="icon" href="/escudo-smb.webp" type="image/webp"/><link rel="canonical" href="https://alcantarillado-en-alerta-smb.vercel.app/turismo/"/>
 <meta property="og:title" content="Descubre Los Bancos · Turismo"/><meta property="og:image" content="https://alcantarillado-en-alerta-smb.vercel.app/turismo/mindo-valle.webp"/><title>Descubre Los Bancos · Turismo</title>
 </head>
-<body>
+<body class="tourism-page">
 <a class="skip" href="#contenido-turismo">Saltar al contenido</a>
 <header><SiteNav section="turismo"/></header>
 <main id="contenido-turismo">
@@ -239,6 +239,19 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
     <a href="#los-bancos"><strong>San Miguel</strong><span>Cabecera, miradores e historia</span><span class="dest-arrow" aria-hidden="true"><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
     <a href="#mindo"><strong>Mindo</strong><span>Bosque, cascadas y aves</span><span class="dest-arrow" aria-hidden="true"><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
     <a href="#san-bernabe"><strong>San Bernabé</strong><span>Comunidades del cantón</span><span class="dest-arrow" aria-hidden="true"><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  </section>
+  <section class="tour-section gallery-section" id="galeria" aria-labelledby="gallery-title" aria-roledescription="carrusel">
+    <div class="gallery-heading">
+      <div><h2 id="gallery-title">El cantón en <em>imágenes.</em></h2><p>Recorre sus paisajes, naturaleza y lugares emblemáticos.</p></div>
+      <div class="gallery-controls" role="group" aria-label="Controles de la galería">
+        <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Foto anterior" aria-controls="gallery-track"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Foto siguiente" aria-controls="gallery-track"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Fotografías del cantón; puedes deslizar o usar las flechas">
+      {[f.parque,f.cascada,f.milpe,f.plaza,f.iglesia,f.parque2023,f.panorama].map((foto)=><div class="gallery-slide"><TourPhoto foto={foto}/></div>)}
+    </div>
+    <div class="gallery-bottom"><span class="gallery-hint">Desliza para ver más fotografías</span><div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div><span id="gallery-status" class="gallery-sr" role="status"></span></div>
   </section>
   <section class="tour-section" id="los-bancos">
     <div class="section-intro"><div><p class="kicker">La cabecera cantonal</p><h2>San Miguel <em>de los Bancos.</em></h2></div><p>Recorre el centro, contempla el valle del Río Blanco y descubre cómo la vida de la ciudad se encuentra con el bosque. Empieza por estos lugares.</p></div>
@@ -272,6 +285,32 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
 <footer><div class="footer-wrap"><div class="footer-identity"><img src="/escudo-smb.webp" width="48" height="48" alt=""/><div><strong>San Miguel de los Bancos</strong><p>Guía ciudadana independiente · Ecuador</p></div></div><div><p>Fotografías acreditadas junto a cada imagen. Las fotos de restaurantes se muestran desde sus fuentes públicas originales.</p><p>No es el sitio oficial del Municipio.</p><a href="/">Volver a Alcantarillado en Alerta</a></div></div></footer>
 <dialog id="photo-dialog" aria-labelledby="photo-title"><div class="dialog-heading"><h2 id="photo-title">Fotografía</h2><button id="photo-close" type="button" aria-label="Cerrar fotografía">Cerrar ×</button></div><img id="photo-large" alt="" referrerpolicy="no-referrer"/><p>Fotografía documental · Consulta su fuente junto a la imagen original.</p></dialog>
 <script>
+  const track=document.querySelector<HTMLElement>('#gallery-track')!;
+  const progress=document.querySelector<HTMLElement>('#gallery-progress-fill')!;
+  const galleryStatus=document.querySelector<HTMLElement>('#gallery-status')!;
+  const slides=Array.from(track.querySelectorAll<HTMLElement>('.gallery-slide'));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const step=()=>slides.length>1?slides[1].offsetLeft-slides[0].offsetLeft:track.clientWidth;
+  function moveGallery(direction:number){
+    const max=Math.max(0,track.scrollWidth-track.clientWidth);
+    const current=track.scrollLeft;
+    const x=direction>0?(current>=max-5?0:Math.min(max,current+step())):(current<=5?max:Math.max(0,current-step()));
+    track.scrollTo({left:x,behavior:reduce.matches?'auto':'smooth'});
+  }
+  function galleryUpdate(){
+    const max=Math.max(0,track.scrollWidth-track.clientWidth);
+    const ratio=track.clientWidth/track.scrollWidth;
+    progress.style.width=(Math.min(1,ratio)*100)+'%';
+    progress.style.left=(max?track.scrollLeft/max*(1-ratio)*100:0)+'%';
+    const first=Math.min(slides.length-1,Math.round(track.scrollLeft/Math.max(1,step())));
+    galleryStatus.textContent='Desde la fotografía '+(first+1)+' de '+slides.length;
+  }
+  document.getElementById('gallery-prev')?.addEventListener('click',()=>moveGallery(-1));
+  document.getElementById('gallery-next')?.addEventListener('click',()=>moveGallery(1));
+  track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();moveGallery(e.key==='ArrowRight'?1:-1)}});
+  let updateTimer=0;
+  track.addEventListener('scroll',()=>{window.clearTimeout(updateTimer);updateTimer=window.setTimeout(galleryUpdate,120)},{passive:true});
+  window.addEventListener('resize',galleryUpdate);galleryUpdate();
   const filters=document.querySelectorAll<HTMLButtonElement>('[data-food-filter]');
   filters.forEach(btn=>btn.addEventListener('click',()=>{
     filters.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
@@ -308,10 +347,6 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
   document.querySelector('#photo-close')?.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   dialog.addEventListener('close',()=>{large.removeAttribute('src');});
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
-    const observer=new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target);}}),{threshold:.08});
-    document.querySelectorAll<HTMLElement>('.tour-section').forEach(el=>{el.classList.add('reveal');observer.observe(el);});
-  }
 </script>
 </body></html>
 <style>
