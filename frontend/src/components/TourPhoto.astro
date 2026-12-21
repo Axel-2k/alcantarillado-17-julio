@@ -2,10 +2,11 @@
 import type { Foto } from '../turismo-data';
 interface Props { foto: Foto; priority?:boolean; class?:string }
 const {foto,priority=false,class:className=''}=Astro.props;
+const src = /^https:\/\//.test(foto.file) ? foto.file : '/turismo/'+foto.file;
 ---
 <figure class:list={['tour-photo',className]}>
-  <a class="tour-image" href={'/turismo/'+foto.file} data-photo={foto.file} data-photo-title={foto.title} data-photo-alt={foto.alt} aria-label={'Ampliar fotografía: '+foto.title}>
-    <img src={'/turismo/'+foto.file} alt={foto.alt} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':'auto'} decoding="async" width="1280" height="960" />
+  <a class="tour-image" href={src} data-photo={foto.file} data-photo-title={foto.title} data-photo-alt={foto.alt} aria-label={'Ampliar fotografía: '+foto.title}>
+    <img src={src} alt={foto.alt} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':'auto'} decoding="async" referrerpolicy="no-referrer" width="1280" height="960" />
     <span class="photo-expand" aria-hidden="true">+</span>
   </a>
   <figcaption><span><b>{foto.title}</b> · {foto.location}</span><span><a href={foto.source} target="_blank" rel="noopener">{foto.credit}</a>{foto.license && <>{' · '}<a href={foto.licenseUrl} target="_blank" rel="noopener">{foto.license}</a></>}</span></figcaption>
