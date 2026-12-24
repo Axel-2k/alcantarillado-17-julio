@@ -1,59 +1,54 @@
 ---
 import '../styles/smb.css';
 import '../styles/pulido.css';
+import '../styles/experiencia.css';
 interface Props { section: 'alcantarillado' | 'turismo' | 'naturaleza' }
 const { section } = Astro.props;
-const tourism=section==='turismo';
+const paginas = [
+  { id: 'alcantarillado', texto: 'Alcantarillado', href: '/' },
+  { id: 'turismo', texto: 'Turismo', href: '/turismo/' },
+  { id: 'naturaleza', texto: 'Naturaleza', href: '/naturaleza/' },
+];
+const partes = {
+  alcantarillado: [['Territorio','recorrido-satelital'],['Evidencias','historia'],['Modelo 3D','modelo'],['Mapa','territorio'],['Sectores','afectaciones'],['Reportes','reportes'],['Simulaciones','simulaciones'],['Fuentes','fuentes']],
+  turismo: [['Galería','galeria'],['Los Bancos','los-bancos'],['Mindo','mindo'],['Gastronomía','gastronomia'],['Historia','historia-local'],['San Bernabé','san-bernabe'],['Clima','clima']],
+  naturaleza: [['El bosque','bosque'],['Entre las ramas','ramas'],['El sonido del agua','agua']],
+}[section];
 ---
-<div class:list={['site-navigation', tourism && 'light-nav']}>
+<div class="site-navigation">
   <nav class="canton-nav" aria-label="Navegación principal">
     <a href="/" class="canton-brand" aria-label="Inicio, San Miguel de los Bancos">
-      <img src="/escudo-smb.webp" alt="Escudo de San Miguel de los Bancos" width="207" height="200" fetchpriority="high" />
-      <span>San Miguel <strong>de los Bancos</strong><span class="brand-caption">Proyecto ciudadano</span></span>
+      <img src="/escudo-smb.webp" alt="" width="207" height="200" fetchpriority="high" />
+      <span>San Miguel <strong>de los Bancos</strong></span>
     </a>
-    <div class="mode-switch" aria-label="Secciones de la plataforma">
-      <a href="/" aria-current={section==='alcantarillado'?'page':undefined}>Alcantarillado</a>
-      <a href="/turismo/" aria-current={tourism?'page':undefined}>Turismo</a>
+    <div class="paginas">
+      {paginas.map(p=><a href={p.href} aria-current={p.id===section?'page':undefined}>{p.texto}</a>)}
     </div>
-    <a href={'/#registrar'} class="canton-cta">Reportar</a>
-    <button id="menu-trigger" aria-controls="site-links" aria-expanded="false" aria-label="Menú de navegación"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
+    <div class="nav-lado">
+      <a href="/en/" class="idioma" lang="en" aria-label="English guide">EN</a>
+      <button id="theme" type="button" aria-label="Usar modo oscuro">
+        <svg class="sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg>
+      </button>
+      <a href="/#registrar" class="canton-cta">Reportar</a>
+      <button id="menu-trigger" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Menú de navegación"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></button>
+    </div>
   </nav>
-  <div id="site-links" class="sub-navigation" aria-label={tourism?'Navegación turística':'Navegación de alcantarillado'}>
-    <a class="mobile-main" href="/">Alcantarillado</a><a class="mobile-main" href="/turismo/">Turismo</a>
-    <a href="/naturaleza/" aria-current={section==='naturaleza'?'page':undefined}>Naturaleza</a>
-    <a href="/turismo/#gastronomia">Gastronomía</a>
-    {tourism?<><a href="#galeria">Galería</a><a href="#los-bancos">Los Bancos</a><a href="#mindo">Mindo</a><a href="#historia-local">Historia</a></>:<><a href="/#fotos">Evidencias</a><a href="/#recorrido-satelital">Territorio</a><a href="/#modelo">Modelo 3D</a><a href="/#simulaciones">Simulaciones</a><a href="/#reportes">Seguimiento</a></>}
-    <a href="/#territorio">Mapa</a>
-    <a href="/en/" lang="en" aria-label="English guide">EN</a>
-    <select id="theme" aria-label="Apariencia"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select>
+  <div id="site-links">
+    <div class="menu-paginas">{paginas.map(p=><a href={p.href} aria-current={p.id===section?'page':undefined}>{p.texto}</a>)}<a href="/en/" lang="en">English</a></div>
+    <nav class="seg secciones" aria-label="Secciones de esta página">
+      {partes.map(([texto,id])=><a class="seg-item" href={'#'+id}>{texto}</a>)}
+    </nav>
+    <a href="/#registrar" class="canton-cta cta-fija">Reportar</a>
   </div>
 </div>
-<style>
-.site-navigation{background:#fff;color:#26372e;border-bottom:1px solid #e5e8e3}
-.canton-nav{max-width:1280px;display:flex;align-items:center;gap:25px;min-height:76px;padding:11px 32px;margin:0 auto;border:0;font-weight:600}
-.canton-brand{display:flex;align-items:center;gap:11px;color:inherit;margin-right:auto;white-space:nowrap;font-size:15px;font-weight:700;line-height:1.14;letter-spacing:-.035em;flex-shrink:0;text-decoration:none}
-.canton-brand img{display:block;width:45px;height:45px;object-fit:contain;background:#fff;border-radius:3px}
-.canton-brand strong{display:block;font-size:16px;font-weight:750}.brand-caption{display:block;color:#65746a;font-size:10px;font-weight:400;letter-spacing:0;margin-top:4px}
-.mode-switch{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.mode-switch a{display:flex;align-items:center;gap:5px;font-weight:600;font-size:14px;line-height:1.25;padding:11px 15px;white-space:nowrap;border-radius:100px;color:#526157;text-decoration:none;transition:background .2s,color .2s}
-.mode-switch a[aria-current=page]{background:#e9efe8;color:#173e30;font-weight:750}.mode-switch a:not([aria-current]):hover{background:#f1f4f0}
-.canton-cta{background:#193e2d;color:white;border-radius:100px;padding:12px 19px;font-size:14px;font-weight:650;white-space:nowrap;text-decoration:none}.canton-cta:hover{background:#2d6142}
-.sub-navigation{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:25px;padding:0 32px 13px;justify-content:flex-end;flex-wrap:wrap;font-size:12.5px;color:#58675d}.sub-navigation a{text-decoration:none}.sub-navigation a:hover{text-decoration:underline;text-underline-offset:5px}
-.light-nav{background:#fff;color:#203c30}
-@media(max-width:730px){.canton-nav{padding:12px 16px;gap:10px;min-height:0;flex-wrap:wrap}.canton-brand{gap:8px;font-size:14px}.canton-brand strong{font-size:15px}.canton-brand img{width:40px;height:40px}.canton-cta{font-size:13px;padding:10px 13px}.mode-switch{order:3;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}.mode-switch a{justify-content:center;font-size:13px;padding:10px 7px}.sub-navigation{padding:0 16px 12px;gap:8px 13px;justify-content:center;font-size:11.5px}}
-@media(max-width:360px){.canton-brand{font-size:13px}.canton-brand strong{font-size:14px}.canton-cta{font-size:12px;padding:9px 10px}}
-</style>
-
 <script>
+import '../scripts/interfaz';
 const trigger=document.getElementById('menu-trigger')!;
 const links=document.getElementById('site-links')!;
 function toggle(open:boolean){trigger.setAttribute('aria-expanded',String(open));links.classList.toggle('expanded',open)}
 trigger.onclick=()=>toggle(!links.classList.contains('expanded'));
 links.addEventListener('click',e=>{if((e.target as Element).closest('a'))toggle(false)});
+document.addEventListener('pointerdown',e=>{if(links.classList.contains('expanded')&&!(e.target as Element).closest('.site-navigation'))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('expanded')){toggle(false);trigger.focus()}});
-const theme=document.querySelector<HTMLSelectElement>('#theme')!;
-const os=matchMedia('(prefers-color-scheme: dark)');
-function apply(){document.documentElement.toggleAttribute('data-dark',theme.value==='dark'||theme.value==='auto'&&os.matches)}
-try{theme.value=localStorage.smbTheme||'auto'}catch{}
-apply();os.onchange=apply;theme.onchange=()=>{apply();try{localStorage.smbTheme=theme.value}catch{}};
 </script>

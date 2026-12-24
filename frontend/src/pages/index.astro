@@ -8,6 +8,8 @@ import Lluvia from '../components/Lluvia.astro';
 import Archivo from '../components/Archivo.astro';
 import PanelTerritorio from '../components/PanelTerritorio.astro';
 import MediaSimulacion from '../components/MediaSimulacion.astro';
+import Pie from '../components/Pie.astro';
+import Visor from '../components/Visor.astro';
 import sectores from '../sectores.json';
 import '../styles/global.css';
 import '../styles/civic-experience.css';
@@ -69,11 +71,11 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <section id="registrar" class="mb-10 scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-api={API} aria-labelledby="titulo-registro">
         <p class="eyebrow">Participación vecinal</p>
         <h2 id="titulo-registro" class="text-2xl font-bold">Registrar un reporte</h2>
-        <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'Inicia sesión con tu cuenta del proyecto para enviar el reporte.' : 'Puedes preparar tu ficha, conservarla con sus fotografías en este dispositivo y exportarla como PDF. El envío a un servidor compartido aún no está habilitado.'}</p>
+        <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'Inicia sesión con tu cuenta del proyecto para enviar el reporte. Si aún no tienes una, pídela a la persona que administra la página.' : 'Puedes preparar tu ficha, conservarla con sus fotografías en este dispositivo y exportarla como PDF. El envío a un servidor compartido aún no está habilitado.'}</p>
         <form id="inicio-sesion" class="mt-5" hidden={!API}>
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block font-medium">Usuario<input name="username" autocomplete="username" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal" /></label>
-            <label class="block font-medium">Contraseña<input name="password" type="password" autocomplete="current-password" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal" /></label>
+            <label class="block font-medium">Contraseña<span class="con-ojo"><input id="clave" name="password" type="password" autocomplete="current-password" required class="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 font-normal" /><button type="button" id="ver-clave" aria-controls="clave" aria-pressed="false">Mostrar</button></span></label>
           </div>
           <button type="submit" class="mt-4 rounded-lg bg-sky-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">Iniciar sesión</button>
         </form>
@@ -140,6 +142,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       </div>
       <div id="estado-panel" class="mt-4 rounded-xl border border-slate-200 bg-white p-5">
         <p id="estado-texto" role="status" aria-live="polite">Cargando reportes…</p>
+        <p id="invitacion" hidden>Si viste agua acumulada o una rejilla tapada, el tuyo puede ser el primero. <a class="pill" href="#registrar">Crear un reporte</a></p>
         <button id="reintentar" type="button" hidden
           class="mt-3 rounded-lg bg-sky-900 px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2">Reintentar</button>
       </div>
@@ -152,18 +155,14 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         <Lluvia/>
       </section>
       <CantonPreview/>
-      <section class="civic-sources" aria-labelledby="sources-title">
+      <section id="fuentes" class="civic-sources" aria-labelledby="sources-title">
         <div><p class="eyebrow">Referencias</p><h2 id="sources-title">Fuentes documentales.</h2><p>Consulta los documentos y mapas que respaldan los antecedentes de este proyecto. Los estudios históricos no son diagnósticos actuales de toda la red.</p></div>
         <ul><li><a href="https://repositorio.puce.edu.ec/items/59818f84-40fa-4d4d-a5b4-a5bb4f3e975b" target="_blank" rel="noopener">PUCE · Estudio de alcantarillado de Mindo <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></li><li><a href="https://gadmsmb.gob.ec/images/Ley_Transparencia/LEY%20DE%20TRANSPARENCIA/2015/PDyOT__2015_2025.pdf" target="_blank" rel="noopener">GAD San Miguel de los Bancos · PDOT 2015–2025 <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></li><li><a href="https://www.radiopichincha.com/prefectura-de-pichincha-atiende-emergencias-viales-por-las-lluvias/" target="_blank" rel="noopener">Radio Pichincha · Antecedentes viales <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></li><li><a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/" target="_blank" rel="noopener">NASA · Blue Marble (2002) <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></li></ul>
       </section>
     </main>
 
-    <footer class="border-t border-slate-200">
-      <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-6 py-6 text-sm text-slate-500">
-        <span>Proyecto de grado · Cantón San Miguel de los Bancos</span>
-        <span>No es un canal oficial de atención municipal.</span>
-      </div>
-    </footer>
+    <Pie/>
+    <Visor/>
   </body>
 </html>
 
@@ -174,6 +173,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     creado: string; descripcion: string; gravedad: number; gravedad_texto: string;
   };
 
+  import { refrescar, avisar } from '../scripts/interfaz';
   const region = document.querySelector<HTMLElement>('#reportes')!;
   const panel = document.querySelector<HTMLElement>('#estado-panel')!;
   const estado = document.querySelector<HTMLElement>('#estado-texto')!;
@@ -219,6 +219,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     const visibles = registros.filter(r => (!filtroEstado.value || r.estado === filtroEstado.value)
       && normalizar([r.calle?.nombre, r.descripcion, r.tipo_texto].join(' ')).includes(termino));
     lista.replaceChildren(...visibles.map(tarjeta));
+    document.getElementById('invitacion')!.hidden = registros.length > 0;
     total.textContent = visibles.length === registros.length
       ? registros.length === 1 ? '1 reporte' : registros.length + ' reportes'
       : visibles.length + ' de ' + registros.length + ' reportes';
@@ -237,6 +238,8 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     filtros.hidden = true;
     panel.hidden = false;
     estado.textContent = 'Cargando reportes…';
+    panel.classList.add('esperando');
+    document.getElementById('invitacion')!.hidden = true;
     panel.classList.remove('border-red-200', 'bg-red-50', 'text-red-900');
     reintentar.hidden = true;
     total.hidden = true;
@@ -253,12 +256,14 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       registros = reportes;
       filtros.hidden = registros.length === 0;
       mostrar();
+      Array.from(lista.children).slice(0, 8).forEach((li, i) => refrescar(li, i * 40));
     } catch {
       panel.classList.add('border-red-200', 'bg-red-50', 'text-red-900');
       estado.textContent = 'No se pudieron cargar los reportes. Revisa tu conexión e inténtalo de nuevo.';
       reintentar.hidden = false;
     } finally {
       window.clearTimeout(timeout);
+      panel.classList.remove('esperando');
       lista.setAttribute('aria-busy', 'false');
     }
   }
@@ -543,7 +548,15 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
   const guardar = document.querySelector<HTMLButtonElement>('#guardar-reporte')!;
   const salir = document.querySelector<HTMLButtonElement>('#cerrar-sesion')!;
   const reintentarCalles = document.querySelector<HTMLButtonElement>('#reintentar-calles')!;
-  const entrar = login.querySelector<HTMLButtonElement>('button')!;
+  const entrar = login.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const ojo = document.querySelector<HTMLButtonElement>('#ver-clave')!;
+  const clave = document.querySelector<HTMLInputElement>('#clave')!;
+  ojo.onclick = () => {
+    const ver = clave.type === 'password';
+    clave.type = ver ? 'text' : 'password';
+    ojo.textContent = ver ? 'Ocultar' : 'Mostrar';
+    ojo.setAttribute('aria-pressed', String(ver));
+  };
   let token = '';
   let callesDisponibles = false;
 
@@ -587,6 +600,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     e.preventDefault();
     if (entrar.disabled) return;
     entrar.disabled = true;
+    entrar.dataset.cargando = '';
     mensaje.textContent = 'Iniciando sesión…';
     const datos = new FormData(login);
     try {
@@ -599,6 +613,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       const { access } = await respuesta.json();
       if (typeof access !== 'string' || !access) throw new Error();
       login.reset();
+      if (clave.type === 'text') ojo.click();
       sesion(access);
       mensaje.textContent = 'Cargando calles…';
       await cargarCalles();
@@ -607,6 +622,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       mensaje.textContent = 'No se pudo iniciar sesión. Revisa la conexión y vuelve a intentarlo.';
     } finally {
       entrar.disabled = false;
+      delete entrar.dataset.cargando;
     }
   });
   salir.addEventListener('click', () => {
@@ -628,6 +644,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       return;
     }
     guardar.disabled = salir.disabled = campos.disabled = true;
+    guardar.dataset.cargando = '';
     mensaje.textContent = 'Enviando reporte…';
     try {
       if (detalle().length > 500) { mensaje.textContent = 'Acorta la descripción para incluir la referencia y la fecha (máximo 500 caracteres en total).'; return; }
@@ -647,6 +664,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       if (respuesta.status === 400) { mensaje.textContent = 'Revisa la ubicación, la descripción y el formato de la foto.'; return; }
       if (!respuesta.ok) throw new Error();
       mensaje.textContent = 'Reporte guardado como pendiente.';
+      avisar('Reporte guardado. Gracias por avisar.');
       form.reset();
       buscar.value = '';
       filtroEstado.value = '';
@@ -656,6 +674,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     } finally {
       guardar.disabled = !callesDisponibles;
       salir.disabled = campos.disabled = false;
+      delete guardar.dataset.cargando;
     }
   });
 

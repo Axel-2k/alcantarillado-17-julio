@@ -10,8 +10,8 @@ const casos = [
  <small>San Miguel de los Bancos · Archivo cantonal</small>
  <h2>Alcantarillado y drenaje por sector</h2>
  <p>Cada ficha indica la fecha y la fuente. Los estudios y las noticias describen lo que ocurría en ese momento. Consulta el sector que te interesa.</p>
- <div class="filtros" role="group" aria-label="Filtrar casos por sector">
- {['Todos','Cabecera cantonal','Mindo','San Bernabé','San Pedro'].map((nombre,i)=><button type="button" aria-pressed={i===0}>{nombre}</button>)}
+ <div class="seg" role="group" aria-label="Filtrar casos por sector">
+ {['Todos','Cabecera cantonal','Mindo','San Bernabé','San Pedro'].map((nombre,i)=><button type="button" class="seg-item" aria-pressed={i===0}>{nombre}</button>)}
  </div>
  <div class="casos" aria-live="polite">
  {casos.map(c=><article data-sector={c.zona}>
@@ -22,18 +22,17 @@ const casos = [
  </div>
 </section>
 <script>
+ import { refrescar } from '../scripts/interfaz';
  const filtros=document.querySelectorAll<HTMLButtonElement>('#afectaciones button');
  filtros.forEach((btn,i)=>btn.onclick=()=>{
    filtros.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-   document.querySelectorAll<HTMLElement>('[data-sector]').forEach(el=>el.hidden=i!==0 && el.dataset.sector!==btn.textContent);
+   let n=0;
+   document.querySelectorAll<HTMLElement>('[data-sector]').forEach(el=>{el.hidden=i!==0 && el.dataset.sector!==btn.textContent;if(!el.hidden)refrescar(el,n++*40)});
  });
 </script>
 <style>
 section{margin-bottom:40px}
 p{max-width:720px;line-height:1.55;color:#38564e}
-.filtros{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
-button{border-radius:3px;border:1px solid #b4cfc4;padding:10px 18px;font-weight:600}
-button[aria-pressed=true]{background:#075440;color:white}
 .casos{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 36px}
 article{display:flex;flex-direction:column;background:transparent;border-top:1px solid #a9bcae;border-radius:0;padding:22px 0}
 article div{display:flex;justify-content:space-between;align-items:center;font-size:14px}
@@ -41,5 +40,5 @@ b{background:transparent;border-radius:0;padding:0;color:#255842}
 h3{font-size:22px;letter-spacing:-.6px;font-weight:700;margin:14px 0 6px;line-height:1.2}
 a{margin-top:auto;padding-top:18px;font-weight:600;color:#095b85}
 a:hover{text-decoration:underline}
-@media(max-width:700px){.casos{grid-template-columns:1fr}button{padding:10px 11px;font-size:14px}article{padding:20px}}
+@media(max-width:700px){.casos{grid-template-columns:1fr}article{padding:20px 0}}
 </style>

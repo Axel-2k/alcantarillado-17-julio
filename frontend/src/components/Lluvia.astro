@@ -17,7 +17,7 @@
     <span>Simulación</span>
     <button id="pausa" type="button">Pausar</button>
   </div>
-  <figcaption><button type="button" aria-pressed="false">Sin lluvia</button><button type="button" aria-pressed="false">Llovizna</button><button type="button" aria-pressed="true">Lluvia fuerte</button></figcaption>
+  <figcaption class="seg seg-ancho" role="group" aria-label="Intensidad de la lluvia"><button type="button" class="seg-item" aria-pressed="false">Sin lluvia</button><button type="button" class="seg-item" aria-pressed="false">Llovizna</button><button type="button" class="seg-item" aria-pressed="true">Lluvia fuerte</button></figcaption>
 </figure>
 <script>
  const demo=document.querySelector<HTMLElement>('.demo')!;
@@ -45,9 +45,6 @@
 svg{position:absolute;inset:0;width:100%;height:100%}
 .escena span,.escena button{position:absolute;top:5%;background:#073e33;color:white;font-size:13px;border-radius:22px;padding:8px 14px;left:4%}
 .escena button{left:auto;right:4%;background:white;color:#073e33;font-weight:bold}
-figcaption{display:flex;background:#eef6f0;padding:4px;border-radius:30px;margin-top:12px}
-figcaption button{flex:1;font-size:clamp(12px,2vw,15px);padding:9px 0;border-radius:24px;font-weight:bold}
-[aria-pressed=true]{background:#075440;color:white}
 .gota{animation:caer .9s linear infinite}
 .onda{transform-box:fill-box;transform-origin:center;animation:pulso 1.7s infinite}
 .corriente{animation:bajar 1.2s linear infinite}

@@ -95,3 +95,5 @@ La portada y el apartado Comprender el drenaje incluyen cuatro videos de Higgsfi
 El formulario permite elegir o arrastrar hasta cinco imágenes para una ficha PDF local. El borrador de texto no conserva las fotos. En modo conectado a Django mantiene la carga de una foto por reporte que acepta la API existente. La recepción centralizada requiere un backend desplegado y `PUBLIC_API_URL` configurada.
 
 La foto de la portada (`calle-lluvia.webp`) es una imagen ilustrativa generada con IA y no muestra una calle real del cantón. Los movimientos de la interfaz están en `frontend/src/styles/pulido.css` y respetan la preferencia de movimiento reducido.
+
+La interacción compartida (filtros, avisos, visor de fotos, videos y hojas en el celular) está en `frontend/src/scripts/interfaz.ts` y su diseño en `frontend/src/styles/experiencia.css`. El comparador usa dos fotogramas del video ilustrativo `solucion.mp4`, generado con IA.
