@@ -22,7 +22,7 @@ const maps = (q:string) => 'https://www.google.com/maps/search/?api=1&query=' + 
     </div>
     <div class="map-main">
       <div class="map-top"><div><span class="map-label">Mapa de referencia</span><h3 id="zona-elegida">{zonas[0].nombre}</h3></div><a id="map-external" href={maps(zonas[0].buscar)} target="_blank" rel="noopener">Abrir en Maps</a></div>
-      <div><button class="smb-tool" id="satelite" aria-pressed="false">Vista satelital</button> <button class="smb-tool" id="ampliar">Pantalla completa</button></div><div id="map-canvas"><div class="map-cover"><span class="map-symbol" aria-hidden="true">⌖</span><strong>San Miguel de los Bancos</strong><p>Carga el mapa interactivo para explorar la zona.</p><button id="map-load" type="button" class="pill">Cargar mapa</button></div></div>
+      <div class="map-tools"><button class="smb-tool" id="satelite" aria-pressed="false">Vista satelital</button> <button class="smb-tool" id="ampliar">Pantalla completa</button></div><div id="map-canvas"><div class="map-cover"><span class="map-symbol" aria-hidden="true">⌖</span><strong>San Miguel de los Bancos</strong><p>Carga el mapa interactivo para explorar la zona.</p><button id="map-load" type="button" class="pill">Cargar mapa</button></div></div>
       <div class="map-info"><p id="zona-detalle">{zonas[0].detalle}</p><a id="zona-reportar" class="pill" href="#registrar" data-place={zonas[0].lugar}>Reportar aquí</a></div>
     </div>
   </div>

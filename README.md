@@ -4,7 +4,7 @@ Proyecto de grado · Axcelle Velásquez · Tercero BTI · U. E. Fiscomisional Be
 
 Página web para que los vecinos del cantón San Miguel de los Bancos registren los puntos donde el agua de lluvia se acumula en la calle. Los reportes ayudan a ubicar los sectores que requieren revisión.
 
-**Estado:** prototipo local con consulta pública y formulario para vecinos con cuenta.
+**Estado:** publicado en https://alcantarillado-en-alerta-smb.vercel.app, con consulta pública de reportes y formulario para vecinos con cuenta. La página se conecta a la API de Django publicada en https://alcantarillado-django-api.vercel.app/api/.
 
 
 ## Backend (Django REST Framework)
@@ -93,3 +93,5 @@ El selector de zonas abre una búsqueda en Google Maps o carga el mapa externo b
 La portada y el apartado Comprender el drenaje incluyen cuatro videos de Higgsfield recodificados para web, con sus fotogramas de portada en `frontend/public/media/`. Se presentan como recreaciones educativas, no como registro documental de hechos reales ni planos técnicos de la red municipal. Los videos secundarios se cargan al reproducirse; la portada respeta reducción de movimiento y ahorro de datos cuando el navegador los indica.
 
 El formulario permite elegir o arrastrar hasta cinco imágenes para una ficha PDF local. El borrador de texto no conserva las fotos. En modo conectado a Django mantiene la carga de una foto por reporte que acepta la API existente. La recepción centralizada requiere un backend desplegado y `PUBLIC_API_URL` configurada.
+
+La foto de la portada (`calle-lluvia.webp`) es una imagen ilustrativa generada con IA y no muestra una calle real del cantón. Los movimientos de la interfaz están en `frontend/src/styles/pulido.css` y respetan la preferencia de movimiento reducido.
