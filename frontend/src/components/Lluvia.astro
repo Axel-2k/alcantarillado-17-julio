@@ -31,6 +31,7 @@
  parar(reduce.matches);
  reduce.addEventListener('change',()=>parar(reduce.matches));
  pausa.onclick=()=>parar(!demo.classList.contains('quieta'));
+ new IntersectionObserver(([e])=>demo.classList.toggle('fuera',!e.isIntersecting)).observe(demo);
  controles.forEach((btn,i)=>btn.addEventListener('click',()=>{
    controles.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
    demo.dataset.nivel=String(i);
@@ -51,7 +52,8 @@ figcaption button{flex:1;font-size:clamp(12px,2vw,15px);padding:9px 0;border-rad
 .onda{transform-box:fill-box;transform-origin:center;animation:pulso 1.7s infinite}
 .corriente{animation:bajar 1.2s linear infinite}
 .agua{animation:subir 10s ease-in-out infinite alternate;transition:translate 1.4s}
-.quieta *{animation-play-state:paused!important}
+.quieta *,.fuera *{animation-play-state:paused!important}
+svg{transition:opacity .3s ease}
 [data-nivel="0"] svg{opacity:0}
 [data-nivel="0"] img{filter:none}
 [data-nivel="1"] .agua{translate:0 65px}

@@ -1,6 +1,6 @@
 ---
 const zonas = [
-  { nombre: 'Cabecera cantonal', lugar: 'San Miguel de los Bancos · Cabecera cantonal', buscar: 'San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Calles urbanas, comercios y viviendas. Registra el punto exacto donde se acumula agua.', referencia: '' },
+  { nombre: 'Cabecera cantonal', lugar: 'San Miguel de los Bancos · Cabecera cantonal', buscar: 'San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Calles urbanas, comercios y viviendas. Registra el punto exacto donde se acumula agua.', referencia: '', pano: '0.0228176,-78.8951035' },
   { nombre: 'Av. 17 de Julio', lugar: 'Av. 17 de Julio', buscar: 'Avenida 17 de Julio, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Identifica la intersección, los sumideros y el tramo en pendiente. La avenida es una zona de interés, no una clasificación de gravedad.', referencia: '' },
   { nombre: 'Bajada y calles aledañas', lugar: 'Av. 17 de Julio', buscar: 'Avenida 17 de Julio, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'La bajada junto al sector de Boncha Café sirve únicamente como referencia local. Señala el punto concreto y las calles aledañas afectadas.', referencia: 'Bajada del sector de Boncha Café (referencia)' },
   { nombre: 'Mindo', lugar: 'Mindo', buscar: 'Mindo, San Miguel de los Bancos, Pichincha, Ecuador', detalle: 'Registra problemas en la red urbana o cerca de sus vías con una referencia clara.', referencia: '' },
@@ -17,12 +17,12 @@ const maps = (q:string) => 'https://www.google.com/maps/search/?api=1&query=' + 
   </div>
   <div class="map-layout">
     <div class="sector-list" role="group" aria-label="Seleccionar zona">
-      {zonas.map((z,i)=><button type="button" class="sector-button" aria-pressed={i===0?'true':'false'} data-query={z.buscar} data-nombre={z.nombre} data-detalle={z.detalle} data-lugar={z.lugar} data-referencia={z.referencia}><span>{z.nombre}</span><span class="dot" aria-hidden="true"></span></button>)}
+      {zonas.map((z,i)=><button type="button" class="sector-button" aria-pressed={i===0?'true':'false'} data-query={z.buscar} data-nombre={z.nombre} data-detalle={z.detalle} data-lugar={z.lugar} data-referencia={z.referencia} data-pano={'pano' in z?z.pano:undefined}><span>{z.nombre}</span><span class="dot" aria-hidden="true"></span></button>)}
       <p class="map-note">Las zonas son referencias de ubicación; no representan incidentes confirmados ni niveles de riesgo.</p>
     </div>
     <div class="map-main">
       <div class="map-top"><div><span class="map-label">Mapa de referencia</span><h3 id="zona-elegida">{zonas[0].nombre}</h3></div><a id="map-external" href={maps(zonas[0].buscar)} target="_blank" rel="noopener">Abrir en Maps</a></div>
-      <div><button class="smb-tool" id="satelite" aria-pressed="false">Vista satelital</button> <button class="smb-tool" id="ampliar">Pantalla completa</button></div><div id="map-canvas"><div class="map-cover"><span class="map-symbol" aria-hidden="true">⌖</span><strong>San Miguel de los Bancos</strong><p>Carga el mapa interactivo para explorar la zona.</p><button id="map-load" type="button" class="pill">Cargar mapa</button></div></div>
+      <div class="map-tools"><button class="smb-tool" id="calle" aria-pressed="false">Ver la calle real</button> <button class="smb-tool" id="satelite" aria-pressed="false">Vista satelital</button> <button class="smb-tool" id="ampliar">Pantalla completa</button></div><div id="map-canvas"><div class="map-cover"><span class="map-symbol" aria-hidden="true">⌖</span><strong>San Miguel de los Bancos</strong><p>Carga el mapa interactivo para explorar la zona.</p><button id="map-load" type="button" class="pill">Cargar mapa</button></div></div>
       <div class="map-info"><p id="zona-detalle">{zonas[0].detalle}</p><a id="zona-reportar" class="pill" href="#registrar" data-place={zonas[0].lugar}>Reportar aquí</a></div>
     </div>
   </div>
@@ -35,9 +35,13 @@ const maps = (q:string) => 'https://www.google.com/maps/search/?api=1&query=' + 
   const report = document.querySelector<HTMLAnchorElement>('#zona-reportar')!;
   const canvas = document.querySelector<HTMLElement>('#map-canvas')!;
   let query = buttons[0].dataset.query!;
-  let loaded = false,satellite=false;
+  let loaded = false,satellite=false,street=false;
+  let pano = buttons[0].dataset.pano;
+  const calleBtn=document.getElementById('calle')!;
+  calleBtn.onclick=()=>{verCalle(!street);loaded=true;displayMap()};
+  function verCalle(v:boolean){street=v;calleBtn.setAttribute('aria-pressed',String(v));calleBtn.textContent=v?'Volver al mapa':'Ver la calle real'}
   const toggle=document.getElementById('satelite')!;
-  toggle.onclick=()=>{satellite=!satellite;toggle.setAttribute('aria-pressed',String(satellite));toggle.textContent=satellite?'Vista de calles':'Vista satelital';loaded=true;displayMap()};
+  toggle.onclick=()=>{verCalle(false);satellite=!satellite;toggle.setAttribute('aria-pressed',String(satellite));toggle.textContent=satellite?'Vista de calles':'Vista satelital';loaded=true;displayMap()};
   document.getElementById('ampliar')!.onclick=async()=>{loaded=true;displayMap();try{await canvas.requestFullscreen()}catch{external.click()}};
   function displayMap() {
     let iframe = canvas.querySelector<HTMLIFrameElement>('iframe');
@@ -49,13 +53,14 @@ const maps = (q:string) => 'https://www.google.com/maps/search/?api=1&query=' + 
       iframe.allowFullscreen = true;
       canvas.replaceChildren(iframe);
     }
-    iframe.title = 'Mapa de referencia: ' + heading.textContent;
-    iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&output=embed'+(satellite?'&t=k':'');
+    iframe.title = (street?'Google Street View: ':'Mapa de referencia: ') + heading.textContent;
+    iframe.src = street && pano ? 'https://maps.google.com/maps?layer=c&cbll='+pano+'&cbp=12,240,0,0,0&output=svembed' : 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&output=embed'+(satellite?'&t=k':'');
   }
   document.querySelector('#map-load')!.addEventListener('click',()=>{loaded=true;displayMap();});
   buttons.forEach(button=>button.addEventListener('click',()=>{
     buttons.forEach(b=>b.setAttribute('aria-pressed', String(b===button)));
     query = button.dataset.query!;
+    pano = button.dataset.pano;calleBtn.hidden=!pano;verCalle(false);
     heading.textContent = button.dataset.nombre!;
     detail.textContent = button.dataset.detalle!;
     report.dataset.place = button.dataset.lugar!;

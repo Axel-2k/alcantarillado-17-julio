@@ -151,7 +151,7 @@ body.tourism-page .gallery-slide .tour-photo figcaption b{font-size:15px;font-we
 body.tourism-page .gallery-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:13px}
 body.tourism-page .gallery-hint{font-size:12px;color:var(--quiet);font-weight:550}
 body.tourism-page .gallery-progress{position:relative;height:5px;width:min(180px,36%);border-radius:100px;background:var(--tour-secondary-border);overflow:hidden}
-body.tourism-page .gallery-progress span{position:absolute;left:0;top:0;height:100%;background:var(--tour-action);border-radius:100px;transition:left .18s;width:42%}
+body.tourism-page .gallery-progress span{position:absolute;left:0;top:0;height:100%;background:var(--tour-action);border-radius:100px;width:42%}
 body.tourism-page .gallery-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body.tourism-page .tour-section.reveal{opacity:1;transform:none}
 @media(max-width:1000px){body.tourism-page .gallery-track{grid-auto-columns:calc((100% - 18px)/2)}body.tourism-page #contenido-turismo .food-actions :is(a,button){width:auto;flex:1}}

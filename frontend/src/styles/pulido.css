@@ -1,0 +1,142 @@
+/* Pulido general: movimiento con propósito, estados táctiles y detalles de lectura.
+   Curvas y tiempos: entradas con ease-out, interfaz por debajo de 300 ms, solo transform y opacity. */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+}
+body :is(h1,h2,h3){text-wrap:balance}
+body p{text-wrap:pretty}
+/* Un solo peso para los títulos de todo el sitio */
+body :is(main,#contenido-turismo) :is(h2,h3){font-weight:680}
+body main :is(h2,h3) em{font-weight:500}
+body main>.atlas#modelo{padding-inline:0}
+body :is(output,.local-code,#total){font-variant-numeric:tabular-nums}
+body :is(a,button,summary,select,label){-webkit-tap-highlight-color:transparent}
+body ::selection{background:#f5cf48;color:#102d23}
+
+/* Respuesta al tocar: rápida al presionar, suave al soltar */
+body :is(button,.pill,.button,.canton-cta,.underlink,.hero-plain,.smb-tool,.draft-button,.sector-button,.gallery-arrow,#destinos a){
+  transition:transform .16s var(--ease-out),background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease!important}
+body :is(button,.pill,.button,.canton-cta,.underlink,.hero-plain,.smb-tool,.draft-button):not(:disabled):active{transform:scale(.97)}
+body :is(.sector-button,#destinos a):active{transform:scale(.985)}
+
+/* Fotos: el acercamiento solo existe con mouse */
+body :is(.tour-photo img,.food-photo-link img,.canton-scenes figure img){transition:transform .4s var(--ease-out)}
+@media(hover:none),(pointer:coarse){
+  body :is(.tour-image:hover img,.food-photo-link:hover img,.canton-scenes figure a:hover img){transform:none}
+}
+@media(hover:hover) and (pointer:fine){
+  body .line-arrow{transition:transform .2s var(--ease-out)}
+  body a:hover>.line-arrow,body a:hover>span>.line-arrow{transform:translate(2px,-2px)}
+  body a:is([href="#recorrido-satelital"],[href="#simulaciones"],[href="#territorio"],[href="#historia-local"]):hover .line-arrow{transform:translateY(2px)}
+}
+
+/* Diálogos: entran con calma, salen más rápido */
+body dialog{opacity:0;transform:scale(.97);
+  transition:opacity .15s ease,transform .15s var(--ease-out),overlay .15s allow-discrete,display .15s allow-discrete}
+body dialog::backdrop{opacity:0;transition:opacity .15s ease,overlay .15s allow-discrete,display .15s allow-discrete}
+body dialog[open]{opacity:1;transform:none;transition-duration:.24s}
+body dialog[open]::backdrop{opacity:1;transition-duration:.24s}
+@starting-style{body dialog[open]{opacity:0;transform:scale(.97)}body dialog[open]::backdrop{opacity:0}}
+
+/* Desplegables: flecha propia que gira */
+body details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;cursor:pointer}
+body details>summary::-webkit-details-marker{display:none}
+body details>summary::after{content:'';flex:none;width:8px;height:8px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--ease-out)}
+body details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+body details[open]>:not(summary){animation:detalle .2s var(--ease-out)}
+@keyframes detalle{from{opacity:0;transform:translateY(-4px)}}
+
+/* Menú del celular: baja desde el encabezado */
+@media(max-width:820px){
+  body #site-links.expanded{transition:opacity .2s ease,transform .2s var(--ease-out)}
+  @starting-style{body #site-links.expanded{opacity:0;transform:translateY(-8px)}}
+}
+
+/* Encabezado siempre a la mano, sin tapar los títulos al saltar */
+html{scroll-padding-top:92px}
+body header:has(>.site-navigation){display:contents}
+body .site-navigation{position:sticky;top:0;z-index:1200}
+@media(min-width:821px){
+  body .site-navigation{top:-68px}
+  html{scroll-padding-top:80px}
+  body .sub-navigation{font-size:13.5px}
+  body .sub-navigation a{padding:8px 0}
+}
+
+body .guided .sat-stage{top:64px}body .guided .journey-bar{top:calc(62svh + 66px)}
+
+/* Portada: ancho igual al resto y entrada escalonada, una sola vez */
+body .civic-hero{max-width:1280px;box-sizing:border-box;padding-inline:32px}
+body .civic-hero figure img{border-radius:22px}
+@media(max-width:780px){body .civic-hero{padding-inline:20px}body .civic-hero figure img{border-radius:16px;aspect-ratio:1.35}}
+@media(prefers-reduced-motion:no-preference){
+  body .civic-hero>div>*{animation:sube .5s var(--ease-out) backwards}
+  body .civic-hero>div>:nth-child(2){animation-delay:.05s}
+  body .civic-hero>div>:nth-child(3){animation-delay:.1s}
+  body .civic-hero>div>:nth-child(n+4){animation-delay:.15s}
+  @keyframes sube{from{opacity:0;transform:translateY(10px)}}
+}
+
+/* Una sola familia de esquinas para fotos, videos y paneles */
+body :is(.story-row video,.hero-film video,#historia figure img,#corte,.demo .escena,.par img){border-radius:16px}
+body :is(#guia,.sector-list,.map-main,#registrar,.local-archive,#reportes #estado-panel){border-radius:18px}
+body .sector-list .sector-button{border-radius:10px}
+body .canton-preview .canton-scenes figure a:first-child{border-radius:14px;overflow:hidden}
+body .tour-photo .tour-image{border-radius:14px}
+body #afectaciones .filtros button{border-radius:10px;min-height:44px}
+
+/* Colores fuera de la paleta */
+body :is(#inicio-sesion button,#guardar-reporte,#reintentar){background:var(--fern);color:#fff;border-radius:13px;min-height:44px;padding:12px 18px;font-weight:600}
+body :is(#inicio-sesion button,#guardar-reporte,#reintentar):not(:disabled):hover{background:var(--forest)}
+body :is(#cerrar-sesion,#reintentar-calles,#afectaciones article>a,#historia figcaption a){color:var(--accent)!important}
+body #reportes #total{background:var(--wash);color:var(--control);border:1px solid var(--edge)}
+body #reportes #estado-panel.bg-red-50{background:#fdf1ee;border-color:#e6b8ac;color:#7c2a1a}
+html[data-dark] body #reportes #estado-panel.bg-red-50{background:#4a2219!important;border-color:#8b4a3a}
+html[data-dark] body :is(#inicio-sesion button,#guardar-reporte,#reintentar){background:var(--sun);color:var(--forest)}
+
+/* Pies de foto: misma letra que la página y contraste suficiente */
+body .tour-photo figcaption{font:12.5px/1.5 'Inter Variable',sans-serif}
+body.tourism-page .mindo-section .tour-photo figcaption,
+body.tourism-page .mindo-section .tour-photo figcaption :is(b,span,a){color:#d6e1d2!important}
+body.tourism-page .mindo-section .tour-photo figcaption b{color:#fff!important}
+body .atlas .tour-photo figcaption a{color:inherit}
+body #modelo #corte~small{display:block;margin-top:6px;font-weight:450;color:var(--quiet);line-height:1.6}
+body #modelo #balance{margin:14px 0 0;max-width:none}
+
+/* Mapa: ocupa el alto disponible en vez de dejar un hueco */
+@media(min-width:761px){
+  body .map-main{display:flex;flex-direction:column}
+  body .map-main #map-canvas{flex:1;min-height:310px;height:auto}
+  body .map-main #map-canvas iframe{position:absolute;inset:0}
+  body .map-cover{box-sizing:border-box;position:absolute;inset:0}
+}
+body .map-tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 16px}
+
+/* Directorio de comida: una foto sola no estira la fila */
+body .food-list .food-picture:only-child img{aspect-ratio:2.1}
+body .food-list .food-picture.es-logo img{object-fit:contain;padding:10px;box-sizing:border-box}
+
+/* Simulación de lluvia a tamaño legible */
+body .rain-lab .demo{width:100%}
+body .rain-lab .demo figcaption button{min-height:44px}
+
+@media(prefers-reduced-motion:reduce){
+  body :is(button,.pill,.button,.canton-cta,.underlink,.hero-plain,.smb-tool,.draft-button,.sector-button,#destinos a):active{transform:none!important}
+  body :is(.tour-photo img,.food-photo-link img,.canton-scenes figure img),body details>summary::after{transition:none}
+  body :is(.tour-image:hover img,.food-photo-link:hover img,.canton-scenes figure a:hover img){transform:none}
+  body dialog,body dialog[open]{transform:none}
+  body details[open]>:not(summary){animation:none}
+}
+@media print{body .site-navigation{position:static}}
+
+/* Modo oscuro: mapa legible y sector elegido visible */
+html[data-dark] body :is(.sector-list,.map-main){background:#163a2e!important;border-color:var(--edge)}
+html[data-dark] body .map-main :is(.map-top,.map-info,.map-tools){background:transparent!important}
+html[data-dark] body .map-main .map-label{color:var(--quiet)!important}
+html[data-dark] body .map-main .map-cover{background:#204a3b!important}
+html[data-dark] body .map-main .map-cover :is(strong,p,.map-symbol){color:#fafaf8!important}
+html[data-dark] body #territorio#territorio .sector-list .sector-button[aria-pressed=true]{background:var(--sun)!important;color:var(--forest)!important}
+html[data-dark] body #territorio#territorio .sector-list .sector-button[aria-pressed=true] .dot{background:var(--forest);border-color:var(--forest)}
+html[data-dark] body .civic-disclaimer{background:transparent!important;color:var(--quiet)!important}
