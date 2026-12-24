@@ -6,35 +6,47 @@
 <svg viewBox="0 0 480 320" role="img" aria-label="Corte de calle con un sumidero y una tubería subterránea">
 <rect width="480" height="320" fill="#dce8e3"/><path fill="#967c60" d="M0 140H480V320H0Z"/><path stroke="#384039" stroke-width="17" d="M0 135H480"/><path stroke="#343c38" stroke-width="48" fill="none" d="M310 130V240H480"/><path id="descarga" stroke="#53b7cf" fill="none" d="M310 130V240H480"/><ellipse id="charco-modelo" cx="280" cy="126" rx="184" ry="4" fill="#58b9cf"/><path stroke="#222" stroke-width="9" stroke-dasharray="7 4" d="M276 129H344"/></svg>
 </div>
-<p id="balance" role="status"></p><small>Compara el agua que llega con la que puede salir. El modelo ilustra una relación, no reproduce la red municipal.</small></div>
+<p id="balance" role="status"></p>
+<dl class="caudales" aria-hidden="true"><div><dt>Llega</dt><dd id="v-llega"></dd><i><b id="b-llega"></b></i></div><div><dt>Sale por la tubería</dt><dd id="v-sale"></dd><i><b id="b-sale"></b></i></div><div><dt>Se queda en la calle</dt><dd id="v-queda"></dd><i><b id="b-queda"></b></i></div></dl><small>Compara el agua que llega con la que puede salir. El modelo ilustra una relación, no reproduce la red municipal.</small></div>
 <div>
 <label>Escenario<select id="caso">{['Normal','Lluvia moderada','Lluvia intensa','Obstrucción parcial','Obstrucción completa','Acumulación superficial','Después de limpiar','Personalizado'].map(v=><option>{v}</option>)}</select></label>
-{['Lluvia','Obstrucción','Capacidad relativa'].map((label,i)=><label>{label} <output></output><input class="ajuste" type="range" min="0" max="100" value={[45,60,80][i]}/></label>)}
-<button id="limpiar">Limpiar rejilla</button> <button id="restaurar">Restaurar</button>
+{['Lluvia','Obstrucción','Capacidad relativa'].map((label,i)=><label>{label} <output></output><input class="ajuste" type="range" min="0" max="100" step="any" value={[45,60,80][i]}/></label>)}
+<div class="acciones"><button id="limpiar" class="fuerte">Limpiar rejilla</button> <button id="restaurar">Restaurar</button></div>
 <div id="orbita" hidden><label><input type="checkbox" id="suelo" checked/> Capas del terreno</label>
-<button id="girar">Girar</button> <button id="zoom" aria-label="Acercar">+</button> <button id="menos" aria-label="Alejar">−</button> <button id="pausa-modelo">Pausar</button></div>
+<div class="acciones"><button id="girar">Girar</button> <button id="zoom" aria-label="Acercar">+</button> <button id="menos" aria-label="Alejar">−</button> <button id="pausa-modelo">Pausar</button></div></div>
 </div></div></section>
 <style>
 #corte{aspect-ratio:1.4;background:#dce8e3;overflow:hidden}#corte :global(canvas),svg{width:100%;height:100%;display:block}select{display:block;width:100%}output{float:right}button{margin:3px 0}#balance{font-weight:650}
 </style>
 <script>
+import { sinMovimiento, pintarRango } from '../scripts/interfaz';
 const get=(id:string)=>document.getElementById(id)!;
 const inputs=[...document.querySelectorAll<HTMLInputElement>('.ajuste')];
 const presets=[[20,0,90],[50,0,75],[95,0,70],[45,60,80],[50,100,90],[90,80,30],[45,0,80]];
 const pick=get('caso') as HTMLSelectElement;
 let render=(rain:number,block:number,depth:number,flow:number)=>{};
 function change(){
- const [rain,block,capacity]=inputs.map(i=>{i.previousElementSibling!.textContent=i.value+' %';return Number(i.value)/100});
+ const [rain,block,capacity]=inputs.map(i=>{pintarRango(i);i.previousElementSibling!.textContent=Math.round(Number(i.value))+' %';return Number(i.value)/100});
  const flow=Math.min(rain,(1-block)*capacity),depth=rain-flow;
  get('charco-modelo')?.setAttribute('ry',String(depth*36+rain*3));get('descarga')?.setAttribute('stroke-width',String(flow*36));
  get('balance').textContent=depth>.001?'Se acumula agua en la calzada.':rain?'El sumidero admite el caudal entrante.':'Sin lluvia.';
+ for(const [k,v] of [['llega',rain],['sale',flow],['queda',depth]] as const){get('v-'+k).textContent=Math.round(v*100)+' %';get('b-'+k).style.transform='scaleX('+v+')'}
  render(rain,block,depth,flow)
 }
-function load(i:number){if(i===7)return;pick.selectedIndex=i;inputs.forEach((v,n)=>v.value=String(presets[i][n]));change()}
+// Los valores viajan hasta el nuevo escenario para que se vea qué cambió.
+let cuadro=0;
+function viajar(meta:number[]){
+ cancelAnimationFrame(cuadro);
+ if(sinMovimiento()){inputs.forEach((v,n)=>v.value=String(meta[n]));change();return}
+ const desde=inputs.map(i=>Number(i.value)),t0=performance.now();
+ const paso=(t:number)=>{const p=Math.min(1,Math.max(0,(t-t0)/480)),s=1-(1-p)**4;inputs.forEach((v,n)=>v.value=String(p===1?meta[n]:desde[n]+(meta[n]-desde[n])*s));change();if(p<1)cuadro=requestAnimationFrame(paso)};
+ cuadro=requestAnimationFrame(paso);
+}
+function load(i:number){if(i===7)return;pick.selectedIndex=i;viajar(presets[i])}
 pick.onchange=()=>load(pick.selectedIndex);
-inputs.forEach(i=>i.oninput=()=>{pick.selectedIndex=7;change()});
-get('limpiar').onclick=()=>{inputs[1].value='0';pick.selectedIndex=7;change()};
-get('restaurar').onclick=()=>{load(3);get('modelo').dispatchEvent(new Event('resetview'))};load(3);
+inputs.forEach(i=>i.oninput=()=>{cancelAnimationFrame(cuadro);pick.selectedIndex=7;change()});
+get('limpiar').onclick=()=>{pick.selectedIndex=7;viajar([Number(inputs[0].value),0,Number(inputs[2].value)])};
+get('restaurar').onclick=()=>{load(3);get('modelo').dispatchEvent(new Event('resetview'))};pick.selectedIndex=3;change();
 const host=get('corte');
 const observer=new IntersectionObserver(([entry])=>{
  if(!entry.isIntersecting)return;observer.disconnect();

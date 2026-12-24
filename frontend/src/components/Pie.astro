@@ -1,0 +1,17 @@
+---
+interface Props { nota?: string }
+const { nota } = Astro.props;
+---
+<footer class="pie">
+  <div class="pie-caja">
+    <div class="pie-marca">
+      <img src="/escudo-smb.webp" width="52" height="50" alt="" loading="lazy"/>
+      <p><strong>Alcantarillado en Alerta SMB</strong><br/>Proyecto de grado de Axcelle Velásquez. San Miguel de los Bancos, Ecuador.</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <a href="/">Alcantarillado</a><a href="/#registrar">Crear un reporte</a><a href="/#territorio">Mapa</a>
+      <a href="/turismo/">Turismo</a><a href="/naturaleza/">Naturaleza</a><a href="/en/" lang="en">English</a>
+    </nav>
+    <p class="pie-nota">Iniciativa ciudadana independiente. No es un canal oficial de atención municipal.{nota && <><br/>{nota}</>}</p>
+  </div>
+</footer>

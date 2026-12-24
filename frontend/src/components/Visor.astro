@@ -1,0 +1,56 @@
+<dialog id="photo-dialog" class="visor" aria-labelledby="photo-title">
+  <div class="visor-cabeza"><h2 id="photo-title">Fotografía</h2><button id="photo-close" type="button" class="redondo" aria-label="Cerrar fotografía"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="visor-foto"><img id="photo-large" alt="" referrerpolicy="no-referrer"/></div>
+  <div class="visor-pie"><p>Fotografía documental. La fuente está junto a la imagen original.</p>
+    <div><button type="button" class="redondo" id="foto-antes" aria-label="Foto anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="redondo" id="foto-luego" aria-label="Foto siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+</dialog>
+<script>
+  import { sinMovimiento, refrescar } from '../scripts/interfaz';
+  const dialogo = document.querySelector<HTMLDialogElement>('#photo-dialog')!;
+  const grande = document.querySelector<HTMLImageElement>('#photo-large')!;
+  const titulo = document.querySelector<HTMLElement>('#photo-title')!;
+  const enlaces = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-photo]'));
+  let grupo: HTMLAnchorElement[] = [], actual = 0;
+  function poner(a: HTMLAnchorElement) {
+    grande.src = a.href;
+    grande.alt = a.dataset.photoAlt || '';
+    titulo.textContent = a.dataset.photoTitle || 'Fotografía';
+  }
+  function ir(d: number, conTeclado = false) {
+    actual = (actual + d + grupo.length) % grupo.length;
+    poner(grupo[actual]);
+    if (!conTeclado) refrescar(grande);
+  }
+  enlaces.forEach(a => a.addEventListener('click', e => {
+    if (typeof dialogo.showModal !== 'function' || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const caja = a.closest('.gallery-track,.food-gallery,.mindo-grid,.bancos-layout') ?? a.parentElement!;
+    const vistos = new Set<string>();
+    grupo = Array.from(caja.querySelectorAll<HTMLAnchorElement>('[data-photo]')).filter(x => !vistos.has(x.href) && vistos.add(x.href));
+    actual = Math.max(0, grupo.indexOf(a));
+    document.querySelectorAll<HTMLElement>('#foto-antes,#foto-luego').forEach(b => { b.hidden = grupo.length < 2; });
+    const mini = a.querySelector('img');
+    const abrir = () => { poner(a); dialogo.showModal(); };
+    // La foto crece desde su miniatura: se entiende de dónde salió.
+    if (document.startViewTransition && mini?.complete && mini.naturalWidth && !sinMovimiento() && innerWidth > 730) {
+      mini.style.viewTransitionName = 'foto';
+      dialogo.classList.add('directo');
+      const t = document.startViewTransition(async () => {
+        mini.style.viewTransitionName = '';
+        grande.style.viewTransitionName = 'foto';
+        abrir();
+        await Promise.race([grande.decode().catch(() => {}), new Promise(r => setTimeout(r, 250))]);
+      });
+      void t.finished.finally(() => { grande.style.viewTransitionName = ''; dialogo.classList.remove('directo'); });
+    } else abrir();
+  }));
+  document.querySelector<HTMLButtonElement>('#photo-close')!.onclick = () => dialogo.close();
+  document.querySelector<HTMLButtonElement>('#foto-antes')!.onclick = () => ir(-1);
+  document.querySelector<HTMLButtonElement>('#foto-luego')!.onclick = () => ir(1);
+  dialogo.addEventListener('keydown', e => {
+    if (grupo.length < 2) return;
+    if (e.key === 'ArrowRight') ir(1, true);
+    if (e.key === 'ArrowLeft') ir(-1, true);
+  });
+</script>

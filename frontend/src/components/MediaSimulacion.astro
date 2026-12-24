@@ -1,4 +1,5 @@
 ---
+import Comparador from './Comparador.astro';
 const escenas = [
   {slug:'acumulacion', titulo:'El agua pierde su salida.', tipo:'El problema', texto:'La lluvia que corre por una vía en pendiente puede acumularse cerca de un sumidero obstruido. La causa real debe confirmarse mediante una inspección.'},
   {slug:'tuberias', titulo:'Lo que sucede bajo la calle.', tipo:'El sistema', texto:'La rejilla recoge la escorrentía y conduce el agua hacia la tubería. Este corte explica el principio de funcionamiento; no representa un plano de la red municipal.'},
@@ -13,18 +14,18 @@ const escenas = [
   {escenas.map((escena, i)=>
     <article class:list={['story-row',i===1 && 'reverse']}>
       <figure>
-        <video controls playsinline preload="none" poster={'/media/'+escena.slug+'.webp'} width="960" height="540" aria-label={escena.titulo}>
+        {i===2 ? <Comparador antes="/media/rejilla-tapada.webp" despues="/media/rejilla-limpia.webp" altAntes="Rejilla tapada por hojas, con agua turbia acumulada en la calle" altDespues="La misma rejilla limpia, con la calle despejada"/> : <video controls playsinline preload="none" poster={'/media/'+escena.slug+'.webp'} width="960" height="540" aria-label={escena.titulo}>
           <source src={'/media/'+escena.slug+'.mp4'} type="video/mp4"/>
           Tu navegador no puede reproducir este video. <a href={'/media/'+escena.slug+'.mp4'}>Ver archivo de video</a>
-        </video>
-        <figcaption>Simulación ilustrativa · Generada con IA</figcaption>
+        </video>}
+        <figcaption>Simulación ilustrativa · Generada con IA{i===2 && <> · Desliza para comparar</>}</figcaption>
       </figure>
       <div class="story-copy">
         <p class="eyebrow">{escena.tipo}</p>
         <h3>{escena.titulo}</h3>
         <p>{escena.texto}</p>
         {i===0 && <a href="#registrar" class="story-link">Documentar un problema de mi sector</a>}
-        {i===2 && <a href="#afectaciones" class="story-link">Consultar antecedentes</a>}
+        {i===2 && <><a href="/media/solucion.mp4" target="_blank" rel="noopener" class="story-link">Ver la secuencia en video</a><br/><a href="#afectaciones" class="story-link">Consultar antecedentes</a></>}
       </div>
     </article>
   )}

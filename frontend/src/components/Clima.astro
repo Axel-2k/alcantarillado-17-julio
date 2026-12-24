@@ -1,12 +1,13 @@
 <section class="atlas" id="clima">
-<small>TIEMPO LOCAL · PRONÓSTICO ORIENTATIVO</small>
+<small>Tiempo local · Pronóstico orientativo</small>
 <h2>Antes de salir.</h2>
-<label>Localidad <select id="pueblo"><option value="0.0231,-78.895">San Miguel de los Bancos</option><option value="-0.052,-78.775">Mindo</option></select></label>
-<button id="consultar">Consultar pronóstico</button>
-<p id="tiempo" role="status"></p>
+<div class="clima-barra"><label>Localidad <select id="pueblo"><option value="0.0231,-78.895">San Miguel de los Bancos</option><option value="-0.052,-78.775">Mindo</option></select></label>
+<button id="consultar">Consultar pronóstico</button></div>
+<div id="tiempo" role="status"></div>
 <small>Datos de <a href="https://open-meteo.com/">Open-Meteo</a> · No constituye una alerta de inundación.</small>
 </section>
 <script>
+import { refrescar } from '../scripts/interfaz';
 const town=document.querySelector<HTMLSelectElement>('#pueblo')!;
 const view=document.getElementById('tiempo')!;
 const btn=document.querySelector<HTMLButtonElement>('#consultar')!;
@@ -15,15 +16,25 @@ btn.onclick=async()=>{
  const [latitude,longitude]=town.value.split(',');
  town.disabled=btn.disabled=true;
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
- view.textContent='Consultando…';
+ view.textContent='Consultando…';btn.dataset.cargando='';
  try{
  const params=new URLSearchParams({latitude,longitude,current:'temperature_2m,relative_humidity_2m,precipitation',daily:'precipitation_probability_max',timezone:'America/Guayaquil',forecast_days:'3'});
  const res=await fetch('https://api.open-meteo.com/v1/forecast?'+params,{signal:controller.signal});
  if(!res.ok)throw Error();
  const {current:c,daily:d}=await res.json();
  if(![c.temperature_2m,c.relative_humidity_2m,c.precipitation,...d.precipitation_probability_max].every(Number.isFinite)||Math.abs(Date.now()-Date.parse(c.time+'-05:00'))>7200000)throw Error();
- view.textContent=c.temperature_2m+' °C · Humedad '+c.relative_humidity_2m+' % · Precipitación '+c.precipitation+' mm · '+c.time.replace('T',' ')+' (Ecuador). Probabilidad máxima de lluvia — '+d.time.map((day:string,i:number)=>day.slice(5).split('-').reverse().join('/')+' · '+d.precipitation_probability_max[i]+' %').join(' / ');
+ const nodo=(t:string,k:string,v='')=>{const e=document.createElement(t);e.className=k;e.textContent=v;return e};
+ const hoy=nodo('div','clima-hoy');
+ hoy.append(nodo('strong','',Math.round(c.temperature_2m)+' °C'),nodo('p','','Humedad '+c.relative_humidity_2m+' %. Lluvia ahora: '+c.precipitation+' mm. Medido a las '+c.time.slice(11,16)+'.'));
+ const dias=nodo('ol','clima-dias');
+ d.time.forEach((day:string,i:number)=>{
+  const p=d.precipitation_probability_max[i],li=nodo('li',''),barra=nodo('i','');
+  const fecha=new Date(day+'T12:00:00-05:00').toLocaleDateString('es-EC',{weekday:'long',timeZone:'America/Guayaquil'});
+  barra.append(document.createElement('b'));(barra.firstChild as HTMLElement).style.transform='scaleX('+p/100+')';
+  li.append(nodo('span','',i===0?'hoy':fecha),nodo('span','','Lluvia '+p+' %'),barra);dias.append(li)
+ });
+ view.replaceChildren(hoy,dias);refrescar(hoy);refrescar(dias,50);
  }catch{view.textContent='No hay datos recientes disponibles. Inténtalo más tarde.'}
- finally{clearTimeout(timer);town.disabled=btn.disabled=false}
+ finally{clearTimeout(timer);delete btn.dataset.cargando;town.disabled=btn.disabled=false}
 }
 </script>
