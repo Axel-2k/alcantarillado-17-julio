@@ -1,6 +1,11 @@
+---
+import Maqueta from './Maqueta.astro';
+---
 <section class="atlas" id="modelo">
-<small>Simulación educativa conceptual · Sin escala hidráulica</small>
+<small>Maqueta educativa · Sin escala hidráulica</small>
 <h2>Bajo nuestras calles.</h2>
+<Maqueta/>
+<details class="prueba"><summary>Prueba tú: cambia la lluvia y la obstrucción</summary>
 <div class="atlas-grid">
 <div><div id="corte">
 <svg viewBox="0 0 480 320" role="img" aria-label="Corte de calle con un sumidero y una tubería subterránea">
@@ -14,7 +19,7 @@
 <div class="acciones"><button id="limpiar" class="fuerte">Limpiar rejilla</button> <button id="restaurar">Restaurar</button></div>
 <div id="orbita" hidden><label><input type="checkbox" id="suelo" checked/> Capas del terreno</label>
 <div class="acciones"><button id="girar">Girar</button> <button id="zoom" aria-label="Acercar">+</button> <button id="menos" aria-label="Alejar">−</button> <button id="pausa-modelo">Pausar</button></div></div>
-</div></div></section>
+</div></div></details></section>
 <style>
 #corte{aspect-ratio:1.4;background:#dce8e3;overflow:hidden}#corte :global(canvas),svg{width:100%;height:100%;display:block}select{display:block;width:100%}output{float:right}button{margin:3px 0}#balance{font-weight:650}
 </style>
