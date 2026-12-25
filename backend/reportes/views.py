@@ -1,6 +1,8 @@
 from rest_framework import viewsets
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from rest_framework.serializers import ValidationError
+from rest_framework.throttling import AnonRateThrottle
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from .models import Calle, Reporte
@@ -14,12 +16,28 @@ class CalleViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
 
 
+class LimiteReportes(AnonRateThrottle):
+    """Freno para envíos automáticos. Holgado: un aula o un barrio puede compartir la misma conexión."""
+
+    scope = "crear_reporte"
+    rate = "40/hour"
+
+
 class ReporteViewSet(viewsets.ModelViewSet):
     queryset = Reporte.objects.select_related("calle").defer("evidencia")
     serializer_class = ReporteSerializer
     authentication_classes = [JWTAuthentication]
     permission_classes = [PermisosReporte]
     http_method_names = ["get", "post", "patch", "delete", "head", "options"]
+
+    def get_throttles(self):
+        return [LimiteReportes()] if self.action == "create" else []
+
+    def create(self, request, *args, **kwargs):
+        # Casilla invisible: una persona no la ve, un programa la llena.
+        if request.data.get("sitio_web"):
+            raise ValidationError({"detalle": "Envío no válido."})
+        return super().create(request, *args, **kwargs)
 
     def get_serializer_class(self):
         if self.action == "partial_update":

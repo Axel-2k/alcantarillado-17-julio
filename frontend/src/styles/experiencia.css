@@ -204,9 +204,6 @@ body :is(#registrar,.map-main,.sector-list,#reportes #estado-panel){background:v
 #registrar{max-width:860px;margin-inline:auto;box-shadow:var(--sombra)!important}
 body main :is(input:not([type=range],[type=checkbox],[type=file]),select,textarea){min-height:48px;padding:11px 14px;border:1px solid var(--edge)!important;border-radius:12px!important;background:var(--superficie);color:var(--control);font:450 16px/1.4 'Inter Variable',sans-serif;transition:border-color .16s ease,box-shadow .16s ease}
 body main :is(input:not([type=range],[type=checkbox],[type=file]),select,textarea):focus{outline:0!important;border-color:var(--accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
-.con-ojo{position:relative;display:block}
-.con-ojo input{padding-right:96px!important}
-body #inicio-sesion #ver-clave{position:absolute;right:5px;bottom:5px;min-height:38px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--accent);font:600 13.5px/1 'Inter Variable',sans-serif;cursor:pointer}
 html body #registrar .bg-amber-50{background:var(--panel)!important;color:var(--control)!important;line-height:1.55}
 .evidence-box{background:var(--panel)!important;border-color:var(--edge)!important;border-radius:14px!important}
 

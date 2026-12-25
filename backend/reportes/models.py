@@ -33,6 +33,9 @@ class Reporte(models.Model):
         REVISADO = "revisado", "Revisado"
         ATENDIDO = "atendido", "Atendido"
 
+    # Quién avisa: solo lo ve el personal en el panel, nunca la lista pública.
+    nombre = models.CharField(max_length=60, blank=True, default="", db_default="")
+    apellido = models.CharField(max_length=60, blank=True, default="", db_default="")
     calle = models.ForeignKey(Calle, on_delete=models.PROTECT, related_name="reportes")
     tipo = models.CharField(max_length=20, choices=Tipo.choices)
     gravedad = models.PositiveSmallIntegerField(choices=Gravedad.choices, default=Gravedad.MEDIA)

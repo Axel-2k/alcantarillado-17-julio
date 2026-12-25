@@ -1,9 +1,13 @@
+from unittest.mock import patch
+
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from .models import Calle, Reporte
+from .views import LimiteReportes
 
 
 class PermisosAPIPruebas(APITestCase):
@@ -44,17 +48,53 @@ class PermisosAPIPruebas(APITestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {response.data['access']}")
 
     def datos_reporte(self):
-        return {"calle_id": self.calle.pk, "tipo": "tapada", "gravedad": 2,
+        return {"nombre": "Rosa", "apellido": "Pérez Andrade", "calle_id": self.calle.pk, "tipo": "tapada", "gravedad": 2,
                 "descripcion": "Segundo reporte de prueba", "estado": "atendido"}
 
     def test_visitante_lee_sin_cuenta(self):
         self.assertEqual(self.client.get(reverse("reporte-list")).status_code, 200)
         self.assertEqual(self.client.get(reverse("calle-list")).status_code, 200)
 
-    def test_visitante_no_crea(self):
-        r = self.client.post(reverse("reporte-list"), self.datos_reporte(), format="json")
-        self.assertEqual(r.status_code, 401)
+    def setUp(self):
+        cache.clear()
+
+    def enviar(self, **cambios):
+        return self.client.post(reverse("reporte-list"), {**self.datos_reporte(), **cambios}, format="json")
+
+    def test_visitante_crea_con_nombre_y_apellido(self):
+        r = self.enviar()
+        self.assertEqual(r.status_code, 201, r.data)
+        guardado = Reporte.objects.get(pk=r.data["id"])
+        self.assertEqual((guardado.nombre, guardado.apellido, guardado.estado), ("Rosa", "Pérez Andrade", "pendiente"))
+
+    def test_nombre_y_apellido_obligatorios(self):
+        for cambio in ({"nombre": ""}, {"apellido": "  "}, {"nombre": "http://x.com"}, {"apellido": "123"}):
+            self.assertEqual(self.enviar(**cambio).status_code, 400, cambio)
         self.assertEqual(Reporte.objects.count(), 1)
+
+    def test_publico_no_ve_nombre_ni_texto_sin_revisar(self):
+        pk = self.enviar().data["id"]
+        url = reverse("reporte-detail", args=[pk])
+        datos = self.client.get(url).data
+        self.assertNotIn("nombre", datos)
+        self.assertNotIn("apellido", datos)
+        self.assertEqual((datos["descripcion"], datos["en_revision"]), ("", True))
+        Reporte.objects.filter(pk=pk).update(estado="revisado")
+        datos = self.client.get(url).data
+        self.assertEqual((datos["descripcion"], datos["en_revision"]), ("Segundo reporte de prueba", False))
+        self.assertNotIn("nombre", datos)
+
+    def test_visitante_no_modera(self):
+        url = reverse("reporte-detail", args=[self.reporte.pk])
+        self.assertEqual(self.client.patch(url, {"estado": "revisado"}, format="json").status_code, 401)
+        self.assertEqual(self.client.delete(url).status_code, 401)
+
+    def test_frena_programas(self):
+        self.assertEqual(self.enviar(sitio_web="http://x.com").status_code, 400)
+        self.assertEqual(Reporte.objects.count(), 1)
+        cache.clear()
+        with patch.object(LimiteReportes, "rate", "2/hour"):
+            self.assertEqual([self.enviar().status_code for _ in range(3)], [201, 201, 429])
 
     def test_vecino_crea_solo_en_estado_pendiente(self):
         self.autenticar("vecino_prueba")

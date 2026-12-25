@@ -10,6 +10,26 @@ class CalleSerializer(serializers.ModelSerializer):
 
 
 class ReporteSerializer(serializers.ModelSerializer):
+    nombre = serializers.CharField(write_only=True, min_length=2, max_length=60)
+    apellido = serializers.CharField(write_only=True, min_length=2, max_length=60)
+
+    def _persona(self, valor):
+        valor = " ".join(valor.split())
+        if not all(c.isalpha() or c in " '’.-" for c in valor) or not any(c.isalpha() for c in valor):
+            raise serializers.ValidationError("Escribe solo letras.")
+        return valor
+
+    validate_nombre = validate_apellido = _persona
+
+    def to_representation(self, reporte):
+        """El texto escrito por un vecino se publica cuando el personal lo revisa."""
+        datos = super().to_representation(reporte)
+        usuario = getattr(self.context.get("request"), "user", None)
+        datos["en_revision"] = reporte.estado == Reporte.Estado.PENDIENTE
+        if datos["en_revision"] and not (usuario and usuario.is_staff):
+            datos["descripcion"] = ""
+        return datos
+
     foto = serializers.FileField(source="evidencia", write_only=True, required=False)
 
     def validate_foto(self, archivo):
