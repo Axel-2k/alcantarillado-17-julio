@@ -1,4 +1,10 @@
 export const fuentes = {
+  cascada: 'https://www.eltelegrafo.com.ec/noticias/nacionales/44/la-cascada-del-amor-en-san-miguel-de-los-bancos',
+  norte: 'https://elnorte.ec/la-aventura-esta-en-san-miguel-de-los-bancos/',
+  rafting: 'https://www.goraymi.com/es-ec/pichincha/san-miguel-de-los-bancos/rafting/san-miguel-bancos-rafting-abbed83b4',
+  wikipedia: 'https://es.wikipedia.org/wiki/Cant%C3%B3n_San_Miguel_de_Los_Bancos',
+  colonos: 'https://periodismodigital460.wordpress.com/2018/01/10/san-miguel-de-los-bancos-un-lugar-lleno-de-historia-y-belleza-natural/',
+  resena: 'https://visitaecuador.com/ve/mostrarRegistro.php?idRegistro=589&informacion=3',
   municipio: 'https://gadmsmb.gob.ec/mapa-turistico/',
   mapaSMB: 'https://gadmsmb.gob.ec/wp-content/uploads/wpfd/preview_files/MAPA-SMB%28a05def2ffe22028e9db25b4e6e99543d%29.pdf',
   ministerio: 'https://historicomintur.produccion.gob.ec/san-miguel-de-los-bancos-destino-de-aventura-y-naturaleza/',
@@ -18,6 +24,12 @@ export const fotografias = {
   cascada:{file:'mindo-cascada.webp',alt:'Agua que corre entre rocas y bosque en Mindo-Nambillo',title:'Mindo-Nambillo',location:'Mindo',credit:'Sealio550+ (2012)',source:'https://commons.wikimedia.org/wiki/File:Waterfall_in_Mindo.JPG',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
   plaza:{file:'mindo-plaza.webp',alt:'Plaza central de Mindo con vegetación y montañas al fondo',title:'El pueblo de Mindo',location:'Mindo',credit:'Arabsalam (2018)',source:'https://commons.wikimedia.org/wiki/File:Mindo_Ecuador_1098.jpg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
   panorama:{file:'mindo-panorama.webp',alt:'Vegetación y viviendas en el valle de Mindo bajo un cielo nublado',title:'Entre montañas',location:'Mindo',credit:'Nataliacartolini (2018)',source:'https://commons.wikimedia.org/wiki/File:Panorama_de_Mindo.jpg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
+  saltarin:{file:'milpe-saltarin.webp',alt:'Saltarín alitorcido macho, de corona roja, sobre una rama en el santuario de aves Milpe',title:'Saltarín alitorcido',location:'Santuario de aves Milpe',credit:'Michael Woodruff (2007)',source:'https://commons.wikimedia.org/wiki/File:Machaeropterus_deliciosus_-NW_Ecuador-6.jpg',license:'CC BY-SA 2.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/2.0/'},
+  nubes:{file:'mindo-nubes.webp',alt:'Montañas verdes cubiertas de nubes cerca de Mindo',title:'Montañas entre nubes',location:'Cerca de Mindo',credit:'Ayacop (2007)',source:'https://commons.wikimedia.org/wiki/File:Mindo-Cloud-Forest-05.jpg',license:'Dominio público',licenseUrl:'https://commons.wikimedia.org/wiki/File:Mindo-Cloud-Forest-05.jpg'},
+  tigana:{file:'mindo-tigana.webp',alt:'Tigana, un ave de plumaje rayado, caminando junto a la vegetación en Mindo',title:'Tigana',location:'Mindo',credit:'Bärbel Miemietz (2022)',source:'https://commons.wikimedia.org/wiki/File:2022-05-12_Sonnenralle_Mindo_Ecuador_02.JPG',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
+  heliconia:{file:'mindo-heliconia.webp',alt:'Flor de heliconia roja y amarilla en el bosque nublado de Mindo',title:'Heliconia',location:'Sendero de la Casa Amarilla, Mindo',credit:'Alexey Yakovlev (2016)',source:'https://commons.wikimedia.org/wiki/File:Heliconia_impudica_(Heliconiaceae)_(29856107273).jpg',license:'CC BY-SA 2.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/2.0/'},
+  guarumo:{file:'mindo-guarumo.webp',alt:'Árbol de guarumo frente a la ladera del bosque nublado cerca de Mindo',title:'Guarumo',location:'Cerca de Mindo',credit:'Ayacop (2007)',source:'https://commons.wikimedia.org/wiki/File:Mindo-Cloud-Forest-11.jpg',license:'Dominio público',licenseUrl:'https://commons.wikimedia.org/wiki/File:Mindo-Cloud-Forest-11.jpg'},
+  mariposa:{file:'mindo-mariposa.webp',alt:'Mariposa oscura de bordes blancos sobre piedras de río en Mindo',title:'Mariposa entre piedras',location:'Mindo',credit:'Alexey Yakovlev (2018)',source:'https://commons.wikimedia.org/wiki/File:Aethilla_epicra.jpg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
 };
 export type Foto = typeof fotografias[keyof typeof fotografias] & {license?:string;licenseUrl?:string};
 export const restaurantes = [
