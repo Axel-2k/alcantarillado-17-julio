@@ -396,3 +396,25 @@ html:not(#_#_) body :is(#_,.map-tools) .smb-tool.fuerte{background:var(--panel)!
   html:not(#_#_) body :is(#_,.sat-controls){flex-wrap:nowrap!important;justify-content:center!important;gap:8px!important}
   html:not(#_#_) body :is(#_,.sat-controls) :is(a,button){padding:0 15px!important;font-size:14px!important}
 }
+
+/* Repaso de Turismo e inglés */
+html:not(#_#_) body :is(#_,.bernabe-section,.practical,.back-to-civic,.tour-references)>div{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;text-align:center!important}
+html:not(#_#_) body :is(#_,.bernabe-section,.practical)>div:last-child{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:10px 28px!important;margin-top:22px!important}
+html:not(#_#_) body :is(#_,.back-to-civic) .button{display:flex!important;width:fit-content!important;margin:24px auto 0!important}
+html:not(#_#_) body :is(#_,.tour-references) .reference-list{max-width:760px!important;margin:36px auto 0!important;text-align:left!important}
+html:not(#_#_) body :is(#_,.gallery-arrow) svg{color:var(--tinta)!important;stroke:var(--tinta)!important}
+html:not(#_#_) body :is(#_,.dest-arrow){border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+html:not(#_#_) body :is(#_,.dest-arrow)::before,html:not(#_#_) body :is(#_,.dest-arrow)::after{content:none!important}
+html:not(#_#_) body :is(#_,.dest-arrow) svg{border:0!important;border-radius:0!important;background:none!important;width:8px!important;height:13px!important;padding:0!important}
+html:not(#_#_) body :is(#_,.tour-hero) .tour-hero-content{inset:auto 0 72px!important;top:auto!important;height:auto!important;margin:0 auto!important}
+html:not(#_#_) body :is(#_,.tour-hero) .hero-links a{min-height:48px!important;padding:0 24px!important;border-radius:980px!important;font-size:17px!important;font-weight:500!important}
+html:not(#_#_) body :is(#_,.tour-hero) .hero-links a:not(.primary){background:#ffffff33!important;color:#fff!important}
+html:not(#_#_) body main :is(#_,.park-feature,.small-copy,.mindo-grid article,.food-row) h3{margin:16px 0 6px!important}
+html:not(#_#_) body :is(#_,.food-section) .food-row h3{margin:4px 0 6px!important}
+html:not(#_#_) body main .bancos-layout .park-feature h3{margin-top:22px!important}
+html:not(#_#_) body main .atlas>#report>.enlace{display:flex!important;justify-content:center!important}
+html:not(#_#_) body main.atlas>#report>.enlace{display:flex!important;width:fit-content!important;margin:0 auto!important}
+html:not(#_#_) body main.atlas>#food h3{margin:28px 0 10px!important}
+html:not(#_#_) body main.atlas>#visit>p,html:not(#_#_) body main.atlas>#food>p{text-align:center!important}
+html:not(#_#_) body :is(#_,.gallery-section) .gallery-bottom{align-items:center!important}
+@media(max-width:820px){html:not(#_#_) body :is(#_,.tour-hero) .hero-links{flex-direction:row!important;flex-wrap:wrap!important}html:not(#_#_) body .food-section .food-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}html:not(#_#_) body .food-section .food-actions :is(a,button){width:100%!important}}

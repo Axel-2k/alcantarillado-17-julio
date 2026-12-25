@@ -22,7 +22,7 @@ R=[('av',LineString(suave(AV)),5.6),
  ('ago',LineString(P([(275,663),(243,540)])),3.2),
  ('ponce',LineString(suave(P([(200,793),(260,772),(400,750),(470,718),(538,703)]))),3.2),
  ('ram',LineString(P([(546,726),(598,712),(612,744)])),2.6),('igu',LineString(P([(907,630),(907,543)])),2.8)]
-X0,X1,Y0,Y1=-112,104,-96,84
+X0,X1,Y0,Y1=-152,92,-100,72
 BL=box(X0,Y0,X1,Y1)
 # relieve
 lat=[.0246,.0238,.0231,.0223,.0213,.0200];lon=[-78.8945,-78.8925,-78.8905]
@@ -50,10 +50,10 @@ def mat(n,h,r=.8,met=0,ruido=0,esc=3,onda=0):
         mx=nt.nodes.new('ShaderNodeMix');mx.data_type='RGBA';c=lin(h);mx.inputs[6].default_value=tuple(v*(1-ruido) for v in c[:3])+(1,);mx.inputs[7].default_value=tuple(min(1,v*(1+ruido*.6)) for v in c[:3])+(1,)
         nt.links.new(t.outputs['Fac'],mx.inputs[0]);nt.links.new(mx.outputs[2],b.inputs['Base Color'])
     M[n]=[m,[],[]];return m
-for n,h in dict(blanco='e9e6dd',crema='ddcfae',durazno='cf9a72',celeste='9fb8c4',verdecl='a9bf98',gris='a3a19b',bloque='8d8a83',amarillo='d8c088').items(): mat('p_'+n,h,.85,0,.16,.35)
+for n,h in dict(blanco='e9e6dd',crema='ddcfae',durazno='cf9a72',celeste='9fb8c4',rosa='c4767c',lima='86ad52',verdecl='a9bf98',gris='a3a19b',bloque='8d8a83',amarillo='d8c088').items(): mat('p_'+n,h,.85,0,.16,.35)
 mat('p_ladrillo','9a4b36',.9,0,.25,1.2)
 mat('zoc_vino','5a2428');mat('zoc_verde','1f5a3c');mat('zoc_cafe','4d3226')
-mat('zinc','b4b8b9',.38,.7,.25,.5);mat('zincv','8f8e8b',.55,.5,.3,.6);mat('oxido','7a5043',.75,.2,.4,.6);mat('oxido2','5f3c33',.8,.1,.4,.6);mat('techoclaro','d9dcdc',.5,.2,.15,.5)
+mat('piedra','b3aca0',.9,0,.4,4);mat('zinc','b4b8b9',.38,.7,.25,.5);mat('zincv','8f8e8b',.55,.5,.3,.6);mat('oxido','7a5043',.75,.2,.4,.6);mat('oxido2','5f3c33',.8,.1,.4,.6);mat('techoclaro','d9dcdc',.5,.2,.15,.5)
 mat('asfalto','55575a',.88,0,.16,.6);mat('acera','8e8b84',.9,0,.15,1.5);mat('bordillo','e4e2da',.8);mat('bordam','d6a81e',.7)
 mat('pasto','4c6b2f',.95,0,.35,.12);mat('tierra','5e4431',.95,0,.3,.25);mat('patio','7b7a6b',.95,0,.25,.4)
 mat('vidrio','1c262c',.12,.1);mat('cort_verde','2a5b41',.5,.3);mat('cort_gris','6f7476',.45,.5);mat('madera','6b4128',.7);mat('hierro','17181a',.6);mat('local','211c19',.8);mat('poste','a9a69e',.85);mat('cable','101010',.7)
@@ -77,11 +77,11 @@ class C: # caja local: origen, ejes u (frente) y n (hacia la calle)
 vias=unary_union([l.buffer(w) for _,l,w in R]);aceras=unary_union([l.buffer(w+(2.1 if n=='av' else 1.3),cap_style=2) for n,l,w in R])
 ocupado=[aceras.buffer(.1)];casas=[]
 PAR=['blanco']*7+['crema']*5+['gris']*2+['bloque']*3+['ladrillo']*2+['durazno','celeste','verdecl','amarillo']
-def casa(c,fw,fd,pisos,zb,zf,esq=False,boncha=False):
-    p='p_'+('blanco' if boncha else random.choice(PAR));h=2.95;H=zf+h*pisos
+def casa(c,fw,fd,pisos,zb,zf,esq=False,boncha=False,col=None,zoc=None,ter=None,techo=None,balc=None,let=None):
+    p='p_'+('blanco' if boncha else col or random.choice(PAR));h=2.95;H=zf+h*pisos
     base=min(zb,zf)-1.5
     c.caja(p,0,fw,-fd,0,base,H)
-    zo=random.choice(['zoc_vino','zoc_verde','zoc_cafe']);c.caja(zo,-.03,fw+.03,-fd*.995,.05,base,zf+.95)
+    zo=zoc or random.choice(['zoc_vino','zoc_verde','zoc_cafe']);c.caja(zo,-.03,fw+.03,-fd*.995,.05,base,zf+.95)
     # planta baja: locales
     n=max(1,round(fw/3.1));w=fw/n
     for i in range(n):
@@ -91,10 +91,13 @@ def casa(c,fw,fd,pisos,zb,zf,esq=False,boncha=False):
         elif r<.72:
             c.caja('local',a,b,0,.07,zf+.05,zf+2.4);c.caja(random.choice(['madera','let_cr','bordam']),a+.2,b-.4,.07,.6,zf+.1,zf+.75)
         else: c.caja('madera',a,a+1,0,.09,zf+.05,zf+2.2);c.caja('vidrio',a+1.3,b,0,.09,zf+1,zf+2.2)
-    if boncha: c.caja('let_negro',.3,fw-.3,.08,.3,zf+2.5,zf+3.3)
+    if boncha:
+        for i in range(n+1): a=min(fw-.5,i*w-.05 if i else 0);c.caja('piedra',a,a+.5,0,.14,zf,zf+2.6)
+        c.caja('let_negro',fw*.36,fw*.8,.1,.34,zf+2.55,zf+3.75);c.caja('let_cr',fw*.41,fw*.63,.34,.37,zf+2.95,zf+3.4);c.caja('bordam',fw*.65,fw*.76,.34,.37,zf+2.85,zf+3.5)
+    elif let: c.caja(let,.5,fw-.5,.08,.3,zf+2.5,zf+3.3)
     elif random.random()<.45: c.caja(random.choice(['let_rojo','let_verde','let_azul','let_negro','let_cr','let_cr']),.4,fw*random.uniform(.5,.95),.08,.28,zf+2.5,zf+3.15)
     for k in range(1,pisos):
-        z=zf+h*k;bal=random.random()<.62
+        z=zf+h*k;bal=random.random()<.62 if balc is None else balc
         if bal:
             c.caja(p,0,fw,0,1.05,z-.16,z)
             c.caja('hierro',0,fw,1,1.04,z+.95,z+1.0);c.caja('hierro',0,fw,1,1.04,z+.1,z+.14)
@@ -112,7 +115,9 @@ def casa(c,fw,fd,pisos,zb,zf,esq=False,boncha=False):
         for i in range(n):
             if random.random()<.6: c.caja('vidrio',i*w+.8,(i+1)*w-.9,-fd-.05,-fd,zf+h*k+1,zf+h*k+2)
     T=random.choice(['zinc','zinc','zinc','zincv','zincv','zincv','zincv','oxido','oxido2','techoclaro','techoclaro'])
-    r=random.random()
+    T=techo or T;r=random.random()
+    if ter is not None: r=.1 if ter else .6
+    if boncha: T='zincv'
     if boncha or r<.38: # terraza con cubierta sobre columnas
         for a0,a1,b0,b1 in((0,fw,-.15,0),(0,fw,-fd,-fd+.15),(0,.15,-fd,0),(fw-.15,fw,-fd,0)): c.caja(p,a0,a1,b0,b1,H,H+.9)
         for i in range(n+1):
@@ -139,9 +144,63 @@ def hilera(nm,l,w,lado,prob,fmin,fmax,dmin,dmax,ps,d0=0,d1=None):
         if ok and random.random()<prob:
             e=q.centroid;f=c.p(m/2,0,0);k=c.p(m/2,-fd,0)
             zf=min(alt(*c.p(0,.3,0)[:2]),alt(*c.p(m,.3,0)[:2]))+.12
-            bo=q.distance(Point(-9,-11))<4 and nm=='av'
+            bo=False
             casa(c,m,fd,3 if bo else random.choice(ps),alt(*k[:2]),zf,boncha=bo);ocupado.append(q);casas.append(q)
         s+=fw+(.0 if random.random()<.85 else random.uniform(1,4))
+# --- lugares reconocibles, puestos a mano ---
+def libre(q): return not any(o.intersects(q) and o.intersection(q).area>q.area*.09 for o in ocupado)
+def fila(lado,s,sentido,lista):
+    l,w=R[0][1],R[0][2]
+    for fw,fd,op in lista:
+        a,b=(s,s+fw) if sentido>0 else (s-fw,s)
+        s=b if sentido>0 else a
+        if a<1 or b>l.length-1: break
+        if op is None: continue
+        p,q2=l.interpolate(a),l.interpolate(b);dx,dy=q2.x-p.x,q2.y-p.y;m=math.hypot(dx,dy);u=(dx/m,dy/m)
+        if lado<0: u=(-u[0],-u[1]);p=q2
+        c=C((p.x-u[1]*(w+2.15),p.y+u[0]*(w+2.15)),u)
+        for f in(fd,fd*.75,fd*.55):
+            q=Polygon([c.p(x,y,0)[:2] for x,y in((.02,0),(m-.02,0),(m-.02,-f),(.02,-f))])
+            if BL.buffer(-2.5).contains(q) and libre(q): break
+        else: continue
+        zf=min(alt(*c.p(0,.3,0)[:2]),alt(*c.p(m,.3,0)[:2]))+.12;zb=alt(*c.p(m/2,-f,0)[:2])
+        if op.get('templo'): templo(c,m,f,zb,zf)
+        else: casa(c,m,f,op.pop('p',2),zb,zf,**op)
+        ocupado.append(q);casas.append(q)
+def templo(c,m,f,zb,zf):
+    zf+=.9;b=min(zb,zf)-2
+    c.caja('p_blanco',0,m,-f,0,b,zf+3.6);c.caja('zoc_verde',-.03,m+.03,-f,.04,b,zf+.9)
+    caras('p_blanco',[c.p(0,0,zf+3.6),c.p(m,0,zf+3.6),c.p(m/2,0,zf+7),c.p(0,-f,zf+3.6),c.p(m,-f,zf+3.6),c.p(m/2,-f,zf+7)],[(0,1,2),(4,3,5)])
+    for a,d in((-.4,m/2),(m+.4,m/2)): caras('zincv',[c.p(a,.4,zf+3.5),c.p(d,.4,zf+7.25),c.p(d,-f-.4,zf+7.25),c.p(a,-f-.4,zf+3.5)],[(0,1,2,3)])
+    c.caja('madera',m/2-.95,m/2+.95,0,.12,zf,zf+2.8);c.caja('let_azul',m*.22,m*.78,.02,.2,zf+3.6,zf+5.2)
+    for a in(1.1,m-2.0): c.caja('vidrio',a,a+.9,0,.08,zf+1.1,zf+2.8)
+    for i in range(5): c.caja('acera',m*.15,m*.85,0,1.7-.34*i,zf-1.2+.24*i-.24,zf-1.2+.24*i)
+D0=R[0][1].project(Point(0,0));G=lambda **k:k
+fila(-1,D0-5.2,-1,[(18,15,G(boncha=True,p=2,balc=True)),(14,11,G(p=1,col='crema',zoc='zoc_verde',ter=False,techo='oxido')),(11,14,G(p=3,col='bloque',ter=False,techo='zincv',balc=True)),(9,14,G(p=3,col='rosa',balc=True,ter=True)),(10,14,G(p=3,col='blanco',balc=True,let='let_azul')),(9,13,G(p=2,col='crema'))])
+fila(1,D0-5,-1,[(9,12,G(p=2,col='durazno',techo='zincv')),(9,12,G(p=2,col='gris',let='let_rojo',techo='zincv',ter=False)),(19,14,G(p=2,col='crema',zoc='zoc_vino',balc=True,ter=False,techo='zincv',let=None)),(8,13,G(p=3,col='blanco',zoc='zoc_vino')),(12,14,G(p=2,col='ladrillo',ter=True,techo='zincv',let='let_azul')),(9,12,G(p=1,col='amarillo')),(9,14,G(p=3,col='gris',ter=True)),(9,15,G(p=4,col='rosa',balc=False,let='let_azul')),(10,14,G(p=3,col='blanco'))])
+fila(1,D0+5,1,[(9,13,G(p=3,col='celeste',ter=True)),(8,12,G(p=2,col='durazno',techo='zincv')),(12,16,G(p=3,col='bloque',ter=False,techo='zincv')),(17,14,G(p=1,col='lima',ter=False,techo='zincv')),(12,14,G(p=2,col='blanco',techo='techoclaro')),(11,14,G(p=2,col='crema',techo='techoclaro'))])
+fila(-1,D0+5.2,1,[(7.5,7,G(p=1,col='ladrillo',ter=False,techo='zincv')),(9,15,G(p=1,col='bloque',ter=False,techo='oxido2',let='let_cr')),(1,3,None),(11,16,G(templo=1)),(10,3,None),(9,13,G(p=2,col='blanco')),(9,13,G(p=2,col='gris',techo='zinc'))])
+def nave(cx,cy,ancho,largo,ang,h,techo,col,arco=.18,abierta=False,torre=False):
+    a=math.radians(ang);u=(math.cos(a),math.sin(a));c=C((cx-u[0]*ancho/2+(-u[1])*-largo/2,cy-u[1]*ancho/2+u[0]*-largo/2),u)
+    q=Polygon([c.p(x,y,0)[:2] for x,y in((0,0),(ancho,0),(ancho,-largo),(0,-largo))]);z=max(alt(*p[:2]) for p in q.exterior.coords)+.1;b=min(alt(*p[:2]) for p in q.exterior.coords)-2
+    if abierta:
+        c.caja('patio',0,ancho,-largo,0,b,z)
+        for i in range(7):
+            for x in(.3,ancho-.7): y=-largo*i/6+(.4 if i==6 else -.4 if i==0 else 0);c.caja('poste',x,x+.4,y-.2,y+.2,z,z+h)
+    else: c.caja(col,0,ancho,-largo,0,b,z+h)
+    n=14;v=[]
+    for i in range(n+1):
+        t=i/n;zz=z+h+(math.sin(math.pi*t)*ancho*arco if arco>0 else (1-abs(2*t-1))*ancho*-arco)
+        v+=[c.p(-.5+(ancho+1)*t,.6,zz),c.p(-.5+(ancho+1)*t,-largo-.6,zz)]
+    caras(techo,v,[(2*i,2*i+2,2*i+3,2*i+1) for i in range(n)])
+    if not abierta: caras(col,[v[2*i] for i in range(n+1)]+[v[2*i+1] for i in range(n+1)],[tuple(range(n+1)),tuple(range(2*n+1,n,-1))])
+    if torre: c.caja('p_blanco',ancho/2-2,ancho/2+2,-.2,3.6,b,z+h+7);c.caja('oxido',ancho/2-2.3,ancho/2+2.3,-.5,3.9,z+h+7,z+h+7.5);c.caja('madera',ancho/2-1,ancho/2+1,3.6,3.7,z,z+3)
+    ocupado.append(q.buffer(.4));casas.append(q)
+nave(70,-76,25,33,2,6.5,'techoclaro','p_gris',.13,abierta=True)          # cancha techada
+nave(-127,8,18,42,15,6.5,'oxido','p_blanco',-.27,torre=False)             # iglesia matriz
+nave(-60,42,10,28,15,3.4,'oxido','p_crema',-.2)                            # galpón de teja
+nave(-104,-62,34,30,14,7,'techoclaro','p_blanco',.03)                      # supermercado
+nave(25,-47,18,24,8,4,'oxido2','p_bloque',-.16)                            # taller
 for nm,l,w in R:
     if nm=='av':
         for la in(1,-1): hilera(nm,l,w,la,.97,6.5,10.5,10,16,[2,2,2,3,3])
@@ -150,7 +209,8 @@ for nm,l,w in R:
         for la in(1,-1): hilera(nm,l,w,la,.86 if nm in('cisneN','cisneS','feb','roldN','ponce') else .7,6.5,10,8,13,[1,2,2,2,3])
 for _ in range(2600):
     x=random.uniform(X0+8,X1-8);y=random.uniform(Y0+8,Y1-8);pt=Point(x,y)
-    if (x>18 and y>20) or y<-62 or (x>30 and y<-34): continue
+    if (x>42 and y>20) or y<-78 or (x>30 and y<-34) or (-70<x<-22 and -72<y<-30): continue
+    if -95<x<-4 and y>12 and random.random()<.93: continue
     nm,l,w=min(R,key=lambda t:t[1].distance(pt));dd=l.distance(pt)
     if dd>42: continue
     e=l.project(pt);p=l.interpolate(e);q2=l.interpolate(min(l.length,e+1));p2=l.interpolate(max(0,min(l.length,e+1)-1));k=math.hypot(q2.x-p2.x,q2.y-p2.y) or 1;u=((q2.x-p2.x)/k,(q2.y-p2.y)/k)
@@ -254,7 +314,8 @@ for _ in range(9000):
     x=random.uniform(X0+3,X1-3);y=random.uniform(Y0+3,Y1-3)
     if lib.contains(Point(x,y)): continue
     d=min(l.distance(Point(x,y)) for _,l,_ in R)
-    bosque=(y<-55 and d>12) or (x>25 and y>22 and d>13)
+    bosque=(y<-70 and d>9) or (x>40 and y>20 and d>13) or (-66<x<-24 and -66<y<-28 and d>10) or (x>40 and y<-28)
+    if -95<x<-4 and y>12 and random.random()<.12: bosque=True
     if random.random()<(.5 if bosque else .035): arbol(x,y,random.uniform(1.5,2.6) if bosque else random.uniform(.7,1.4),random.choice(['hoja1','hoja2','hoja3']));n+=1
     if n>1050: break
 print('casas',len(casas),'arboles',n)
