@@ -56,7 +56,8 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         
         <h2 id="titulo-registro" class="text-2xl font-bold">Registrar un reporte</h2>
         <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'No necesitas cuenta ni contraseña. Escribe tu nombre, elige el lugar y cuéntanos qué viste.' : 'Puedes preparar tu ficha, conservarla con sus fotografías en este dispositivo y exportarla como PDF. El envío a un servidor compartido aún no está habilitado.'}</p>
-        <form id="nuevo-reporte" class="mt-5">
+        {API&&<button id="abrir-reporte" type="button" class="pill" aria-expanded="false" aria-controls="nuevo-reporte">Crear un reporte</button>}
+        <form id="nuevo-reporte" class="mt-5" hidden={!!API}>
           {!API&&<div id="pasos"><p id="paso" role="status"></p><progress max="5" value="1"></progress></div>}
           <fieldset id="campos-reporte" class="grid gap-3 sm:grid-cols-2">
             {API&&<>
@@ -85,7 +86,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
           <dialog id="ampliacion"><button class="smb-tool" type="button">Cerrar</button><img alt="Ampliación de evidencia local"/></dialog>
           <div id="previa" hidden class="evidence-grid" aria-label="Vista previa de las imágenes"></div>
           {!API&&<><div id="revision"></div><div id="avances"><button type="button" class="smb-tool" id="atras">Volver</button> <button type="button" class="pill" id="seguir">Continuar</button></div></>}
-          <div class="report-actions"><button id="imprimir" type="button" class={API?"draft-button":"pill"}>Imprimir / guardar PDF</button><button id="guardar-borrador" type="button" class="draft-button" hidden={!!API}>Guardar borrador</button><button id="borrar-borrador" type="button" class="draft-button" hidden>Eliminar borrador</button></div>
+          <div class="report-actions"><button id="imprimir" type="button" class={API?"draft-button":"pill"}>Imprimir / guardar PDF</button>{API&&<button id="cerrar-reporte" type="button" class="draft-button">Cerrar</button>}<button id="guardar-borrador" type="button" class="draft-button" hidden={!!API}>Guardar borrador</button><button id="borrar-borrador" type="button" class="draft-button" hidden>Eliminar borrador</button></div>
           <p id="estado-borrador" role="status" class="text-sm text-slate-600" hidden={!!API}>Tu borrador se guarda solo si lo solicitas. Puedes guardar varias fichas con sus fotografías. No se envían a terceros.</p>
           <p id="privacidad-reporte" class="mt-2 text-sm text-slate-600">{API ? "Esta página es una iniciativa ciudadana. Enviar un reporte aquí no reemplaza una solicitud al Municipio." : "Evita datos personales en el texto y las fotos. Guardar una ficha no equivale a ingresar una solicitud al Municipio."}</p>
           <button id="guardar-reporte" hidden={!API} type="submit" disabled class="mt-4 rounded-lg bg-sky-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">Enviar reporte</button>
@@ -532,6 +533,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     return fetch(api + '/' + ruta, { ...init, signal: AbortSignal.timeout(init.method === 'POST' ? 45000 : 10000) });
   }
   async function cargarCalles() {
+    if (!reintentarCalles.hidden) mensaje.textContent = '';
     callesDisponibles = false;
     guardar.disabled = true;
     reintentarCalles.hidden = true;
@@ -548,7 +550,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       if (calles.some(item => String(item.id) === anterior)) calle.value = anterior;
       if (lugar) elegirLugar();
       callesDisponibles = calles.length > 0;
-      mensaje.textContent = callesDisponibles ? '' : 'Todavía no hay sectores para elegir.';
+      if (!callesDisponibles) mensaje.textContent = 'Todavía no hay sectores para elegir.';
     } catch {
       calle.replaceChildren(new Option('Calles no disponibles', ''));
       mensaje.textContent = 'No se pudieron cargar las calles. Revisa tu conexión.';
@@ -558,7 +560,28 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     }
   }
   reintentarCalles.addEventListener('click', cargarCalles);
-  if (api) void cargarCalles();
+  // El formulario está plegado: se abre con cualquier botón de reportar, también al llegar desde otra página.
+  const abrir = document.querySelector<HTMLButtonElement>('#abrir-reporte');
+  function desplegar(ver: boolean) {
+    if (!abrir) return;
+    form.hidden = !ver;
+    abrir.hidden = ver;
+    abrir.setAttribute('aria-expanded', String(ver));
+    if (ver) mensaje.textContent = '';
+  }
+  if (abrir) {
+    void cargarCalles();
+    abrir.addEventListener('click', () => {
+      desplegar(true);
+      // En el celular no se enfoca: el teclado taparía el formulario recién abierto.
+      if (matchMedia('(pointer: fine)').matches) (form.elements.namedItem('nombre') as HTMLInputElement).focus({ preventScroll: true });
+    });
+    document.querySelector('#cerrar-reporte')!.addEventListener('click', () => { desplegar(false); abrir.focus(); });
+    document.addEventListener('click', e => { if ((e.target as Element).closest?.('a[href$="#registrar"]')) desplegar(true); });
+    const segunEnlace = () => { if (location.hash === '#registrar') desplegar(true); };
+    addEventListener('hashchange', segunEnlace);
+    segunEnlace();
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -592,6 +615,13 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       mensaje.textContent = `Gracias, ${nombre}. Recibimos tu reporte.`;
       avisar(`Gracias, ${nombre}. Recibimos tu reporte.`);
       form.reset();
+      if (abrir) {
+        const gracias = mensaje.textContent;
+        desplegar(false);
+        abrir.textContent = 'Crear otro reporte';
+        mensaje.textContent = gracias;
+        document.querySelector('#registrar')!.scrollIntoView({ block: 'start' });
+      }
       buscar.value = '';
       filtroEstado.value = '';
       await cargar();
