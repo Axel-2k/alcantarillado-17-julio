@@ -1,64 +1,70 @@
-<figure class="demo" aria-label="Simulación ilustrativa de lluvia sobre una calle en pendiente">
+<figure class="demo" data-nivel="0" aria-label="Maqueta ilustrativa del barrio con distintas intensidades de lluvia">
   <div class="escena">
-    <img src="/barrio.svg" alt="El agua baja por la calle hacia la rejilla" width="560" height="400"/>
-    <svg viewBox="0 0 560 400" aria-hidden="true">
-      <defs>
-        <linearGradient id="charco" x2="0" y2="1">
-          <stop stop-color="#4be3fb"/><stop offset="1" stop-color="#0062ae"/>
-        </linearGradient>
-      </defs>
-      <path class="corriente" d="M291 190Q505 224 349 256T172 338L116 410" fill="none" stroke="#93e6ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 35"/>
-      <g class="agua">
-        <path d="M-20 333Q46 308 122 314T270 307Q365 281 447 294T600 267V425H-20Z" fill="url(#charco)" opacity=".84" stroke="#b2faff" stroke-width="3"/>
-        {Array.from({length:22},(_,i)=><ellipse class="onda" cx={i*137%557} cy={333+i*41%67} rx="18" ry="3" fill="none" stroke="white" stroke-width="2" style={'animation-delay:-'+i*.31+'s'}/>)}
-      </g>
-      {Array.from({length:95},(_,i)=><path class="gota" stroke="#e5faff" stroke-width="2" stroke-linecap="round" d={'M'+(i*79%644)+' -24l-4 19'} style={'animation-delay:-'+i*.197+'s;animation-duration:'+(0.68+i%6*.07)+'s'}/>)}
-    </svg>
-    <span>Simulación</span>
-    <button id="pausa" type="button">Pausar</button>
+    <img src="/media/lluvia-0.webp" width="1600" height="900" loading="lazy" alt="Maqueta del barrio de la avenida 17 de Julio con las calles secas"/>
+    <img src="/media/lluvia-1.webp" width="1600" height="900" loading="lazy" alt="" data-ver="1"/>
+    <img src="/media/lluvia-2.webp" width="1600" height="900" loading="lazy" alt="" data-ver="2"/>
+    <canvas aria-hidden="true"></canvas>
   </div>
-  <figcaption class="seg seg-ancho" role="group" aria-label="Intensidad de la lluvia"><button type="button" class="seg-item" aria-pressed="false">Sin lluvia</button><button type="button" class="seg-item" aria-pressed="false">Llovizna</button><button type="button" class="seg-item" aria-pressed="true">Lluvia fuerte</button></figcaption>
+  <figcaption>
+    <div class="seg" role="group" aria-label="Intensidad de la lluvia"><button type="button" class="seg-item" aria-pressed="true">Sin lluvia</button><button type="button" class="seg-item" aria-pressed="false">Llovizna</button><button type="button" class="seg-item" aria-pressed="false">Lluvia fuerte</button></div>
+    <p role="status">Las calles están secas.</p>
+    <small>Calles © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> y relieve de SRTM. Las casas son inventadas y el acabado es de IA. No muestra zonas inundadas reales.</small>
+  </figcaption>
 </figure>
 <script>
- const demo=document.querySelector<HTMLElement>('.demo')!;
- const pausa=demo.querySelector<HTMLButtonElement>('#pausa')!;
- const controles=demo.querySelectorAll<HTMLButtonElement>('figcaption button');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- function parar(v:boolean){
-   demo.classList.toggle('quieta',v);
-   pausa.textContent=v?'Reproducir':'Pausar';
- }
- parar(reduce.matches);
- reduce.addEventListener('change',()=>parar(reduce.matches));
- pausa.onclick=()=>parar(!demo.classList.contains('quieta'));
- new IntersectionObserver(([e])=>demo.classList.toggle('fuera',!e.isIntersecting)).observe(demo);
- controles.forEach((btn,i)=>btn.addEventListener('click',()=>{
-   controles.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-   demo.dataset.nivel=String(i);
-   pausa.hidden=i===0;
- }));
+  import { sinMovimiento, refrescar } from '../scripts/interfaz';
+  const demo = document.querySelector<HTMLElement>('.demo')!;
+  const lienzo = demo.querySelector('canvas')!;
+  const c = lienzo.getContext('2d')!;
+  const texto = demo.querySelector<HTMLElement>('figcaption p')!;
+  const botones = demo.querySelectorAll<HTMLButtonElement>('.seg-item');
+  const TEXTOS = ['Las calles están secas.', 'El agua empieza a correr junto a los bordillos.', 'Llega más agua de la que puede salir y las calles se cubren.'];
+  type Gota = { x: number; y: number; z: number };
+  let gotas: Gota[] = [], nivel = 0, fuerza = 0, cuadro = 0, antes = 0, visible = false;
+  const medir = () => {
+    const d = Math.min(devicePixelRatio, 2);
+    lienzo.width = lienzo.clientWidth * d; lienzo.height = lienzo.clientHeight * d;
+    c.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.round(lienzo.clientWidth / 3.2);
+    gotas = Array.from({ length: n }, () => ({ x: Math.random() * 1.2 - .1, y: Math.random(), z: Math.random() }));
+  };
+  function pintar(t: number) {
+    cuadro = 0;
+    const dt = Math.min(40, t - antes) / 1000; antes = t;
+    const meta = [0, .32, 1][nivel];
+    fuerza += (meta - fuerza) * Math.min(1, dt * 4);
+    const w = lienzo.clientWidth, h = lienzo.clientHeight;
+    c.clearRect(0, 0, w, h);
+    c.lineCap = 'round';
+    const n = Math.round(gotas.length * fuerza);
+    for (let i = 0; i < n; i++) {
+      const g = gotas[i], cerca = .45 + g.z * .55, largo = h * .034 * cerca * (.7 + fuerza * .5);
+      g.y += dt * (1.25 + g.z * .9); g.x -= dt * .07;
+      if (g.y > 1.05) { g.y = -.06; g.x = Math.random() * 1.2 - .1; }
+      c.strokeStyle = `rgba(255,255,255,${.12 + g.z * .3})`;
+      c.lineWidth = .6 + g.z * .8;
+      c.beginPath(); c.moveTo(g.x * w, g.y * h); c.lineTo(g.x * w + largo * .055, g.y * h - largo); c.stroke();
+    }
+    if (visible && (nivel || fuerza > .004)) pedir();
+  }
+  const pedir = () => { if (!cuadro && !sinMovimiento()) cuadro = requestAnimationFrame(pintar); };
+  new ResizeObserver(() => { medir(); pedir(); }).observe(lienzo);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; antes = performance.now(); if (visible) pedir(); }).observe(demo);
+  botones.forEach((b, i) => b.addEventListener('click', () => {
+    botones.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    nivel = i; demo.dataset.nivel = String(i);
+    texto.textContent = TEXTOS[i]; refrescar(texto);
+    antes = performance.now(); pedir();
+  }));
 </script>
 <style>
-.demo{width:48%}
-.escena{position:relative;border-radius:7%/10%;overflow:hidden;background:#255676}
-.escena img{width:100%;max-height:none;margin:0;transition:filter .6s;filter:brightness(.76) saturate(.8)}
-svg{position:absolute;inset:0;width:100%;height:100%}
-.escena span,.escena button{position:absolute;top:5%;background:#073e33;color:white;font-size:13px;border-radius:22px;padding:8px 14px;left:4%}
-.escena button{left:auto;right:4%;background:white;color:#073e33;font-weight:bold}
-.gota{animation:caer .9s linear infinite}
-.onda{transform-box:fill-box;transform-origin:center;animation:pulso 1.7s infinite}
-.corriente{animation:bajar 1.2s linear infinite}
-.agua{animation:subir 10s ease-in-out infinite alternate;transition:translate 1.4s}
-.quieta *,.fuera *{animation-play-state:paused!important}
-svg{transition:opacity .3s ease}
-[data-nivel="0"] svg{opacity:0}
-[data-nivel="0"] img{filter:none}
-[data-nivel="1"] .agua{translate:0 65px}
-[data-nivel="1"] .gota:nth-child(3n),[data-nivel="1"] .gota:nth-child(3n + 1){opacity:0}
-@keyframes caer{to{transform:translate(-92px,440px)}}
-@keyframes bajar{to{stroke-dashoffset:-196}}
-@keyframes subir{from{transform:translateY(73px)}to{transform:translateY(-12px)}}
-@keyframes pulso{from{transform:scale(.1)}to{transform:scale(1.4);opacity:0}}
-@media(max-width:760px){.demo{width:100%;margin-top:12px}}
-@media(prefers-reduced-motion:reduce){.agua{transition:none;animation-delay:-8s}}
+.demo{width:100%;margin:0}
+.escena{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:#c3c7c6}
+.escena :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;object-fit:cover;border-radius:0}
+.escena img[data-ver]{opacity:0;transition:opacity .9s cubic-bezier(.77,0,.175,1)}
+.demo[data-nivel='1'] img[data-ver='1'],.demo[data-nivel='2'] img[data-ver]{opacity:1}
+figcaption{display:grid;justify-items:center;gap:10px;margin-top:18px;text-align:center}
+figcaption p{margin:6px 0 0;font-weight:650}
+figcaption small a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.escena{aspect-ratio:4/3}}
 </style>

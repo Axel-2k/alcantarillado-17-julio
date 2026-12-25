@@ -126,3 +126,10 @@ html body .canton-brand img,html body footer img{border-radius:0!important;backg
   html body .entrada-lead p{font-size:15px;line-height:1.4}
   html body .entrada-pasos strong{font-size:38px}
 }
+
+/* El barrio ocupa todo el ancho, con el texto encima */
+html body .rain-lab{display:block}
+html body .rain-lab>div:first-child{max-width:720px;margin:0 0 32px}
+html body .rain-lab .demo p,html body .rain-lab .demo small{color:inherit}
+html body .rain-lab .demo small{font-weight:450;opacity:.8}
+html body .rain-lab #modelo{margin-top:36px}
