@@ -1,54 +1,13 @@
 ---
 import Comparador from './Comparador.astro';
-const escenas = [
-  {slug:'acumulacion', titulo:'El agua pierde su salida.', tipo:'El problema', texto:'La lluvia que corre por una vía en pendiente puede acumularse cerca de un sumidero obstruido. La causa real debe confirmarse mediante una inspección.'},
-  {slug:'tuberias', titulo:'Lo que sucede bajo la calle.', tipo:'El sistema', texto:'La rejilla recoge la escorrentía y conduce el agua hacia la tubería. Este corte explica el principio de funcionamiento; no representa un plano de la red municipal.'},
-  {slug:'solucion', titulo:'Recuperar el paso del agua.', tipo:'La intervención', texto:'La limpieza, el mantenimiento y una evaluación técnica pueden orientar una solución. Esta secuencia ilustra un posible resultado, no una obra efectuada ni una garantía.'},
-];
 ---
-<section id="simulaciones" class="story" aria-labelledby="story-title">
+<section id="simulaciones" class="story oscura" aria-labelledby="story-title">
   <div class="story-heading">
-    <div><p class="eyebrow">Comprender el drenaje</p><h2 id="story-title">El agua sigue su camino.</h2></div>
-    <p>Recreaciones visuales generadas con IA para explicar el problema, el recorrido del agua y una posible intervención. No son registros de incidentes reales.</p>
+    <h2 id="story-title">Una rejilla limpia cambia la calle.</h2>
+    <p>La limpieza y el mantenimiento pueden orientar una solución. Desliza para comparar un posible resultado; no es una obra efectuada ni una garantía.</p>
   </div>
-  {escenas.map((escena, i)=>
-    <article class:list={['story-row',i===1 && 'reverse']}>
-      <figure>
-        {i===2 ? <Comparador antes="/media/rejilla-tapada.webp" despues="/media/rejilla-limpia.webp" altAntes="Rejilla tapada por hojas, con agua turbia acumulada en la calle" altDespues="La misma rejilla limpia, con la calle despejada"/> : <video controls playsinline preload="none" poster={'/media/'+escena.slug+'.webp'} width="960" height="540" aria-label={escena.titulo}>
-          <source src={'/media/'+escena.slug+'.mp4'} type="video/mp4"/>
-          Tu navegador no puede reproducir este video. <a href={'/media/'+escena.slug+'.mp4'}>Ver archivo de video</a>
-        </video>}
-        <figcaption>Simulación ilustrativa · Generada con IA{i===2 && <> · Desliza para comparar</>}</figcaption>
-      </figure>
-      <div class="story-copy">
-        <p class="eyebrow">{escena.tipo}</p>
-        <h3>{escena.titulo}</h3>
-        <p>{escena.texto}</p>
-        {i===0 && <a href="#registrar" class="story-link">Documentar un problema de mi sector</a>}
-        {i===2 && <><a href="/media/solucion.mp4" target="_blank" rel="noopener" class="story-link">Ver la secuencia en video</a><br/><a href="#afectaciones" class="story-link">Consultar antecedentes</a></>}
-      </div>
-    </article>
-  )}
+  <figure>
+    <Comparador antes="/media/rejilla-tapada.webp" despues="/media/rejilla-limpia.webp" altAntes="Rejilla tapada por hojas, con agua turbia acumulada en la calle" altDespues="La misma rejilla limpia, con la calle despejada"/>
+    <figcaption>Imagen ilustrativa generada con IA. No es un registro de un lugar real. <a href="/media/solucion.mp4" target="_blank" rel="noopener">Ver la secuencia en video</a></figcaption>
+  </figure>
 </section>
-<script>
-  const videos=Array.from(document.querySelectorAll<HTMLVideoElement>('.story video'));
-  videos.forEach(video=>video.addEventListener('play',()=>{
-    [...videos, ...Array.from(document.querySelectorAll<HTMLVideoElement>('#hero-video'))].forEach(other=>{if(other!==video)other.pause();});
-  }));
-</script>
-<style>
-.story{margin:70px 0 64px;scroll-margin-top:24px;border-top:1px solid #bfcabf;padding-top:30px}
-.story-heading{display:grid;grid-template-columns:1.4fr 1fr;gap:42px;align-items:end;margin-bottom:32px}
-.story-heading>p{font-size:16px;color:#4c6259;line-height:1.7;margin-bottom:6px}
-.story-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:clamp(25px,5vw,65px);margin:0 0 36px;padding-bottom:30px;border-bottom:1px solid #d2dbd2}
-.story-row.reverse{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
-.reverse figure{grid-column:2;grid-row:1}
-.reverse .story-copy{grid-column:1;grid-row:1}
-.story-row figure{margin:0;min-width:0}
-.story-row video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#173b30;border-radius:4px}
-.story-row figcaption{margin-top:8px;font-size:13px;color:#67786d}
-.story-copy h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(29px,3.5vw,42px);line-height:1.1;letter-spacing:-.035em;margin:9px 0 13px;font-weight:normal}
-.story-copy>p:not(.eyebrow){line-height:1.7;color:#4c6259;font-size:17px}
-.story-link{display:inline-block;margin-top:15px;font-size:15px;font-weight:700;color:#16483b;text-decoration:underline;text-underline-offset:5px}
-@media(max-width:760px){.story{margin:45px 0}.story-heading,.story-row,.story-row.reverse{grid-template-columns:1fr;gap:12px}.reverse figure,.reverse .story-copy{grid-column:auto;grid-row:auto}.story-row{margin-bottom:26px;padding-bottom:24px}.story-heading{margin-bottom:24px}.story-copy>p:not(.eyebrow){font-size:16px}}
-</style>

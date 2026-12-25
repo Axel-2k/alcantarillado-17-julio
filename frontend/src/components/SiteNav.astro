@@ -2,6 +2,7 @@
 import '../styles/smb.css';
 import '../styles/pulido.css';
 import '../styles/experiencia.css';
+import '../styles/fluido.css';
 interface Props { section: 'alcantarillado' | 'turismo' | 'naturaleza' }
 const { section } = Astro.props;
 const paginas = [
@@ -10,7 +11,7 @@ const paginas = [
   { id: 'naturaleza', texto: 'Naturaleza', href: '/naturaleza/' },
 ];
 const partes = {
-  alcantarillado: [['Territorio','recorrido-satelital'],['Evidencias','historia'],['Modelo 3D','modelo'],['Mapa','territorio'],['Sectores','afectaciones'],['Reportes','reportes'],['Simulaciones','simulaciones'],['Fuentes','fuentes']],
+  alcantarillado: [['Territorio','recorrido-satelital'],['Evidencias','historia'],['Mapa','territorio'],['Sectores','afectaciones'],['Reportes','reportes'],['Drenaje','simulaciones'],['Fuentes','fuentes']],
   turismo: [['Galería','galeria'],['Los Bancos','los-bancos'],['Mindo','mindo'],['Gastronomía','gastronomia'],['Historia','historia-local'],['San Bernabé','san-bernabe'],['Clima','clima']],
   naturaleza: [['El bosque','bosque'],['Entre las ramas','ramas'],['El sonido del agua','agua']],
 }[section];

@@ -353,12 +353,7 @@ body .civic-hero.solo-texto .civic-lead{font-size:clamp(17px,1.7vw,23px);line-he
   body .civic-hero.solo-texto .civic-disclaimer{grid-column:1/-1;margin-top:28px}
 }
 
-/* ---------- Maqueta ---------- */
-html body #modelo .maqueta-boton{position:absolute;left:clamp(12px,2.4vw,28px);bottom:clamp(12px,2.4vw,28px);display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#fafaf8;color:#102d23;font:650 16px/1 'Inter Variable',sans-serif;box-shadow:0 10px 30px -10px #0008;cursor:pointer}
-html body #modelo .maqueta-boton:disabled{cursor:default;opacity:.9}
-@media(hover:hover) and (pointer:fine){html body #modelo .maqueta-boton:not(:disabled):hover{background:#f5cf48!important;color:#102d23!important}}
-html[data-dark] body #modelo .maqueta small{color:var(--quiet)!important}
+/* ---------- Controles avanzados ---------- */
 #modelo .prueba{border:1px solid var(--edge);border-radius:18px;padding:4px 20px}
 #modelo .prueba summary{min-height:56px;font-weight:620}
 #modelo .prueba .atlas-grid{padding:12px 0 24px}
-@media(max-width:640px){.maqueta-escena{border-radius:16px!important;aspect-ratio:4/3!important}.maqueta-escena :is(img,video){object-position:50% 50%}html body #modelo .maqueta-boton{min-height:46px;padding:0 18px;font-size:15px}}

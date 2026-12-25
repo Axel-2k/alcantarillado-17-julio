@@ -76,22 +76,25 @@ function hoja(dialogo: HTMLDialogElement) {
     const c = dialogo.getBoundingClientRect();
     if (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom) dialogo.close();
   });
-  let y0 = 0, t0 = 0, dedo = -1;
+  let y0 = 0, dedo = -1;
+  let rastro: [number, number][] = []; // últimas posiciones: la velocidad se mide al soltar, no en todo el gesto
   asa.addEventListener('pointerdown', e => {
     if (dedo !== -1) return;
-    dedo = e.pointerId; y0 = e.clientY; t0 = performance.now();
+    dedo = e.pointerId; y0 = e.clientY; rastro = [[performance.now(), e.clientY]];
     asa.setPointerCapture(dedo);
     dialogo.classList.add('arrastra');
   });
   asa.addEventListener('pointermove', e => {
     if (e.pointerId !== dedo) return;
     const d = e.clientY - y0;
+    rastro = [...rastro.slice(-5), [performance.now(), e.clientY]];
     dialogo.style.transform = `translateY(${d > 0 ? d : -Math.sqrt(-d) * 1.5}px)`;
   });
   const soltar = (e: PointerEvent) => {
     if (e.pointerId !== dedo) return;
     dedo = -1;
-    const d = e.clientY - y0, v = d / Math.max(1, performance.now() - t0);
+    const ahora = performance.now(), cerca = rastro.find(r => ahora - r[0] < 100);
+    const d = e.clientY - y0, v = cerca ? (e.clientY - cerca[1]) / Math.max(1, ahora - cerca[0]) : 0;
     dialogo.classList.remove('arrastra');
     dialogo.style.transform = '';
     if (e.type === 'pointerup' && (d > dialogo.offsetHeight * .35 || (d > 12 && v > .11))) dialogo.close();

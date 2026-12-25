@@ -90,7 +90,7 @@ El selector de zonas abre una búsqueda en Google Maps o carga el mapa externo b
 
 ## Experiencia visual y simulaciones
 
-La portada y el apartado Comprender el drenaje incluyen cuatro videos de Higgsfield recodificados para web, con sus fotogramas de portada en `frontend/public/media/`. Se presentan como recreaciones educativas, no como registro documental de hechos reales ni planos técnicos de la red municipal. Los videos secundarios se cargan al reproducirse; la portada respeta reducción de movimiento y ahorro de datos cuando el navegador los indica.
+La entrada muestra una maqueta que avanza al deslizar (`Entrada.astro`): el modelo y el agua base se hicieron en Blender y el acabado realista y el movimiento con Higgsfield. El video se guarda completo en memoria y se recorre cuadro por cuadro; con reducción de movimiento o ahorro de datos se cambia por dos imágenes y un botón. Son recreaciones educativas, no un registro de hechos reales ni un plano de la red municipal.
 
 El formulario permite elegir o arrastrar hasta cinco imágenes para una ficha PDF local. El borrador de texto no conserva las fotos. En modo conectado a Django mantiene la carga de una foto por reporte que acepta la API existente. La recepción centralizada requiere un backend desplegado y `PUBLIC_API_URL` configurada.
 
