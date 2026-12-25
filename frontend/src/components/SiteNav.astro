@@ -3,6 +3,7 @@ import '../styles/smb.css';
 import '../styles/pulido.css';
 import '../styles/experiencia.css';
 import '../styles/fluido.css';
+import '../styles/vitrina.css';
 interface Props { section: 'alcantarillado' | 'turismo' | 'naturaleza' }
 const { section } = Astro.props;
 const paginas = [
@@ -36,6 +37,7 @@ const partes = {
     </div>
   </nav>
   <div id="site-links">
+    <strong class="local-titulo">{paginas.find(p=>p.id===section)!.texto}</strong>
     <div class="menu-paginas">{paginas.map(p=><a href={p.href} aria-current={p.id===section?'page':undefined}>{p.texto}</a>)}<a href="/en/" lang="en">English</a></div>
     <nav class="seg secciones" aria-label="Secciones de esta página">
       {partes.map(([texto,id])=><a class="seg-item" href={'#'+id}>{texto}</a>)}

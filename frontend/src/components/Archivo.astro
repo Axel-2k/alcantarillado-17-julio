@@ -1,38 +1,22 @@
 <section id="historia">
-  <small>Evidencia documental · San Miguel de los Bancos</small>
-  <h2>Lo que ya está documentado.</h2>
-  <p>En 2008, la PUCE ya estudiaba el alcantarillado de Mindo. En la cabecera cantonal hay antecedentes recogidos en el plan de 2012. Cada sector tiene su propia historia y estas fechas no indican cuándo comenzó una falla concreta.</p>
-  <div class="archivo">
-    <div id="fotos">
-      <h3>Vía Los Bancos–San Bernabé</h3>
-      <p class="real-label">Fotografía documental · Fuente periodística</p>
-  <figure><a href="/san-bernabe.webp" data-photo data-photo-title="Vía Los Bancos–San Bernabé" data-photo-alt="Socavón en la vía a San Bernabé con un camión en el tramo hundido"><img src="/san-bernabe.webp" alt="Socavón en la vía a San Bernabé con un camión en el tramo hundido" loading="lazy"/></a><figcaption>Vía Los Bancos–San Bernabé · Octubre de 2026 · <a href="https://eldiario.ec/lamarea/alerta-en-pichincha-socavon-provoca-caida-de-un-camion-en-la-via-los-bancos-san-bernabe-02102026/">El Diario / redes sociales</a></figcaption></figure>
-      <p>El 2 de octubre de 2026, El Diario informó que el colapso de una alcantarilla dejó un socavón en la vía. Toca la foto para ampliarla.</p>
-    </div>
-    <div id="guia">
-      <small>Guía vecinal</small>
-      <h3>¿Qué viste en tu sector?</h3>
-      <p>Describe lo que observaste, aunque desconozcas la causa.</p>
-      <details name="guia" open><summary>Agua en la calzada</summary><p>Indica dónde se acumuló, cuánto tardó en bajar y si dificultó el paso.</p></details>
-      <details name="guia"><summary>Rejilla o alcantarilla tapada</summary><p>Indica si se veían hojas, tierra o residuos y por dónde corría el agua.</p></details>
-      <details name="guia"><summary>Tapa rota o hundida</summary><p>Señala si está en la vereda o en la vía. Añade una esquina o un punto de referencia.</p></details>
-      <a class="pill" href="#registrar">Preparar mi reporte</a>
-    </div>
+  <div class="cabecera">
+    <h2>Lo que ya está documentado.</h2>
+    <p>En 2008, la PUCE ya estudiaba el alcantarillado de Mindo. En la cabecera cantonal hay antecedentes recogidos en el plan de 2012. Estas fechas no indican cuándo comenzó una falla concreta.</p>
+  </div>
+  <figure id="fotos" class="noticia">
+    <a href="/san-bernabe.webp" data-photo data-photo-title="Vía Los Bancos–San Bernabé" data-photo-alt="Socavón en la vía a San Bernabé con un camión en el tramo hundido">
+      <img src="/san-bernabe.webp" alt="Socavón en la vía a San Bernabé con un camión en el tramo hundido" loading="lazy"/>
+      <span class="noticia-texto"><strong>Una alcantarilla colapsó. La vía también.</strong><span>El 2 de octubre de 2026, El Diario informó de un socavón en la vía Los Bancos–San Bernabé.</span></span>
+    </a>
+    <figcaption>Vía Los Bancos–San Bernabé · Octubre de 2026 · <a href="https://eldiario.ec/lamarea/alerta-en-pichincha-socavon-provoca-caida-de-un-camion-en-la-via-los-bancos-san-bernabe-02102026/">El Diario / redes sociales</a></figcaption>
+  </figure>
+  <div id="guia">
+    <h3>¿Qué viste en tu sector?</h3>
+    <ul>
+      <li><strong>Agua en la calzada</strong><span>Indica dónde se acumuló, cuánto tardó en bajar y si dificultó el paso.</span></li>
+      <li><strong>Rejilla tapada</strong><span>Indica si se veían hojas, tierra o residuos y por dónde corría el agua.</span></li>
+      <li><strong>Tapa rota o hundida</strong><span>Señala si está en la vereda o en la vía. Añade una esquina o un punto de referencia.</span></li>
+    </ul>
+    <a class="pill" href="#registrar">Preparar mi reporte</a>
   </div>
 </section>
-<style>
-#historia{margin:0 0 54px;border-bottom:1px solid #c3cfc3;padding-bottom:35px}
-p{color:#38564e;font-size:17px;max-width:800px}
-.archivo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr);gap:30px;margin-top:28px}
-h3{font-size:25px;letter-spacing:-.8px;font-weight:bold;margin:6px 0 14px;line-height:1.2}
-img{width:100%;border-radius:4px}
- .real-label{font-size:13px;font-weight:bold;color:#315f48;margin:0 0 12px}
-figcaption{font-size:14px;margin:10px 0 14px}
-figcaption a{text-decoration:underline;color:#095b85;font-weight:600}
-#guia{background:#064a3c;padding:clamp(20px,3vw,36px);border-radius:4px;color:white}
-#guia small{color:#ffdd58}
-#guia p{color:#ecfff5;font-size:16px;margin:8px 0}
-details{border-top:1px solid #87af9d;padding:12px 0;margin:0}
-.pill{background:#ffd32c;color:#073e33;margin-top:12px}
-@media(max-width:760px){.archivo{grid-template-columns:1fr}}
-</style>

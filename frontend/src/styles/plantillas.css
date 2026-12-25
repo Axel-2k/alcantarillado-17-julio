@@ -1,0 +1,59 @@
+/* Noche */
+html:not(#_#_#_#_)[data-plantilla=b]{--fondo:#000;--banda:#000;--tinta:#f5f5f7;--tinta-2:#a1a1a6;--linea:#333336;--acento:#f5cf48;--sobre-acento:#1d1d1f;--pieza:#161617;--pieza-2:#161617;--porcelain:#000;--control:#f5f5f7;--edge:#333336;--accent:#f5cf48;--fern:#f5cf48;--sun:#f5cf48;--quiet:#a1a1a6;--superficie:#161617;--panel:#2a2a2d;--activo:#f5f5f7;--sobre-activo:#1d1d1f;--texto-2:#a1a1a6;color-scheme:dark}
+html:not(#_#_#_#_)[data-plantilla=b] body main h2{font-size:clamp(44px,7.4vw,112px)!important;letter-spacing:-.045em!important;line-height:1!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .noticia{margin-inline:calc(50% - 50vw)!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .noticia>a{border-radius:0!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .noticia img{height:100vh!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .noticia-texto{max-width:1184px!important;margin:0 auto!important;text-align:center!important;justify-items:center!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .noticia-texto strong{font-size:clamp(40px,6.4vw,96px)!important;letter-spacing:-.042em!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .noticia figcaption{text-align:center!important}
+html:not(#_#_#_#_)[data-plantilla=b] body #guia ul{gap:0!important}
+html:not(#_#_#_#_)[data-plantilla=b] body #guia li{background:none!important;border-radius:0!important;border-left:1px solid var(--linea)!important;padding:6px 34px!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .rain-lab .escena,html:not(#_#_#_#_)[data-plantilla=b] body .comparador{border-radius:0!important;width:100vw!important;margin-left:calc(50% - 50vw)!important}
+html:not(#_#_#_#_)[data-plantilla=b] body #afectaciones .casos{grid-template-columns:1fr!important;gap:0!important}
+html:not(#_#_#_#_)[data-plantilla=b] body #afectaciones .casos article{background:none!important;border-radius:0!important;border-top:1px solid var(--linea)!important;padding:34px 0!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .canton-scenes{gap:4px!important;margin-inline:calc(50% - 50vw)!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .canton-scenes figure>a{border-radius:0!important}
+html:not(#_#_#_#_)[data-plantilla=b] body .canton-scenes figure img{height:640px!important}
+/* Mosaico */
+html:not(#_#_#_#_)[data-plantilla=c]{--fondo:#ececf0;--banda:#ececf0;--pieza:#f5f5f7;--pieza-2:#f5f5f7;--radio:32px}
+html:not(#_#_#_#_)[data-plantilla=c] body{background:#ececf0!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido{display:grid!important;grid-template-columns:repeat(12,1fr)!important;gap:18px!important;max-width:1328px!important;padding:18px 24px 24px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido>*{grid-column:1/-1!important;margin:0!important;padding:clamp(24px,3.4vw,48px)!important;border-radius:32px!important;background:#fff!important;box-shadow:none!important;clip-path:none!important;text-align:left!important;overflow:hidden!important}
+html:not(#_#_#_#_)[data-plantilla=c] body main h2{font-size:clamp(30px,3.3vw,46px)!important;text-align:left!important;letter-spacing:-.03em!important}
+html:not(#_#_#_#_)[data-plantilla=c] body :is(.cabecera,.territorio-head,.story-heading,.canton-intro),html:not(#_#_#_#_)[data-plantilla=c] body .rain-lab>div:first-child{max-width:none!important;margin:0 0 28px!important;text-align:left!important}
+html:not(#_#_#_#_)[data-plantilla=c] body :is(.cabecera,.territorio-head,.story-heading,.canton-intro) p,html:not(#_#_#_#_)[data-plantilla=c] body #afectaciones>p,html:not(#_#_#_#_)[data-plantilla=c] body .rain-lab>div>p,html:not(#_#_#_#_)[data-plantilla=c] body #titulo-reportes+p{margin:10px 0 0!important;text-align:left!important;font-size:18px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #historia{display:grid!important;grid-template-columns:1.5fr 1fr!important;gap:24px 32px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #historia .cabecera{grid-column:1/-1!important;margin:0!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .noticia img{height:520px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .noticia>a,html:not(#_#_#_#_)[data-plantilla=c] body #guia li,html:not(#_#_#_#_)[data-plantilla=c] body .comparador,html:not(#_#_#_#_)[data-plantilla=c] body .rain-lab .escena,html:not(#_#_#_#_)[data-plantilla=c] body .canton-scenes figure>a{border-radius:22px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #guia{margin:0!important;text-align:left!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #guia h3{font-size:24px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #guia ul{grid-template-columns:1fr!important;gap:10px!important;margin:16px 0!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #guia li{padding:18px 20px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .sector-list{justify-content:flex-start!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .sector-button{background:#f5f5f7!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .sector-button[aria-pressed=true]{background:#1d1d1f!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .map-main,html:not(#_#_#_#_)[data-plantilla=c] body #afectaciones .casos article{border-radius:22px!important;background:#f5f5f7!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #afectaciones .seg{margin:20px 0 0!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido>#zonas{padding:6px 18px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #zonas details{background:none!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido>#registrar{grid-column:span 6!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #registrar>*{max-width:none!important;margin-inline:0!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #registrar form{padding:0!important;background:none!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido>#reportes{grid-column:span 6!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #reportes>div:first-child{justify-content:start!important;justify-items:start!important;text-align:left!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #estado-panel{background:#f5f5f7!important;border-radius:22px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido>.oscura{background:#000!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido>.rain-lab{display:grid!important;grid-template-columns:1fr 2fr!important;gap:24px 40px!important;align-items:center!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .rain-lab .atlas{grid-column:1/-1!important;margin:0!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .rain-lab .demo{grid-column:auto!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido>.canton-preview{grid-column:span 8!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .canton-scenes{gap:12px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .canton-scenes figure img{height:340px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body .canton-scenes figure>a span{font-size:19px!important;padding:20px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido>#fuentes{grid-column:span 4!important}
+@media(max-width:900px){html:not(#_#_#_#_)[data-plantilla=c] body #contenido{gap:12px!important;padding:12px!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #contenido>*{grid-column:1/-1!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #historia,html:not(#_#_#_#_)[data-plantilla=c] body #contenido>.rain-lab{display:block!important}
+html:not(#_#_#_#_)[data-plantilla=c] body #guia{margin-top:24px!important}}

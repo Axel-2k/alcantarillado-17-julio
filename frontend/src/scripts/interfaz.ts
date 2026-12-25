@@ -53,10 +53,10 @@ function segmentado(grupo: HTMLElement) {
   const activa = () => opciones.find(o => o.getAttribute('aria-pressed') === 'true' || o.getAttribute('aria-current') === 'true');
   const mover = () => {
     const o = activa();
-    if (!o || !grupo.offsetWidth) { capa.style.clipPath = 'inset(0 100% 0 0 round 12px)'; return; }
+    if (!o || !grupo.offsetWidth) { capa.style.clipPath = 'inset(0 100% 0 0 round 980px)'; return; }
     const w = capa.offsetWidth, h = capa.offsetHeight;
     const x = o.offsetLeft - capa.offsetLeft, y = o.offsetTop - capa.offsetTop;
-    capa.style.clipPath = `inset(${y}px ${w - x - o.offsetWidth}px ${h - y - o.offsetHeight}px ${x}px round 10px)`;
+    capa.style.clipPath = `inset(${y}px ${w - x - o.offsetWidth}px ${h - y - o.offsetHeight}px ${x}px round 980px)`;
   };
   mover();
   grupo.classList.add('seg-listo');
