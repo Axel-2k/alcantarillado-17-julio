@@ -1,0 +1,179 @@
+---
+// Lugares, calles y ríos: © colaboradores de OpenStreetMap (ODbL). Datos bajados el 25 de diciembre de 2026.
+const PARQUE = [-0.05277, -78.77475];
+const grupos = {
+  cascadas: 'Cascadas', aves: 'Aves y miradores', aire: 'Naturaleza y aventura', comer: 'Comida y cacao', util: 'Servicios',
+};
+type Grupo = keyof typeof grupos;
+const lugares: [Grupo, string, string, number, number][] = [
+  ['cascadas','La Tarabita','Un carrito colgado de un cable cruza el cañón hacia el santuario de cascadas.',-0.07628,-78.76444],
+  ['cascadas','Cascada Nambillo','Una de las caídas del santuario, al otro lado de la tarabita.',-0.08253,-78.76466],
+  ['cascadas','Cascada Guagua','Pequeña y cercana al resto del recorrido.',-0.08263,-78.76452],
+  ['cascadas','Cascada Ondinas','Parte del sendero de cascadas del santuario.',-0.08329,-78.76457],
+  ['cascadas','Cascada Guarumos','Está sobre el mismo sendero, junto a Ondinas.',-0.08347,-78.76455],
+  ['cascadas','Cascada Colibríes','A pocos pasos de Guarumos, siguiendo el agua.',-0.08387,-78.76453],
+  ['cascadas','Cascada Madre','Hacia el final del sendero del santuario.',-0.08558,-78.76383],
+  ['cascadas','Cascada Maderos','La más alejada de este recorrido.',-0.08666,-78.76357],
+  ['cascadas','Cascada Corazón','Al norte del pueblo, lejos del santuario.',-0.03969,-78.78555],
+  ['aves','Punto Ornitológico Mindo','Espacio para observar aves cerca del pueblo.',-0.05239,-78.78144],
+  ['aves','Mirador Mindo','Vista desde la parte alta, en la entrada al valle.',-0.04181,-78.75977],
+  ['aves','Mirador de Aves','Punto de observación en la vía hacia la tarabita.',-0.06647,-78.77179],
+  ['aves','Gallito de la peña','Sitio donde se reúne esta ave. Se visita al amanecer y con guía.',-0.08309,-78.76651],
+  ['aves','Reserva Las Tangaras','Reserva natural junto al río Nambillo.',-0.08657,-78.76725],
+  ['aire','Mariposas de Mindo','Mariposario en la vía hacia el bosque protector.',-0.06838,-78.76171],
+  ['aire','Mariposario Nathaly','Mariposario dentro del pueblo.',-0.0542,-78.77556],
+  ['aire','Jardín de Orquídeas','Jardín de las Cabañas Armonía.',-0.05494,-78.77642],
+  ['aire','Mindo Lago','Laguna y hospedaje al norte del centro.',-0.04832,-78.77403],
+  ['aire','Canopy Adventure','Vuelo en cables sobre el bosque.',-0.06621,-78.77319],
+  ['aire','Laberinto de bambú','Juego al aire libre en la Hostería La Roulotte.',-0.06381,-78.76578],
+  ['comer','El Quetzal de Mindo','Restaurante y recorrido del chocolate.',-0.05102,-78.77413],
+  ['comer','Yumbos Chocolate','Chocolate artesanal en el centro.',-0.05326,-78.7754],
+  ['comer','El Tigrillo','Restaurante en la zona central.',-0.05252,-78.77552],
+  ['comer','Sisakuna Lodge','Restaurante y hospedaje.',-0.05493,-78.77302],
+  ['comer','Resto Café Gastropub','Café y cocina de gastropub.',-0.05382,-78.77393],
+  ['comer','Guarumo Mindo Bar & Food','Pizzas y cocina casual.',-0.05374,-78.77408],
+  ['comer','A lo Original','Cocina a la parrilla.',-0.05448,-78.77287],
+  ['comer','Serenity Lounge Bar','Bar y restaurante.',-0.05362,-78.77474],
+  ['util','Parque central','El corazón del pueblo.',PARQUE[0],PARQUE[1]],
+  ['util','Buses Flor del Valle','Parada de la cooperativa de transporte.',-0.05376,-78.7727],
+  ['util','Subcentro de Salud','Atención médica pública.',-0.05371,-78.77595],
+  ['util','Policía','Puesto policial del pueblo.',-0.05159,-78.77671],
+  ['util','Farmacia Mindo','Frente al parque central.',-0.05219,-78.77489],
+];
+const lejos = (la: number, lo: number) => {
+  const r = Math.PI / 180, a = (la - PARQUE[0]) * r, b = (lo - PARQUE[1]) * r;
+  const m = Math.round(6371000 * Math.hypot(a, b * Math.cos(la * r)) / 50) * 50;
+  return m < 50 ? 'En el parque central' : 'A ' + (m < 1000 ? m + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km') + ' del parque, en línea recta';
+};
+const puntos = lugares.map(([g, n, d, la, lo], i) => ({ i, g, n, d, la, lo, m: lejos(la, lo) }));
+---
+<div class="mapa-mindo" id="mapa-mindo">
+  <div class="mapa-cabeza"><h3>Mindo en el mapa</h3><p>Toca un lugar para saber qué es, a qué distancia queda y cómo llegar.</p></div>
+  <div class="seg" role="group" aria-label="Filtrar lugares del mapa">
+    <button class="seg-item" type="button" aria-pressed="true" data-grupo="">Todo</button>
+    {Object.entries(grupos).map(([k, t]) => <button class="seg-item" type="button" aria-pressed="false" data-grupo={k}>{t}</button>)}
+  </div>
+  <div class="mapa-cuerpo">
+    <div class="mapa-marco">
+      <div class="mapa-lienzo" id="mindo-lienzo" role="region" aria-label="Mapa interactivo de Mindo"><p class="mapa-carga">Cargando mapa…</p></div>
+      <button type="button" class="smb-tool mapa-vista" id="mindo-satelite" aria-pressed="false">Ver satélite</button>
+      <p class="mapa-dedos">Usa dos dedos para mover el mapa</p>
+    </div>
+    <div class="mapa-panel">
+      <div class="mapa-ficha" id="mindo-ficha" aria-live="polite"><h4></h4><p class="ficha-texto"></p><p class="ficha-lejos"></p><a class="button primary" target="_blank" rel="noopener">Cómo llegar</a></div>
+      <ul class="mapa-lista" aria-label="Lugares de Mindo">{puntos.map(p => <li data-grupo={p.g}><button type="button" data-lugar={p.i} aria-pressed="false">{p.n}</button></li>)}</ul>
+    </div>
+  </div>
+  <p class="fuentes-linea">Lugares, calles, senderos y ríos: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, diciembre de 2026. Algunos sitios pueden haber cambiado; confirma antes de ir.</p>
+  <script type="application/json" id="mindo-puntos" set:html={JSON.stringify(puntos).replace(/</g, '\\u003c')} />
+</div>
+<script>
+  type Punto = { i: number; g: string; n: string; d: string; la: number; lo: number; m: string };
+  const raiz = document.querySelector<HTMLElement>('#mapa-mindo')!;
+  const lienzo = document.querySelector<HTMLElement>('#mindo-lienzo')!;
+  const puntos: Punto[] = JSON.parse(document.querySelector('#mindo-puntos')!.textContent!);
+  const ficha = document.querySelector<HTMLElement>('#mindo-ficha')!;
+  const botones = Array.from(raiz.querySelectorAll<HTMLButtonElement>('[data-lugar]'));
+  const filtros = Array.from(raiz.querySelectorAll<HTMLButtonElement>('.seg [data-grupo]'));
+  const satelite = document.querySelector<HTMLButtonElement>('#mindo-satelite')!;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const ICONO: Record<string, string> = {
+    cascadas: '<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/>',
+    aves: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>',
+    aire: '<path d="M12 21v-7M12 3 5 14h14L12 3Z"/>',
+    comer: '<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3m0-7v18"/>',
+    util: '<path d="M12 5v14M5 12h14"/>',
+  };
+  let mapa: any, L: any, marcas: any[] = [], grupo = '', elegido = -1;
+
+  const llegar = (p: Punto) => 'https://www.google.com/maps/dir/?api=1&destination=' + p.la + ',' + p.lo;
+  function escribir(p: Punto) {
+    ficha.querySelector('h4')!.textContent = p.n;
+    ficha.querySelector('.ficha-texto')!.textContent = p.d;
+    ficha.querySelector('.ficha-lejos')!.textContent = p.m;
+    ficha.querySelector('a')!.href = llegar(p);
+  }
+  function elegir(i: number, mover = true) {
+    elegido = i;
+    escribir(puntos[i]);
+    botones.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    marcas.forEach((m, k) => { m.getElement()?.classList.toggle('elegida', k === i); m.setZIndexOffset(k === i ? 1000 : 0); });
+    if (mapa && mover) mapa.setView([puntos[i].la, puntos[i].lo], Math.max(puntos[i].g === 'cascadas' ? 17.5 : 16, mapa.getZoom()), { animate: !quieto.matches });
+  }
+  function encuadrar() {
+    const v = puntos.filter(p => !grupo || p.g === grupo);
+    mapa?.fitBounds(v.map(p => [p.la, p.lo]), { padding: [48, 48], maxZoom: 16, animate: !quieto.matches });
+  }
+  function filtrar(g: string) {
+    grupo = g;
+    filtros.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.grupo === g)));
+    botones.forEach((b, i) => { b.parentElement!.hidden = Boolean(g) && puntos[i].g !== g; });
+    marcas.forEach((m, i) => { if (!g || puntos[i].g === g) m.addTo(mapa); else m.remove(); });
+    const primero = puntos.findIndex(p => !g || p.g === g);
+    if (elegido < 0 || (g && puntos[elegido].g !== g)) elegir(primero, false);
+    else elegir(elegido, false);
+    encuadrar();
+    raiz.querySelector('.mapa-lista')!.scrollTop = 0;
+  }
+  filtros.forEach(b => b.addEventListener('click', () => filtrar(b.dataset.grupo!)));
+  botones.forEach((b, i) => b.addEventListener('click', () => {
+    elegir(i);
+    // En el celular la lista queda debajo: vuelve a mostrar el mapa.
+    if (matchMedia('(max-width: 820px)').matches) lienzo.scrollIntoView({ block: 'center', behavior: quieto.matches ? 'auto' : 'smooth' });
+  }));
+  elegir(0, false);
+
+  async function abrir() {
+    try {
+      const [mod, , datos] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css'), fetch('/mapa/mindo.json').then(r => { if (!r.ok) throw new Error(); return r.json(); })]);
+      L = (mod as any).default || mod;
+      lienzo.replaceChildren();
+      const tactil = matchMedia('(pointer: coarse)').matches;
+      mapa = L.map(lienzo, { zoomControl: false, minZoom: 13, maxZoom: 18, maxBounds: [[-0.105, -78.83], [-0.005, -78.715]], maxBoundsViscosity: .9, scrollWheelZoom: false, dragging: !tactil, zoomSnap: .5, preferCanvas: true, attributionControl: true });
+      mapa.attributionControl.setPrefix(false);
+      L.control.zoom({ position: 'topright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
+      const ARC = 'https://services.arcgisonline.com/ArcGIS/rest/services/';
+      const relieve = L.tileLayer(ARC + 'Elevation/World_Hillshade_Dark/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, maxNativeZoom: 15, opacity: .55, attribution: '© OpenStreetMap · Relieve: Esri' }).addTo(mapa);
+      const foto = L.tileLayer(ARC + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, maxNativeZoom: 17, attribution: '© OpenStreetMap · Imágenes: Esri, Maxar' });
+      const zonas = L.layerGroup(), trazos = L.layerGroup();
+      const fondo: Record<string, string> = { a: '#1c4a58', u: '#1b1c1f', v: '#1d3526' };
+      for (const [t, g] of datos.zonas) L.polygon(g, { stroke: false, fillColor: fondo[t], fillOpacity: .95, interactive: false }).addTo(zonas);
+      for (const [r, g] of datos.agua) L.polyline(g, { color: '#3f9db8', weight: r ? 2.6 : 1.2, opacity: r ? .95 : .6, interactive: false }).addTo(trazos);
+      const VIA = [{ color: '#d9d9de', weight: 3.4 }, { color: '#b4b4bb', weight: 2.6 }, { color: '#85858d', weight: 2 }, { color: '#5d5d65', weight: 1.4 }, { color: '#a38f58', weight: 1.4, dashArray: '2 5' }];
+      for (const [t, g] of [...datos.vias].sort((a: any, b: any) => b[0] - a[0])) L.polyline(g, { ...VIA[t], interactive: false }).addTo(trazos);
+      for (const g of datos.cables) L.polyline(g, { color: '#f5cf48', weight: 2, dashArray: '7 5', interactive: false }).addTo(trazos);
+      zonas.addTo(mapa); trazos.addTo(mapa);
+      for (const [n, la, lo, c] of [['Río Mindo', -0.0455, -78.7868, 'rio'], ['Río Nambillo', -0.0806, -78.7565, 'rio'], ['Río Saguambi', -0.05556, -78.76849, 'rio'], ['Mindo', -0.0474, -78.7795, 'pueblo'], ['San Tadeo', -0.02908, -78.7526, 'pueblo']] as [string, number, number, string][])
+        L.marker([la, lo], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'rotulo ' + c, html: n, iconSize: [110, 18] }) }).addTo(mapa);
+      marcas = puntos.map((p, i) => {
+        const m = L.marker([p.la, p.lo], { title: p.n, alt: p.n, icon: L.divIcon({ className: 'marca', iconSize: [34, 34], html: `<span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONO[p.g]}</svg></span>` }) });
+        m.on('click', () => elegir(i, false));
+        m.bindTooltip(p.n, { direction: 'top', offset: [0, -16], className: 'nombre' });
+        return m.addTo(mapa);
+      });
+      // De lejos son puntos; de cerca muestran su dibujo, para que el centro no sea un montón de íconos encimados.
+      const nivel = () => lienzo.classList.toggle('lejos', mapa.getZoom() < 15.5);
+      mapa.on('zoomend', nivel);
+      // La rueda del mouse mueve la página hasta que se toca el mapa.
+      mapa.on('click focus', () => mapa.scrollWheelZoom.enable());
+      lienzo.addEventListener('mouseleave', () => mapa.scrollWheelZoom.disable());
+      satelite.onclick = () => {
+        const ver = satelite.getAttribute('aria-pressed') !== 'true';
+        satelite.setAttribute('aria-pressed', String(ver));
+        satelite.textContent = ver ? 'Ver dibujo' : 'Ver satélite';
+        if (ver) { relieve.remove(); zonas.remove(); foto.addTo(mapa); } else { foto.remove(); relieve.addTo(mapa); zonas.addTo(mapa); }
+        lienzo.classList.toggle('con-foto', ver);
+      };
+      mapa.fitBounds(puntos.map(p => [p.la, p.lo]), { padding: [40, 40], animate: false });
+      nivel();
+      elegir(elegido, false);
+      if (grupo) filtrar(grupo);
+      new ResizeObserver(() => mapa.invalidateSize()).observe(lienzo);
+    } catch {
+      mapa = undefined;
+      lienzo.innerHTML = '<p class="mapa-carga">El mapa no se pudo cargar. Usa la lista y el botón «Cómo llegar».</p>';
+    }
+  }
+  const cerca = new IntersectionObserver(([e]) => { if (e.isIntersecting) { cerca.disconnect(); void abrir(); } }, { rootMargin: '400px' });
+  cerca.observe(lienzo);
+</script>
