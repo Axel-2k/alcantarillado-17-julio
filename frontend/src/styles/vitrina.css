@@ -82,10 +82,10 @@ html:not(#_#_) body .local-titulo{display:none!important}
 }
 
 /* Entrada */
-html:not(#_#_) body .entrada{margin-top:-100px!important;background:#000!important}
-html:not(#_#_) body .entrada h1{color:#1d1d1f!important;font-family:var(--letra)!important;font-size:clamp(44px,7.2vw,112px)!important;font-weight:700!important;letter-spacing:-.045em!important}
-html:not(#_#_) body .entrada h1 span{color:#1d1d1f!important}
-html:not(#_#_) body .entrada-titulo{inset:128px 0 auto!important}
+html:not(#_#_) body .entrada{margin-top:0!important;background:#000!important}
+html:not(#_#_) body .entrada h2{color:#1d1d1f!important;font-family:var(--letra)!important;font-size:clamp(44px,7.2vw,112px)!important;font-weight:700!important;letter-spacing:-.045em!important}
+html:not(#_#_) body .entrada h2 span{color:#1d1d1f!important}
+html:not(#_#_) body .entrada-titulo{inset:96px 0 auto!important}
 html:not(#_#_) body .entrada-escena::after{height:44%!important;background:linear-gradient(#0000,#000000b8 72%,#000000d9)!important}
 html:not(#_#_) body .entrada-lead p{color:#f5f5f7!important;font-size:clamp(18px,1.55vw,21px)!important;font-weight:500!important;line-height:1.4!important;letter-spacing:-.012em!important}
 html:not(#_#_) body .entrada-pie{max-width:1232px!important;padding:0 24px!important}
@@ -94,8 +94,8 @@ html:not(#_#_) body .entrada-acciones .principal{background:#fff!important;color
 html:not(#_#_) body .entrada-pasos li{color:#f5f5f7!important;font-size:clamp(18px,1.6vw,22px)!important;font-weight:500!important;letter-spacing:-.012em!important}
 html:not(#_#_) body .entrada-pasos strong{color:#fff!important;font-size:clamp(48px,7vw,104px)!important;font-weight:700!important;letter-spacing:-.045em!important}
 html:not(#_#_) body .entrada-nota{color:#86868b!important;padding:18px max(24px,calc(50vw - 592px))!important;font-size:13px!important;letter-spacing:0!important}
-@media(max-width:820px){html:not(#_#_) body .entrada{margin-top:-56px!important}html:not(#_#_) body .entrada-titulo{inset:84px 0 auto!important}html:not(#_#_) body .entrada-escena::after{height:52%!important;background:linear-gradient(#0000,#000000e0 60%,#000 86%)!important}}
-@media(max-height:560px) and (orientation:landscape){html:not(#_#_) body .entrada h1{font-size:38px!important}html:not(#_#_) body .entrada-titulo{inset:70px 0 auto!important}html:not(#_#_) body .entrada-pasos strong{font-size:40px!important}}
+@media(max-width:820px){html:not(#_#_) body .entrada-titulo{inset:84px 0 auto!important}html:not(#_#_) body .entrada-escena::after{height:52%!important;background:linear-gradient(#0000,#000000e0 60%,#000 86%)!important}}
+@media(max-height:560px) and (orientation:landscape){html:not(#_#_) body .entrada h2{font-size:38px!important}html:not(#_#_) body .entrada-titulo{inset:70px 0 auto!important}html:not(#_#_) body .entrada-pasos strong{font-size:40px!important}}
 
 /* Planeta */
 html:not(#_#_) body :is(#_,.satellite-journey){max-width:1232px!important;margin:0 auto!important;padding:clamp(80px,10vw,150px) 24px clamp(64px,8vw,110px)!important}
@@ -444,3 +444,27 @@ html:not(#_#_) body div:has(>#sat-place){border-radius:0!important;background:no
 @media(max-width:760px){html:not(#_#_) body .mindo-facts{gap:20px 6px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}html:not(#_#_) body .mindo-facts strong{font-size:clamp(30px,10.4vw,44px)!important}html:not(#_#_) body .mindo-facts span{font-size:14px!important}}
 html:not(#_#_) body .satellite-journey .sat-hud,html:not(#_#_) body .satellite-journey div:has(>.sat-hud){border-radius:0!important}
 html:not(#_#_) body .satellite-journey .sat-hud :is(#_,strong,span){background:none!important}
+
+/* Portada: el planeta ocupa la primera pantalla */
+html:not(#_#_) body :is(#_,.satellite-journey){position:relative!important;max-width:none!important;margin:-100px 0 0!important;padding:0 0 clamp(64px,8vw,110px)!important}
+html:not(#_#_) body .satellite-journey :is(#_,.sat-header){position:absolute!important;z-index:3!important;inset:122px 0 auto!important;max-width:none!important;margin:0!important;padding:0 24px!important;pointer-events:none!important;transition:opacity .5s ease}
+html:not(#_#_) body .satellite-journey h1{margin:0!important;color:#f5f5f7!important;font-family:var(--letra)!important;font-size:clamp(46px,7.4vw,116px)!important;font-weight:700!important;letter-spacing:-.045em!important;line-height:1!important;text-align:center!important}
+html:not(#_#_) body .satellite-journey .sat-header>p{margin:14px auto 0!important;color:#f5f5f7!important;font-size:clamp(19px,1.9vw,27px)!important;font-weight:500!important;letter-spacing:-.018em!important;text-shadow:0 0 22px #000!important}
+html:not(#_#_) body .satellite-journey:has(.sat-map-visible,.sat-zoom-earth) .sat-header{opacity:0} body .satellite-journey:is(.guided,:has(.sat-map-visible,.sat-zoom-earth)) .sat-header{opacity:0}
+html:not(#_#_) body .satellite-journey:not(.guided) :is(#_,.sat-stage){height:100vh!important;height:100svh!important;min-height:560px!important;border-radius:0!important}
+html:not(#_#_) body .satellite-journey .sat-earth img{position:absolute!important;left:50%!important;top:33%!important;width:auto!important;height:82%!important;max-width:none!important;margin-left:-41svh!important}
+html:not(#_#_) body .satellite-journey .sat-stage::after{content:""!important;position:absolute!important;inset:auto 0 0!important;height:34%!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(#0000,#000000d0)!important}
+html:not(#_#_) body :is(#_,.satellite-journey) .sat-hud{left:max(24px,calc(50vw - 592px))!important;bottom:34px!important}
+html:not(#_#_) body :is(#_,.satellite-journey) .sat-controls{right:max(24px,calc(50vw - 592px))!important;bottom:34px!important}
+html:not(#_#_) body .satellite-journey :is(.journey-bar,.sat-caption){max-width:1184px!important;margin-inline:auto!important}
+html:not(#_#_) body .satellite-journey.guided .sat-earth img{height:112%!important;top:-6%!important;margin-left:-34.7svh!important}
+@media(max-width:1232px){html:not(#_#_) body .satellite-journey :is(.journey-bar,.sat-caption){margin-inline:24px!important}}
+@media(max-width:820px){html:not(#_#_) body :is(#_,.satellite-journey){margin-top:-56px!important}html:not(#_#_) body .satellite-journey :is(#_,.sat-header){inset:92px 0 auto!important}}
+@media(max-width:700px){
+  html:not(#_#_) body .satellite-journey h1 span{display:block!important}
+  html:not(#_#_) body .satellite-journey .sat-earth img{top:34%!important;width:118vw!important;height:118vw!important;margin-left:-59vw!important}
+  html:not(#_#_) body .satellite-journey.guided .sat-earth img{top:0!important;margin-left:-59vw!important}
+  html:not(#_#_) body :is(#_,.satellite-journey) .sat-hud{left:20px!important;right:20px!important;top:auto!important;bottom:92px!important;max-width:none!important;align-items:center!important;text-align:center!important}
+  html:not(#_#_) body :is(#_,.satellite-journey) .sat-controls{left:0!important;right:0!important;bottom:26px!important}
+}
+@media(max-height:560px) and (orientation:landscape){html:not(#_#_) body .satellite-journey h1{font-size:38px!important}html:not(#_#_) body .satellite-journey:not(.guided) :is(#_,.sat-stage){min-height:0!important}html:not(#_#_) body .satellite-journey :is(#_,.sat-header){inset:104px 0 auto!important}}
