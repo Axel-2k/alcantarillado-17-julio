@@ -118,9 +118,9 @@ html body .canton-brand img,html body footer img{border-radius:0!important;backg
 /* Celular acostado */
 @media(max-height:560px) and (orientation:landscape){
   .entrada-escena,.entrada.quieta{min-height:0}
-  .entrada-titulo{inset:104px 0 auto}
-  .entrada-escena[data-paso='0'] :is(img,video){transform:none}
-  .entrada-escena :is(img,video){height:100%;object-position:50% 20%}
+  .entrada-titulo{inset:92px 0 auto}
+  .entrada-escena :is(img,video){height:100%;object-position:50% 0}
+  .entrada-escena[data-paso='0'] :is(img,video){transform:translateY(88px)}
   html body :is(#_,.entrada) h1{font-size:38px}
   .entrada-pie{bottom:18px}
   html body .entrada-lead p{font-size:15px;line-height:1.4}
