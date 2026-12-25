@@ -57,14 +57,3 @@
     antes = performance.now(); pedir();
   }));
 </script>
-<style>
-.demo{width:100%;margin:0}
-.escena{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:#c3c7c6}
-.escena :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;object-fit:cover;border-radius:0}
-.escena img[data-ver]{opacity:0;transition:opacity .9s cubic-bezier(.77,0,.175,1)}
-.demo[data-nivel='1'] img[data-ver='1'],.demo[data-nivel='2'] img[data-ver]{opacity:1}
-figcaption{display:grid;justify-items:center;gap:10px;margin-top:18px;text-align:center}
-figcaption p{margin:6px 0 0;font-weight:650}
-figcaption small a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:640px){.escena{aspect-ratio:4/3}}
-</style>

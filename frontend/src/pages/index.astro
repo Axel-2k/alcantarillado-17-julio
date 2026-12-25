@@ -17,7 +17,7 @@ import '../styles/civic-experience.css';
 const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api' : '')).replace(/\/+$/, '');
 ---
 
-<html lang="es">
+<html lang="es" data-dark>
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -49,11 +49,11 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <section id="zonas">
         <details><summary>Sectores y calles del cantón</summary>
         <p>Elige un sector o un cruce. Si el lugar no aparece, selecciona «Otro punto del cantón» e indica una referencia.</p>
-        <a class="bg-white" href="https://www.google.com/maps/search/?api=1&amp;query=Canton+San+Miguel+de+los+Bancos+Pichincha+Ecuador" target="_blank" rel="noopener">Ver cantón en Google Maps →</a>
+        <a class="bg-white" href="https://www.google.com/maps/search/?api=1&amp;query=Canton+San+Miguel+de+los+Bancos+Pichincha+Ecuador" target="_blank" rel="noopener">Ver cantón en Google Maps <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a>
         {sectores.map(s=><a href="#registrar" data-place={s}>{s}</a>)}</details>
       </section>
       <section id="registrar" class="mb-10 scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-api={API} aria-labelledby="titulo-registro">
-        <p class="eyebrow">Participación vecinal</p>
+        
         <h2 id="titulo-registro" class="text-2xl font-bold">Registrar un reporte</h2>
         <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'Inicia sesión con tu cuenta del proyecto para enviar el reporte. Si aún no tienes una, pídela a la persona que administra la página.' : 'Puedes preparar tu ficha, conservarla con sus fotografías en este dispositivo y exportarla como PDF. El envío a un servidor compartido aún no está habilitado.'}</p>
         <form id="inicio-sesion" class="mt-5" hidden={!API}>
@@ -135,14 +135,14 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       </section>
       <MediaSimulacion/>
       <section class="rain-lab" aria-labelledby="rain-title">
-        <div><p class="eyebrow">Simulación interactiva</p><h2 id="rain-title">El mismo barrio. Otra lluvia.</h2><p>Este es el barrio de la avenida 17 de Julio. Cambia la intensidad y mira qué pasa cuando llega más agua de la que puede salir.</p></div>
+        <div><h2 id="rain-title">El mismo barrio. Otra lluvia.</h2><p>Cambia la intensidad y mira qué pasa cuando llega más agua de la que puede salir.</p></div>
         <Lluvia/>
         <Modelo/>
       </section>
       <CantonPreview/>
       <section id="fuentes" class="civic-sources" aria-labelledby="sources-title">
-        <div><p class="eyebrow">Referencias</p><h2 id="sources-title">Fuentes documentales.</h2><p>Consulta los documentos y mapas que respaldan los antecedentes de este proyecto. Los estudios históricos no son diagnósticos actuales de toda la red.</p></div>
-        <ul><li><a href="https://repositorio.puce.edu.ec/items/59818f84-40fa-4d4d-a5b4-a5bb4f3e975b" target="_blank" rel="noopener">PUCE · Estudio de alcantarillado de Mindo <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></li><li><a href="https://gadmsmb.gob.ec/images/Ley_Transparencia/LEY%20DE%20TRANSPARENCIA/2015/PDyOT__2015_2025.pdf" target="_blank" rel="noopener">GAD San Miguel de los Bancos · PDOT 2015–2025 <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></li><li><a href="https://www.radiopichincha.com/prefectura-de-pichincha-atiende-emergencias-viales-por-las-lluvias/" target="_blank" rel="noopener">Radio Pichincha · Antecedentes viales <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></li><li><a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/" target="_blank" rel="noopener">NASA · Blue Marble (2002) <span><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></li></ul>
+        <div><h2 id="sources-title">Fuentes.</h2><p>Consulta los documentos y mapas que respaldan los antecedentes de este proyecto. Los estudios históricos no son diagnósticos actuales de toda la red.</p></div>
+        <ul><li><a href="https://repositorio.puce.edu.ec/items/59818f84-40fa-4d4d-a5b4-a5bb4f3e975b" target="_blank" rel="noopener">PUCE · Estudio de alcantarillado de Mindo <span><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a></li><li><a href="https://gadmsmb.gob.ec/images/Ley_Transparencia/LEY%20DE%20TRANSPARENCIA/2015/PDyOT__2015_2025.pdf" target="_blank" rel="noopener">GAD San Miguel de los Bancos · PDOT 2015–2025 <span><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a></li><li><a href="https://www.radiopichincha.com/prefectura-de-pichincha-atiende-emergencias-viales-por-las-lluvias/" target="_blank" rel="noopener">Radio Pichincha · Antecedentes viales <span><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a></li><li><a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/" target="_blank" rel="noopener">NASA · Blue Marble (2002) <span><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a></li></ul>
       </section>
     </main>
 

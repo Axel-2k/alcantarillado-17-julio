@@ -7,8 +7,7 @@ const casos = [
 ];
 ---
 <section id="afectaciones">
- <small>San Miguel de los Bancos · Archivo cantonal</small>
- <h2>Alcantarillado y drenaje por sector</h2>
+ <h2>Sector por sector.</h2>
  <p>Cada ficha indica la fecha y la fuente. Los estudios y las noticias describen lo que ocurría en ese momento. Consulta el sector que te interesa.</p>
  <div class="seg" role="group" aria-label="Filtrar casos por sector">
  {['Todos','Cabecera cantonal','Mindo','San Bernabé','San Pedro'].map((nombre,i)=><button type="button" class="seg-item" aria-pressed={i===0}>{nombre}</button>)}
@@ -17,7 +16,7 @@ const casos = [
  {casos.map(c=><article data-sector={c.zona}>
   <div><b>{c.zona}</b><span>{c.fecha}</span></div>
   <h3>{c.titulo}</h3><p>{c.texto}</p>
-  <a href={c.url} target="_blank" rel="noopener">Leer en {c.fuente} →</a>
+  <a href={c.url} target="_blank" rel="noopener">Leer en {c.fuente} <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a>
  </article>)}
  </div>
 </section>
