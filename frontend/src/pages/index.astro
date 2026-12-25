@@ -14,11 +14,10 @@ import Visor from '../components/Visor.astro';
 import sectores from '../sectores.json';
 import '../styles/global.css';
 import '../styles/civic-experience.css';
-import '../styles/plantillas.css';
 const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api' : '')).replace(/\/+$/, '');
 ---
 
-<html lang="es">
+<html lang="es" data-dark>
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -28,7 +27,6 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         location.replace(destino.href);
       }
     </script>
-    <script is:inline>{const p=new URLSearchParams(location.search).get("plantilla");if(p)document.documentElement.dataset.plantilla=p}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Documenta problemas de alcantarillado y drenaje en el cantón San Miguel de los Bancos. Prepara una ficha con ubicación, fecha y fotografía." />
     <link rel="icon" href="/escudo-smb.webp" type="image/webp" />

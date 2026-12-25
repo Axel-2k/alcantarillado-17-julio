@@ -162,7 +162,7 @@ input,select,textarea{border-radius:4px;border-color:#b4c4b9}
 .evidence-box{border:1px dashed #769184;background:#f2f6ef;padding:22px;border-radius:5px;transition:background .2s,border-color .2s}
 .evidence-box.dragging{background:#fff3bc;border-color:#ad8700}
 .upload-heading{display:flex;gap:14px;align-items:center;cursor:pointer}
-.upload-icon{background:#174a39;color:#fff;font-size:30px;line-height:1;width:40px;height:40px;display:grid;place-items:center;border-radius:3px;flex:0 0 40px}
+.upload-icon{background:#2a2a2d;color:#fff;font-size:30px;line-height:1;width:40px;height:40px;display:grid;place-items:center;border-radius:3px;flex:0 0 40px}
 .upload-heading strong{display:block;font-weight:700;font-size:18px}
 .upload-heading span span{display:block;font-size:14px;color:#4e6158;font-weight:400}
 .evidence-box input{border:none;margin:16px 0 8px;padding:0;background:transparent}

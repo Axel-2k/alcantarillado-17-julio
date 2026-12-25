@@ -1,16 +1,11 @@
 /* Lenguaje visual de todas las páginas: una sola letra, blanco, gris y negro, un acento y piezas grandes.
    Va después de las hojas antiguas y tiene prioridad sobre ellas. */
-:root{
+:root,html[data-dark]{
   --letra:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter Variable',system-ui,sans-serif;
-  --fondo:#fff;--banda:#f5f5f7;--tinta:#1d1d1f;--tinta-2:#6e6e73;--linea:#d2d2d7;--acento:#00713d;--sobre-acento:#fff;--pieza:#f5f5f7;--pieza-2:#fff;
-  --porcelain:#fff;--control:#1d1d1f;--edge:#d2d2d7;--accent:#00713d;--fern:#00713d;--sun:#00713d;--quiet:#6e6e73;
-  --superficie:#fff;--panel:#e8e8ed;--activo:#1d1d1f;--sobre-activo:#fff;--texto-2:#6e6e73;--radio:28px;--sombra:none;
-  --r-control:12px;--r-tarjeta:28px;--noche:#000;
-}
-html[data-dark]{
-  --fondo:#000;--banda:#101012;--tinta:#f5f5f7;--tinta-2:#a1a1a6;--linea:#424245;--acento:#30d158;--sobre-acento:#000;--pieza:#1c1c1e;--pieza-2:#1c1c1e;
-  --porcelain:#000;--control:#f5f5f7;--edge:#424245;--accent:#30d158;--fern:#30d158;--sun:#30d158;--quiet:#a1a1a6;
-  --superficie:#1c1c1e;--panel:#2c2c2e;--activo:#f5f5f7;--sobre-activo:#1d1d1f;--texto-2:#a1a1a6;
+  --fondo:#000;--banda:#000;--tinta:#f5f5f7;--tinta-2:#a1a1a6;--linea:#333336;--acento:#f5cf48;--sobre-acento:#1d1d1f;--pieza:#161617;--pieza-2:#161617;
+  --porcelain:#000;--control:#f5f5f7;--edge:#333336;--accent:#f5cf48;--fern:#f5cf48;--sun:#f5cf48;--quiet:#a1a1a6;
+  --superficie:#161617;--panel:#2a2a2d;--activo:#f5f5f7;--sobre-activo:#1d1d1f;--texto-2:#a1a1a6;--radio:28px;--sombra:none;
+  --r-control:12px;--r-tarjeta:28px;--noche:#000;color-scheme:dark;
 }
 
 /* Base */
@@ -292,7 +287,7 @@ html:not(#_#_) body .mindo-section{margin-top:clamp(80px,10vw,150px)!important;b
 html:not(#_#_) body .mindo-section .tour-section{padding-bottom:clamp(80px,10vw,150px)!important}
 html:not(#_#_) body .mindo-section :is(h2,h3){color:#f5f5f7!important}
 html:not(#_#_) body .mindo-section :is(p,figcaption,figcaption a,figcaption b,figcaption span,.mindo-facts span,.mindo-facts a){color:#a1a1a6!important}
-html:not(#_#_) body .mindo-section :is(.button,.underlink){min-height:44px!important;padding:0!important;background:none!important;color:#30d158!important;border:0!important;box-shadow:none!important}
+html:not(#_#_) body .mindo-section :is(.button,.underlink){min-height:44px!important;padding:0!important;background:none!important;color:var(--acento)!important;border:0!important;box-shadow:none!important}
 html:not(#_#_) body .mindo-facts{border:0!important;margin-top:clamp(48px,6vw,80px)!important;text-align:center!important}
 html:not(#_#_) body .mindo-facts>div{border:0!important;padding:0!important}
 html:not(#_#_) body .mindo-facts strong{color:#f5f5f7!important;font-size:clamp(56px,8vw,112px)!important;font-weight:700!important;line-height:1!important;letter-spacing:-.045em!important}
@@ -311,7 +306,7 @@ html:not(#_#_) body .food-section .food-barra select{min-height:44px!important;b
 html:not(#_#_) body .food-section .food-picture figcaption,html:not(#_#_) body .food-section .food-picture figcaption a{font-size:12px!important}
 html:not(#_#_) body .history-section{background:none!important;color:var(--tinta)!important}
 html:not(#_#_) body .history-inner{align-items:center!important}
-html:not(#_#_) body .history-section h2{text-align:left!important}
+html:not(#_#_) body main .history-section h2{text-align:left!important}
 html:not(#_#_) body .history-section :is(dt){color:var(--tinta)!important;font-size:17px!important;font-weight:650!important}
 html:not(#_#_) body .history-section :is(dd){color:var(--tinta-2)!important;font-size:17px!important}
 html:not(#_#_) body .history-section .timeline>div{border-color:var(--linea)!important}
@@ -418,3 +413,34 @@ html:not(#_#_) body main.atlas>#food h3{margin:28px 0 10px!important}
 html:not(#_#_) body main.atlas>#visit>p,html:not(#_#_) body main.atlas>#food>p{text-align:center!important}
 html:not(#_#_) body :is(#_,.gallery-section) .gallery-bottom{align-items:center!important}
 @media(max-width:820px){html:not(#_#_) body :is(#_,.tour-hero) .hero-links{flex-direction:row!important;flex-wrap:wrap!important}html:not(#_#_) body .food-section .food-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}html:not(#_#_) body .food-section .food-actions :is(a,button){width:100%!important}}
+
+/* ---------- Noche: titulares enormes y fotos de borde a borde ---------- */
+html:not(#_#_) body main:is(main,.x) h2:where(:not(dialog *)){font-size:clamp(44px,7.4vw,112px)!important;letter-spacing:-.045em!important;line-height:1!important}
+html:not(#_#_) body .noticia{margin-inline:calc(50% - 50vw)!important}
+html:not(#_#_) body .noticia>a{border-radius:0!important}
+html:not(#_#_) body .noticia img{height:100vh!important}
+html:not(#_#_) body .noticia-texto{max-width:1184px!important;margin:0 auto!important;text-align:center!important;justify-items:center!important}
+html:not(#_#_) body .noticia-texto strong{font-size:clamp(40px,6.4vw,96px)!important;letter-spacing:-.042em!important}
+html:not(#_#_) body .noticia figcaption{text-align:center!important}
+html:not(#_#_) body #guia ul{gap:0!important}
+html:not(#_#_) body #guia li{background:none!important;border-radius:0!important;border-left:1px solid var(--linea)!important;padding:6px 34px!important}
+html:not(#_#_) body .rain-lab .escena,html:not(#_#_) body .comparador{border-radius:0!important;width:100vw!important;margin-left:calc(50% - 50vw)!important}
+html:not(#_#_) body #afectaciones .casos{grid-template-columns:1fr!important;gap:0!important}
+html:not(#_#_) body #afectaciones .casos article{background:none!important;border-radius:0!important;border-top:1px solid var(--linea)!important;padding:34px 0!important}
+html:not(#_#_) body .canton-scenes{gap:4px!important;margin-inline:calc(50% - 50vw)!important}
+html:not(#_#_) body .canton-scenes figure>a{border-radius:0!important}
+html:not(#_#_) body .canton-scenes figure img{height:640px!important}
+html:not(#_#_) body .tour-section h2,html:not(#_#_) body main .section-intro h2{font-size:clamp(44px,7.4vw,112px)!important}
+html:not(#_#_) body main .history-section h2{font-size:clamp(40px,5.4vw,80px)!important}
+html:not(#_#_) body main>.atlas-grid:is(#ramas,#agua) h2{font-size:clamp(40px,5vw,76px)!important}
+html:not(#_#_) body main.atlas>section>h2{font-size:clamp(40px,6vw,88px)!important}
+html:not(#_#_) body #registrar h2,html:not(#_#_) body #reportes h2{font-size:clamp(40px,6vw,88px)!important}
+html:not(#_#_) body .food-section .food-row,html:not(#_#_) body .experience-list article,html:not(#_#_) body .destination-nav>a{background:var(--pieza)!important}
+html:not(#_#_) body .food-photo-link{background:#2a2a2d!important}
+@media(max-width:760px){html:not(#_#_) body .canton-scenes{margin-inline:-24px!important;gap:4px!important}html:not(#_#_) body .canton-scenes figure img{height:400px!important}html:not(#_#_) body .canton-scenes figcaption{margin:8px 24px 18px!important}html:not(#_#_) body #guia li{border-left:0!important;border-top:1px solid var(--linea)!important;padding:20px 0!important}html:not(#_#_) body .noticia img{height:82vh!important}}
+html:not(#_#_) body #territorio :is(#_,.map-note){background:none!important}
+@media(max-width:760px){html:not(#_#_) body main .species-data,html:not(#_#_) body main .wildlife-numbers{gap:8px!important}}
+html:not(#_#_) body div:has(>#sat-place){border-radius:0!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;text-shadow:0 1px 14px #000!important}
+@media(max-width:760px){html:not(#_#_) body .mindo-facts{gap:20px 6px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}html:not(#_#_) body .mindo-facts strong{font-size:clamp(30px,10.4vw,44px)!important}html:not(#_#_) body .mindo-facts span{font-size:14px!important}}
+html:not(#_#_) body .satellite-journey .sat-hud,html:not(#_#_) body .satellite-journey div:has(>.sat-hud){border-radius:0!important}
+html:not(#_#_) body .satellite-journey .sat-hud :is(#_,strong,span){background:none!important}

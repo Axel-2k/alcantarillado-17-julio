@@ -13,7 +13,7 @@ body main :is(h2,h3) em{font-weight:500}
 body main>.atlas#modelo{padding-inline:0}
 body :is(output,.local-code,#total){font-variant-numeric:tabular-nums}
 body :is(a,button,summary,select,label){-webkit-tap-highlight-color:transparent}
-body ::selection{background:#f5cf48;color:#102d23}
+body ::selection{background:#f5cf48;color:#000000}
 
 /* Respuesta al tocar: rápida al presionar, suave al soltar */
 body :is(button,.pill,.button,.canton-cta,.underlink,.hero-plain,.smb-tool,.draft-button,.sector-button,.gallery-arrow,#destinos a){
@@ -132,7 +132,7 @@ body .rain-lab .demo figcaption button{min-height:44px}
 @media print{body .site-navigation{position:static}}
 
 /* Modo oscuro: mapa legible y sector elegido visible */
-html[data-dark] body :is(.sector-list,.map-main){background:#163a2e!important;border-color:var(--edge)}
+html[data-dark] body :is(.sector-list,.map-main){background:#161617!important;border-color:var(--edge)}
 html[data-dark] body .map-main :is(.map-top,.map-info,.map-tools){background:transparent!important}
 html[data-dark] body .map-main .map-label{color:var(--quiet)!important}
 html[data-dark] body .map-main .map-cover{background:#204a3b!important}

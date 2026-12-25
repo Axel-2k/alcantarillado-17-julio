@@ -174,32 +174,10 @@ function secciones() {
   marcar();
 }
 
-/* ---------- Claro y oscuro ---------- */
-function tema() {
-  const boton = document.querySelector<HTMLButtonElement>('#theme');
-  const so = matchMedia('(prefers-color-scheme: dark)');
-  let guardado = 'auto';
-  try { guardado = localStorage.smbTheme || 'auto'; } catch {}
-  const oscuro = () => guardado === 'dark' || (guardado === 'auto' && so.matches);
-  const aplicar = () => {
-    document.documentElement.toggleAttribute('data-dark', oscuro());
-    boton?.setAttribute('aria-label', oscuro() ? 'Usar modo claro' : 'Usar modo oscuro');
-  };
-  aplicar();
-  so.onchange = aplicar;
-  if (boton) boton.onclick = () => {
-    guardado = oscuro() ? 'light' : 'dark';
-    try { localStorage.smbTheme = guardado; } catch {}
-    if (document.startViewTransition && !sinMovimiento()) document.startViewTransition(aplicar);
-    else aplicar();
-  };
-}
-
 /* ---------- Deslizadores: el tramo recorrido se pinta ---------- */
 export const pintarRango = (r: HTMLInputElement) =>
   r.style.setProperty('--v', String((Number(r.value) - Number(r.min || 0)) / (Number(r.max || 100) - Number(r.min || 0))));
 
-tema();
 secciones();
 document.querySelectorAll<HTMLElement>('.seg').forEach(segmentado);
 document.querySelectorAll<HTMLDialogElement>('dialog').forEach(hoja);
