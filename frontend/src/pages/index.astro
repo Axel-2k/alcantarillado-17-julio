@@ -1,4 +1,5 @@
 ---
+import Entrada from '../components/Entrada.astro';
 import Modelo from '../components/Modelo.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SatelliteJourney from '../components/SatelliteJourney.astro';
@@ -38,28 +39,12 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
     <header>
       <SiteNav section="alcantarillado"/>
-      <div class="civic-hero solo-texto"><div>
-        <p class="civic-overline">San Miguel de los Bancos · Pichincha</p>
-        <h1>Alcantarillado<br/><span>en Alerta.</span></h1>
-        <p class="civic-lead"><strong>El agua necesita un camino.</strong><br/>Una iniciativa ciudadana para documentar y comprender los problemas de drenaje de San Miguel de los Bancos.</p>
-        <div class="civic-actions"><a class="pill" href="#registrar">Crear un reporte</a><a href="#fotos" class="secondary-action">Consultar evidencias <span aria-hidden="true"><svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a href="#recorrido-satelital">Explorar el territorio <svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
-        <p class="civic-disclaimer">Iniciativa ciudadana independiente · No es un servicio municipal.</p>
-      </div></div>
+      <Entrada/>
       <SatelliteJourney/>
     </header>
     <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
-      <section class="rain-feature" aria-labelledby="rain-feature-title">
-        <div class="rain-feature-copy"><p class="eyebrow">El problema</p><h2 id="rain-feature-title">Cuando el agua no encuentra salida.</h2><p>Las lluvias pueden afectar calles, viviendas y comercios. Una inspección del lugar permite determinar qué está impidiendo el drenaje.</p><a class="secondary-action" href="#simulaciones">Comprender el sistema de drenaje <svg class="line-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
-        <figure class="hero-film">
-          <video id="hero-video" controls muted loop playsinline preload="none" poster="/media/portada.webp" width="960" height="540" aria-label="Simulación ilustrativa de una calle durante la lluvia">
-            <source src="/media/portada.mp4" type="video/mp4"/>
-            <a href="/media/portada.mp4">Ver simulación de lluvia</a>
-          </video>
-          <figcaption>Recreación visual generada con IA · No constituye evidencia de un incidente real</figcaption>
-        </figure>
-      </section>
       <Archivo/>
-      <Modelo/><PanelTerritorio/>
+      <PanelTerritorio/>
       <Sectores/>
       <section id="zonas">
         <details><summary>Sectores y calles del cantón</summary>
@@ -152,6 +137,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <section class="rain-lab" aria-labelledby="rain-title">
         <div><p class="eyebrow">Simulación interactiva</p><h2 id="rain-title">Observa la lluvia.</h2><p>Prueba distintas intensidades y observa una representación simplificada del agua acumulada en una calle con pendiente. No muestra resultados de mediciones reales.</p></div>
         <Lluvia/>
+        <Modelo/>
       </section>
       <CantonPreview/>
       <section id="fuentes" class="civic-sources" aria-labelledby="sources-title">
@@ -396,20 +382,6 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     if (!files?.length) return;
     setFiles(Array.from(files));
   });
-  const video = document.querySelector<HTMLVideoElement>('#hero-video');
-  if (video) {
-    video.addEventListener('play', () => document.querySelectorAll<HTMLVideoElement>('.story video').forEach(v => v.pause()));
-    if ('IntersectionObserver' in window) {
-      let autoPlayed=false;
-      const motion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const saveData=(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-      const observer = new IntersectionObserver(entries => {
-        if (!entries[0].isIntersecting && !video.paused) video.pause();
-        else if(entries[0].intersectionRatio>=.5 && !autoPlayed && !motion && !saveData){autoPlayed=true;void video.play().catch(()=>{});}
-      }, {threshold:[0.1,0.5]});
-      observer.observe(video);
-    }
-  }
   imprimir.onclick = () => {
     if (!form.reportValidity()) return;
     const valor = (name:string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0].text;
