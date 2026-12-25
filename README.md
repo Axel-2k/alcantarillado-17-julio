@@ -4,7 +4,7 @@ Proyecto de grado · Axcelle Velásquez · Tercero BTI · U. E. Fiscomisional Be
 
 Página web para que los vecinos del cantón San Miguel de los Bancos registren los puntos donde el agua de lluvia se acumula en la calle. Los reportes ayudan a ubicar los sectores que requieren revisión.
 
-**Estado:** publicado en https://alcantarillado-en-alerta-smb.vercel.app, con consulta pública de reportes y formulario para vecinos con cuenta. La página se conecta a la API de Django publicada en https://alcantarillado-django-api.vercel.app/api/.
+**Estado:** publicado en https://alcantarillado-en-alerta-smb.vercel.app, con consulta pública de reportes y formulario abierto: basta con nombre y apellido. La página se conecta a la API de Django publicada en https://alcantarillado-django-api.vercel.app/api/.
 
 
 ## Backend (Django REST Framework)
@@ -23,7 +23,7 @@ python manage.py runserver
 
 - API: http://localhost:8000/api/reportes/ y http://localhost:8000/api/calles/
 - Panel: http://localhost:8000/admin/ (aquí se administran las calles y los reportes).
-- Crea un usuario vecino en el panel: déjalo activo, sin marcar `Es staff` ni `Es superusuario`. Para desarrollo no se incluyen cuentas ni contraseñas en el repositorio.
+- Los vecinos no necesitan cuenta. Las cuentas son solo para quien revisa los reportes.
 - Pide el token en `/api/token/` con el usuario y contraseña propios, y envía `Authorization: Bearer <access>` en las solicitudes que requieren sesión. El token de renovación se usa en `/api/token/refresh/`. No publiques ninguno.
 - En desarrollo, si no defines una clave en `.env`, los tokens se invalidan al reiniciar el servidor. En producción configura una clave persistente y aleatoria de al menos 32 caracteres, `DJANGO_DEBUG=0` y los hosts permitidos antes de publicar.
 
@@ -31,7 +31,7 @@ python manage.py runserver
 | --- | --- | --- |
 | `/api/calles/` | GET | Lista las calles del barrio |
 | `/api/reportes/` | GET | Lista los reportes, del más reciente al más antiguo |
-| `/api/reportes/` | POST | Crea un reporte en estado pendiente: `calle_id`, `tipo`, `gravedad`, `descripcion`. Requiere sesión. |
+| `/api/reportes/` | POST | Crea un reporte en estado pendiente: `nombre`, `apellido`, `calle_id`, `tipo`, `gravedad`, `descripcion`. No requiere sesión. |
 | `/api/reportes/<id>/` | PATCH | Cambia exclusivamente `estado`. Requiere personal autorizado con permiso de edición. |
 | `/api/reportes/<id>/` | DELETE | Elimina un reporte. Requiere personal autorizado con permiso de eliminación. |
 | `/api/token/` | POST | Devuelve los tokens `access` y `refresh`. |
@@ -57,23 +57,23 @@ Abrir http://localhost:4321 (con la API encendida).
 
 - **Web, Ficha 1:** Astro muestra el estado de carga antes de consultar Django desde el navegador. Si el servidor falla, ofrece reintentar. Si la lista está vacía, lo indica. En desarrollo, por defecto consulta `http://localhost:8000/api`; para cambiarla, establece `PUBLIC_API_URL` antes de compilar y configura en Django el origen permitido del sitio.
 - **Programación, Ficha 2:** una señal de Django registra un aviso de consola cuando se confirma un reporte nuevo. No aparece al editar ni al cargar los datos de demostración. Solo registra el identificador del reporte.
-- Arranca Django con `python manage.py runserver` y Astro con `npm run dev`. Para ver el aviso, crea un reporte desde el panel de administración o desde la API con la sesión de vecino. Ejecuta las pruebas con `python manage.py test reportes`.
+- Arranca Django con `python manage.py runserver` y Astro con `npm run dev`. Para ver el aviso, crea un reporte desde el panel de administración o desde el formulario de la página. Ejecuta las pruebas con `python manage.py test reportes`.
 
 ## Registrar reportes desde la página
 
 1. Enciende Django y Astro como se indica arriba. Para empezar con una base vacía, ejecuta las migraciones y carga los datos de ejemplo **solo para la demostración**.
-2. Crea una cuenta de vecino no administradora desde el panel de Django (Usuarios → Agregar). No marques «Es staff» ni «Es superusuario».
-3. En la página, pulsa **Registrar un reporte** e inicia sesión. Elige una calle, describe lo que observaste y envía. El reporte aparece como **Pendiente** en la lista.
+2. En la página, pulsa **Reportar**, escribe nombre y apellido, elige una calle, describe lo que observaste y envía. El reporte aparece como **Pendiente** en la lista, sin el nombre ni el texto.
+3. En el panel, abre el reporte y cambia el estado a **Revisado**: desde ese momento la página muestra también la descripción. El nombre, el apellido y la foto nunca se publican.
 4. Para el caso del barrio, explica que ocurrió tras la lluvia. No clasifiques algo como alcantarilla tapada si no lo observaste.
 
-La lectura sigue siendo pública. Solo una cuenta autorizada puede cambiar el estado de un reporte. El token de la página vive en memoria y se borra al recargar o cerrar sesión. Si Django corre en otra dirección, configura `PUBLIC_API_URL` en Astro antes de iniciar, y autoriza el origen de Astro en Django. Si no configuras la API al compilar, la versión publicada muestra una vista previa sin guardado.
+La lectura sigue siendo pública. Solo una cuenta autorizada puede cambiar el estado de un reporte. Si Django corre en otra dirección, configura `PUBLIC_API_URL` en Astro antes de iniciar, y autoriza el origen de Astro en Django. Si no configuras la API al compilar, la versión publicada muestra una vista previa sin guardado.
 
 ## Publicar y conectar la API
 
 - **Astro:** usa `frontend` como directorio raíz (Node 24). Configura `PUBLIC_API_URL=https://tu-api.example.org/api` antes de compilar. Sin esa variable la web publicada no intentará conectarse al localhost del visitante ni aceptará contraseñas.
 - **Django:** configura `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CORS_ORIGINS` (el origen HTTPS exacto de la web) y `DATABASE_URL` de PostgreSQL. Configura `DJANGO_TRUST_PROXY=1` únicamente si el proveedor sobrescribe la cabecera HTTPS. No guardes valores reales en Git.
 - Con el entorno de producción configurado, ejecuta `python manage.py migrate` y `python manage.py collectstatic --noinput`. En un host WSGI, inicia con `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT` desde `backend`.
-- Registra las calles confirmadas y crea las cuentas en el panel. No cargues los datos de ejemplo en producción. Los reportes son públicos: pide descripciones sin datos personales y retira las que los contengan.
+- Registra las calles confirmadas en el panel. El envío está limitado a 40 reportes por hora y por conexión, y una casilla invisible descarta programas automáticos. No cargues los datos de ejemplo en producción. Los reportes son públicos: pide descripciones sin datos personales y retira las que los contengan.
 
 ## Fichas vecinales y fotografías
 

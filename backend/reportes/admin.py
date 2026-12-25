@@ -11,7 +11,7 @@ from .models import Calle, Reporte
 
 @admin.register(Reporte)
 class ReporteAdmin(admin.ModelAdmin):
-    search_fields = ["calle__nombre", "descripcion"]
+    search_fields = ["nombre", "apellido", "calle__nombre", "descripcion"]
     date_hierarchy = "creado"
     list_select_related = ["calle"]
     list_per_page = 30
@@ -37,14 +37,14 @@ class ReporteAdmin(admin.ModelAdmin):
         return response
 
     def filas(self, queryset):
-        yield ("Código", "Registro UTC", "Sector", "Incidente", "Gravedad", "Estado")
+        yield ("Código", "Registro UTC", "Vecino", "Sector", "Incidente", "Gravedad", "Estado")
         for r in queryset.select_related("calle").iterator():
-            yield (r.pk, r.creado.isoformat(), r.calle.nombre, r.get_tipo_display(),
+            yield (r.pk, r.creado.isoformat(), f"{r.nombre} {r.apellido}".strip(), r.calle.nombre, r.get_tipo_display(),
                    r.get_gravedad_display(), r.get_estado_display())
 
     @admin.action(description="Informe para imprimir o guardar en PDF", permissions=["view"])
     def imprimir(self, request, queryset):
-        rows = format_html_join("", "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>", self.filas(queryset))
+        rows = format_html_join("", "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>", self.filas(queryset))
         response = HttpResponse(format_html(
             '<html lang="es"><title>Informe SMB</title><style>body{{font:14px sans-serif;color:#102d23}}td{{padding:8px;border-bottom:1px solid #ccc}}tr:first-child{{font-weight:bold}}</style><h1>SMB · Informe privado</h1><p>Use Imprimir para guardar en PDF.</p><table>{}</table></html>', rows))
         response["Cache-Control"] = "private, no-store"
@@ -68,6 +68,10 @@ class ReporteAdmin(admin.ModelAdmin):
 
     readonly_fields = ["foto"]
 
+    @admin.display(description="Vecino", ordering="apellido")
+    def vecino(self, obj):
+        return f"{obj.nombre} {obj.apellido}".strip() or "Sin nombre"
+
     def foto(self, obj):
         from base64 import b64encode
         from django.utils.html import format_html
@@ -78,7 +82,7 @@ class ReporteAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         return super().get_queryset(request).defer("evidencia")
 
-    list_display = ["tipo", "calle", "gravedad", "estado", "creado"]
+    list_display = ["tipo", "vecino", "calle", "gravedad", "estado", "creado"]
     list_filter = ["estado", "tipo", "gravedad", "calle"]
     list_editable = ["estado"]
 
