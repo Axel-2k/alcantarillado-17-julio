@@ -2,6 +2,7 @@
 import Clima from '../components/Clima.astro';
 import Pie from '../components/Pie.astro';
 import Visor from '../components/Visor.astro';
+import MapaMindo from '../components/MapaMindo.astro';
 import SiteNav from '../components/SiteNav.astro';
 import TourPhoto from '../components/TourPhoto.astro';
 import { fotografias as f, fuentes, restaurantes, maps } from '../turismo-data';
@@ -269,6 +270,7 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
   <section class="mindo-section" id="mindo">
     <div class="tour-section mindo-inner"><div class="section-intro"><div><h2>El bosque,<br/>sin prisa.</h2></div><p>Visita la parroquia rural del cantón y adéntrate en su bosque protector. Los senderos, el avistamiento de aves y las experiencias de cacao hacen que cada viaje sea diferente.</p></div>
     <div class="mindo-grid"><article class="mindo-feature"><TourPhoto foto={f.cascada}/><h3>Agua en movimiento</h3><p>El entorno de Mindo-Nambillo ofrece recorridos entre ríos y cascadas. Prioriza rutas señalizadas y guías locales.</p><a class="underlink" href={maps('Santuario de Cascadas Mindo Nambillo Ecuador')} target="_blank" rel="noopener">Buscar cascadas <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></article><div class="mindo-stories"><article><TourPhoto foto={f.plaza}/><h3>Pasea por el pueblo</h3><p>Descubre cafeterías, restaurantes y los pequeños comercios de la localidad.</p><a class="underlink" href={maps('Parque Central Mindo Ecuador')} target="_blank" rel="noopener">Ver el centro <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></article><article><TourPhoto foto={f.panorama}/><h3>Un paisaje para mirar despacio</h3><p>El bosque nublado es hogar de una extraordinaria diversidad de aves, mariposas y plantas.</p></article></div></div>
+    <MapaMindo/>
     <div class="mindo-facts"><div><strong>500</strong><span>variedades de aves*</span></div><div><strong>170+</strong><span>especies de orquídeas*</span></div><div><strong>90</strong><span>tipos de mariposas*</span></div><p>*Cifras aproximadas recogidas por la <a href={fuentes.provincia} target="_blank" rel="noopener">guía de turismo de Pichincha</a> para el ecosistema de Mindo.</p></div>
     </div>
   </section>
