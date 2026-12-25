@@ -1,14 +1,14 @@
-<figure class="demo" data-nivel="0" aria-label="Maqueta ilustrativa de una calle con distintas intensidades de lluvia">
+<figure class="demo" data-nivel="0" aria-label="Maqueta ilustrativa del barrio con distintas intensidades de lluvia">
   <div class="escena">
-    <img src="/media/lluvia-0.webp" width="1600" height="900" loading="lazy" alt="Maqueta de una calle seca en pendiente, con una rejilla en la parte baja"/>
+    <img src="/media/lluvia-0.webp" width="1600" height="900" loading="lazy" alt="Maqueta del barrio de la avenida 17 de Julio con las calles secas"/>
     <img src="/media/lluvia-1.webp" width="1600" height="900" loading="lazy" alt="" data-ver="1"/>
     <img src="/media/lluvia-2.webp" width="1600" height="900" loading="lazy" alt="" data-ver="2"/>
     <canvas aria-hidden="true"></canvas>
   </div>
   <figcaption>
     <div class="seg" role="group" aria-label="Intensidad de la lluvia"><button type="button" class="seg-item" aria-pressed="true">Sin lluvia</button><button type="button" class="seg-item" aria-pressed="false">Llovizna</button><button type="button" class="seg-item" aria-pressed="false">Lluvia fuerte</button></div>
-    <p role="status">La calle está seca y la rejilla queda a la vista.</p>
-    <small>Maqueta ilustrativa generada con IA. No muestra una calle real ni mediciones.</small>
+    <p role="status">Las calles están secas.</p>
+    <small>Calles © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> y relieve de SRTM. Las casas son inventadas y el acabado es de IA. No muestra zonas inundadas reales.</small>
   </figcaption>
 </figure>
 <script>
@@ -18,7 +18,7 @@
   const c = lienzo.getContext('2d')!;
   const texto = demo.querySelector<HTMLElement>('figcaption p')!;
   const botones = demo.querySelectorAll<HTMLButtonElement>('.seg-item');
-  const TEXTOS = ['La calle está seca y la rejilla queda a la vista.', 'El agua empieza a bajar hacia la rejilla.', 'Llega más agua de la que puede salir y la calle se cubre.'];
+  const TEXTOS = ['Las calles están secas.', 'El agua empieza a correr junto a los bordillos.', 'Llega más agua de la que puede salir y las calles se cubren.'];
   type Gota = { x: number; y: number; z: number };
   let gotas: Gota[] = [], nivel = 0, fuerza = 0, cuadro = 0, antes = 0, visible = false;
   const medir = () => {
