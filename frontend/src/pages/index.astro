@@ -138,6 +138,10 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         <Mascota quien="reji" class="mascota-lluvia" alt="Reji, una alcantarilla de cemento con botas amarillas y una hoja en la cabeza, saluda con la mano"><p id="dice-reji" aria-live="polite"><strong>Soy Reji.</strong> Aprovecha los días secos: barre las hojas antes de que lleguen a mí.</p></Mascota>
         <Modelo/>
       </section>
+      <section class="corto" id="corto" aria-labelledby="corto-titulo">
+        <div><h2 id="corto-titulo">Mira. Avisa.<br/>Cuida.</h2><p>Reji, Rocko y Tuco te cuentan en 27 segundos por qué una rejilla limpia cuida a todo el barrio.</p><a class="button primary" href="#registrar">Reportar una rejilla</a><p class="corto-nota">Video hecho con IA. Tiene sonido de lluvia y subtítulos.</p></div>
+        <video src="/media/corto-mascotas.mp4" poster="/media/corto-mascotas.webp" width="720" height="1280" controls playsinline preload="none" aria-label="Corto de las mascotas sobre las rejillas tapadas"></video>
+      </section>
       <CantonPreview/>
       <section id="fuentes" class="civic-sources" aria-labelledby="sources-title">
         <div><h2 id="sources-title">Fuentes.</h2><p>Consulta los documentos y mapas que respaldan los antecedentes de este proyecto. Los estudios históricos no son diagnósticos actuales de toda la red.</p></div>
