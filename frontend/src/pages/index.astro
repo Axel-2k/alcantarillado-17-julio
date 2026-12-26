@@ -624,6 +624,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         abrir.textContent = 'Crear otro reporte';
         mensaje.textContent = gracias;
         document.querySelector('#dice-tuco')!.textContent = `¡Gracias, ${nombre}! Con tu aviso ayudas a todo el barrio.`;
+        document.querySelector('.mascota-registro')?.dispatchEvent(new CustomEvent('gesto', { detail: { gesto: 'tuco-gracias', una: true } }));
         document.querySelector('#registrar')!.scrollIntoView({ block: 'start' });
       }
       buscar.value = '';
