@@ -1,0 +1,29 @@
+---
+interface Props { quien: 'tuco' | 'reji' | 'rocko'; alt: string; class?: string }
+const { quien, alt, class: clase } = Astro.props;
+---
+<figure class:list={['mascota', clase]}>
+  <button type="button" class="mascota-caja" aria-label={'Pausar la animación de ' + quien[0].toUpperCase() + quien.slice(1)} aria-pressed="false" disabled>
+    <img src={`/mascotas/${quien}.webp`} width="640" height="640" loading="lazy" alt={alt}/>
+    <video data-src={`/mascotas/${quien}.mp4`} width="480" height="480" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  </button>
+  <figcaption><slot/></figcaption>
+</figure>
+<script>
+  import { sinMovimiento } from '../scripts/interfaz';
+  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  // Se mueve solo mientras se ve, descansa entre repeticiones y se detiene al tocarla.
+  if (!ahorro) document.querySelectorAll<HTMLElement>('.mascota').forEach(m => {
+    const v = m.querySelector('video')!, b = m.querySelector('button')!;
+    let visible = false, pausa = false, espera = 0;
+    const seguir = () => {
+      clearTimeout(espera);
+      if (!visible || pausa || sinMovimiento()) { v.pause(); return; }
+      if (!v.src) v.src = v.dataset.src!;
+      void v.play().then(() => { m.classList.add('viva'); b.disabled = false; }).catch(() => {});
+    };
+    v.addEventListener('ended', () => { espera = window.setTimeout(seguir, 1800); });
+    b.addEventListener('click', () => { pausa = !pausa; b.setAttribute('aria-pressed', String(pausa)); seguir(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; seguir(); }, { threshold: .35 }).observe(m);
+  });
+</script>

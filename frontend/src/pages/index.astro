@@ -6,6 +6,7 @@ import SatelliteJourney from '../components/SatelliteJourney.astro';
 import CantonPreview from '../components/CantonPreview.astro';
 import Sectores from '../components/Sectores.astro';
 import Lluvia from '../components/Lluvia.astro';
+import Mascota from '../components/Mascota.astro';
 import Archivo from '../components/Archivo.astro';
 import PanelTerritorio from '../components/PanelTerritorio.astro';
 import MediaSimulacion from '../components/MediaSimulacion.astro';
@@ -54,6 +55,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       </section>
       <section id="registrar" class="mb-10 scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-api={API} aria-labelledby="titulo-registro">
         
+        <Mascota quien="tuco" class="mascota-registro" alt="Tuco, una ranita con poncho amarillo y botas, sostiene las hojas que sacó de una rejilla"><p id="dice-tuco"><strong>Soy Tuco.</strong> ¿Viste una rejilla tapada? Cuéntame dónde.</p></Mascota>
         <h2 id="titulo-registro" class="text-2xl font-bold">Registrar un reporte</h2>
         <p class="mt-3 rounded-xl bg-amber-50 p-4">{API ? 'No necesitas cuenta ni contraseña. Escribe tu nombre, elige el lugar y cuéntanos qué viste.' : 'Puedes preparar tu ficha, conservarla con sus fotografías en este dispositivo y exportarla como PDF. El envío a un servidor compartido aún no está habilitado.'}</p>
         {API&&<button id="abrir-reporte" type="button" class="pill" aria-expanded="false" aria-controls="nuevo-reporte">Crear un reporte</button>}
@@ -133,6 +135,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <section class="rain-lab" aria-labelledby="rain-title">
         <div><h2 id="rain-title">El mismo barrio. Otra lluvia.</h2><p>Cambia la intensidad y mira qué pasa cuando llega más agua de la que puede salir.</p></div>
         <Lluvia/>
+        <Mascota quien="reji" class="mascota-lluvia" alt="Reji, una alcantarilla de cemento con botas amarillas y una hoja en la cabeza, saluda con la mano"><p id="dice-reji" aria-live="polite"><strong>Soy Reji.</strong> Aprovecha los días secos: barre las hojas antes de que lleguen a mí.</p></Mascota>
         <Modelo/>
       </section>
       <CantonPreview/>
@@ -620,6 +623,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
         desplegar(false);
         abrir.textContent = 'Crear otro reporte';
         mensaje.textContent = gracias;
+        document.querySelector('#dice-tuco')!.textContent = `¡Gracias, ${nombre}! Con tu aviso ayudas a todo el barrio.`;
         document.querySelector('#registrar')!.scrollIntoView({ block: 'start' });
       }
       buscar.value = '';

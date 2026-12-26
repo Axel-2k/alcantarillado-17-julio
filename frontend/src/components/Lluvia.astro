@@ -19,6 +19,8 @@
   const texto = demo.querySelector<HTMLElement>('figcaption p')!;
   const botones = demo.querySelectorAll<HTMLButtonElement>('.seg-item');
   const TEXTOS = ['Las calles están secas.', 'El agua empieza a correr junto a los bordillos.', 'Llega más agua de la que puede salir y las calles se cubren.'];
+  // Reji, la mascota, da un consejo distinto para cada lluvia.
+  const REJI = ['Aprovecha los días secos: barre las hojas antes de que lleguen a mí.', 'Con esta lluvia ya se nota si algo me tapa. Si ves un charco, avisa.', '¡Uf, no puedo con tanta agua! No camines por la calle inundada ni metas la mano en la rejilla.'];
   type Gota = { x: number; y: number; z: number };
   let gotas: Gota[] = [], nivel = 0, fuerza = 0, cuadro = 0, antes = 0, visible = false;
   const medir = () => {
@@ -54,6 +56,7 @@
     botones.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
     nivel = i; demo.dataset.nivel = String(i);
     texto.textContent = TEXTOS[i]; refrescar(texto);
+    const reji = document.querySelector<HTMLElement>('#dice-reji'); if (reji) reji.textContent = REJI[i];
     antes = performance.now(); pedir();
   }));
 </script>
