@@ -2,7 +2,7 @@
 // Lugares, calles y ríos: © colaboradores de OpenStreetMap (ODbL). Datos bajados el 25 de diciembre de 2026.
 const PARQUE = [-0.05277, -78.77475];
 const grupos = {
-  cascadas: 'Cascadas', aves: 'Aves y miradores', aire: 'Naturaleza y aventura', comer: 'Comida y cacao', util: 'Servicios',
+  cascadas: 'Cascadas', aves: 'Aves y miradores', aire: 'Naturaleza y aventura', comer: 'Comida y cacao', dormir: 'Dónde dormir', util: 'Servicios',
 };
 type Grupo = keyof typeof grupos;
 const lugares: [Grupo, string, string, number, number][] = [
@@ -34,6 +34,13 @@ const lugares: [Grupo, string, string, number, number][] = [
   ['comer','Guarumo Mindo Bar & Food','Pizzas y cocina casual.',-0.05374,-78.77408],
   ['comer','A lo Original','Cocina a la parrilla.',-0.05448,-78.77287],
   ['comer','Serenity Lounge Bar','Bar y restaurante.',-0.05362,-78.77474],
+  // Subtropica no está en OpenStreetMap: ubicada por su dirección (km 1, vía al Cinto).
+  ['dormir','Subtropica Premium Suites','Suites con piscina y jardín, en el km 1 de la vía al Cinto.',-0.0592,-78.78],
+  ['dormir','Las Terrazas de Dana','Lodge y spa en el km 1 de la vía a las cascadas.',-0.06252,-78.76954],
+  ['dormir','Casa Divina Lodge','Cabañas entre el bosque, cerca del pueblo.',-0.06601,-78.76928],
+  ['dormir','El Monte','Lodge junto al río Mindo, frente al mariposario.',-0.06918,-78.76199],
+  ['dormir','Mindo Garden','Cabañas dentro del bosque, a unos 4 km del pueblo.',-0.07345,-78.75411],
+  ['dormir','Séptimo Paraíso','Hotel en la vía que baja desde la Y de Mindo.',-0.03026,-78.76389],
   ['util','Parque central','El corazón del pueblo.',PARQUE[0],PARQUE[1]],
   ['util','Buses Flor del Valle','Parada de la cooperativa de transporte.',-0.05376,-78.7727],
   ['util','Subcentro de Salud','Atención médica pública.',-0.05371,-78.77595],
@@ -64,7 +71,7 @@ const puntos = lugares.map(([g, n, d, la, lo], i) => ({ i, g, n, d, la, lo, m: l
       <ul class="mapa-lista" aria-label="Lugares de Mindo">{puntos.map(p => <li data-grupo={p.g}><button type="button" data-lugar={p.i} aria-pressed="false">{p.n}</button></li>)}</ul>
     </div>
   </div>
-  <p class="fuentes-linea">Lugares, calles, senderos y ríos: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, diciembre de 2026. Algunos sitios pueden haber cambiado; confirma antes de ir.</p>
+  <p class="fuentes-linea">Lugares, calles, senderos y ríos: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, diciembre de 2026. Algunos sitios pueden haber cambiado; confirma antes de ir. Los negocios aparecen como información, no como publicidad.</p>
   <script type="application/json" id="mindo-puntos" set:html={JSON.stringify(puntos).replace(/</g, '\\u003c')} />
 </div>
 <script>
@@ -82,11 +89,12 @@ const puntos = lugares.map(([g, n, d, la, lo], i) => ({ i, g, n, d, la, lo, m: l
     aves: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>',
     aire: '<path d="M12 21v-7M12 3 5 14h14L12 3Z"/>',
     comer: '<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3m0-7v18"/>',
+    dormir: '<path d="M3 18V6M3 15h18v3M21 15v-2a4 4 0 0 0-4-4h-6v6"/><circle cx="7" cy="11" r="1.6"/>',
     util: '<path d="M12 5v14M5 12h14"/>',
   };
   let mapa: any, L: any, marcas: any[] = [], grupo = '', elegido = -1;
 
-  const llegar = (p: Punto) => 'https://www.google.com/maps/dir/?api=1&destination=' + p.la + ',' + p.lo;
+  const llegar = (p: Punto) => 'https://www.google.com/maps/dir/?api=1&destination=' + (p.g === 'dormir' ? encodeURIComponent(p.n + ', Mindo, Ecuador') : p.la + ',' + p.lo);
   function escribir(p: Punto) {
     ficha.querySelector('h4')!.textContent = p.n;
     ficha.querySelector('.ficha-texto')!.textContent = p.d;
