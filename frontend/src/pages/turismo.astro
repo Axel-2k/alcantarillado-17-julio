@@ -2,6 +2,7 @@
 import Clima from '../components/Clima.astro';
 import Pie from '../components/Pie.astro';
 import Visor from '../components/Visor.astro';
+import Mascota from '../components/Mascota.astro';
 import MapaMindo from '../components/MapaMindo.astro';
 import SiteNav from '../components/SiteNav.astro';
 import TourPhoto from '../components/TourPhoto.astro';
@@ -258,6 +259,7 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
     <p class="fuentes-linea">Fuentes: <a href={fuentes.cascada} target="_blank" rel="noopener">El Telégrafo</a> · <a href={fuentes.norte} target="_blank" rel="noopener">El Norte</a></p>
   </section>
   <section class="tour-section ruta" id="un-dia" aria-labelledby="ruta-titulo">
+    <Mascota quien="rocko" class="mascota-ruta" alt="Rocko, un gallito de la peña con chaleco reflectivo, barre junto a una rejilla"><p><strong>Soy Rocko.</strong> Te acompaño a conocer mi casa. ¡Y no dejes basura en el camino!</p></Mascota>
     <div class="section-intro"><div><h2 id="ruta-titulo">Un día en Los Bancos.</h2></div><p>Una propuesta para conocer lo principal sin correr. Confirma los horarios de cada lugar antes de salir.</p></div>
     <ol>{[
       ['Temprano','Aves en Milpe','Las primeras horas son las mejores para verlas. Lleva binoculares y ropa que no llame la atención.','Milpe Bird Sanctuary San Miguel de los Bancos Ecuador'],
