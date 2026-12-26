@@ -1,11 +1,11 @@
 ---
-interface Props { quien: 'tuco' | 'reji' | 'rocko'; alt: string; class?: string }
-const { quien, alt, class: clase } = Astro.props;
+interface Props { quien: 'tuco' | 'reji' | 'rocko' | 'quinde' | 'oli' | 'nano'; nombre?: string; quieta?: boolean; alt: string; class?: string }
+const { quien, alt, class: clase, quieta = false, nombre = quien[0].toUpperCase() + quien.slice(1) } = Astro.props;
 ---
 <figure class:list={['mascota', clase]}>
-  <button type="button" class="mascota-caja" aria-label={'Pausar la animación de ' + quien[0].toUpperCase() + quien.slice(1)} aria-pressed="false" disabled>
+  <button type="button" class="mascota-caja" aria-label={quieta ? nombre : 'Pausar la animación de ' + nombre} aria-pressed="false" disabled>
     <img src={`/mascotas/${quien}.webp`} width="640" height="640" loading="lazy" alt={alt}/>
-    <video data-src={`/mascotas/${quien}.mp4`} width="480" height="480" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    {!quieta && <video data-src={`/mascotas/${quien}.mp4`} width="480" height="480" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
   </button>
   <figcaption><slot/></figcaption>
 </figure>
@@ -14,7 +14,8 @@ const { quien, alt, class: clase } = Astro.props;
   const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   // Se mueve solo mientras se ve, descansa entre repeticiones y se detiene al tocarla.
   if (!ahorro) document.querySelectorAll<HTMLElement>('.mascota').forEach(m => {
-    const v = m.querySelector('video')!, b = m.querySelector('button')!;
+    const v = m.querySelector('video'), b = m.querySelector('button')!;
+    if (!v) return;
     const normal = v.dataset.src!;
     let visible = false, pausa = false, espera = 0, actual = normal, unaVez = false;
     const seguir = () => {

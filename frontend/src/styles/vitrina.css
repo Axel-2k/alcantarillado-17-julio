@@ -668,3 +668,11 @@ html:not(#_#_) body main :is(#_,.seg) .seg-item,html:not(#_#_) body main :is(#_,
 html:not(#_#_) body :is(#_,.mascota-lluvia) figcaption p{text-align:left!important;font-weight:450!important;font-size:clamp(17px,1.5vw,20px)!important}
 @media(min-width:821px) and (max-height:860px){html:not(#_#_) body :is(#_,.tour-hero) h1{font-size:min(8.4vw,11svh)!important}}
 @media(min-width:821px) and (max-height:700px){html:not(#_#_) body :is(#_,.tour-hero) h1{font-size:min(8.4vw,9svh)!important}html:not(#_#_) body :is(#_,.tour-hero) .tour-hero-content{bottom:44px!important}html:not(#_#_) body :is(#_,.tour-hero) .hero-links{margin-top:16px!important}}
+html:not(#_#_) body :is(#_,.corto){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,360px)!important;align-items:center!important;justify-content:center!important;gap:clamp(36px,7vw,110px)!important;max-width:940px!important;margin:0 auto!important;padding:clamp(80px,10vw,150px) 0 0!important;border:0!important}
+html:not(#_#_) body :is(#_,.corto)>div{display:grid!important;justify-items:start!important;gap:22px!important;text-align:left!important}
+html:not(#_#_) body :is(#_,.corto) :is(h2,p){margin:0!important;text-align:left!important}
+html:not(#_#_) body :is(#_,.corto) p{max-width:24em!important;color:var(--tinta-2)!important;font-size:clamp(18px,1.55vw,21px)!important;line-height:1.42!important}
+html:not(#_#_) body :is(#_,.corto) .corto-nota{font-size:15px!important}
+html:not(#_#_) body :is(#_,.corto) video{display:block!important;width:100%!important;height:auto!important;aspect-ratio:9/16!important;object-fit:cover!important;border-radius:14px!important;background:#000!important}
+@media(max-width:820px){html:not(#_#_) body :is(#_,.corto){grid-template-columns:minmax(0,1fr)!important;gap:32px!important}html:not(#_#_) body :is(#_,.corto)>div{justify-items:center!important;text-align:center!important}html:not(#_#_) body :is(#_,.corto) :is(h2,p){text-align:center!important}html:not(#_#_) body :is(#_,.corto) video{width:min(340px,100%)!important;margin:0 auto!important}}
+html:not(#_#_) body :is(#_,.mascota-oli){margin:clamp(56px,7vw,96px) auto 8px!important}
