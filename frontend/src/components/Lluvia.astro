@@ -57,6 +57,7 @@
     nivel = i; demo.dataset.nivel = String(i);
     texto.textContent = TEXTOS[i]; refrescar(texto);
     const reji = document.querySelector<HTMLElement>('#dice-reji'); if (reji) reji.textContent = REJI[i];
+    reji?.closest('.mascota')?.dispatchEvent(new CustomEvent('gesto', { detail: { gesto: i === 2 ? 'reji-susto' : '' } }));
     antes = performance.now(); pedir();
   }));
 </script>

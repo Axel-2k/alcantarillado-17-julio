@@ -666,3 +666,5 @@ html:not(#_#_) body :is(#_,.mascota-lluvia){flex-direction:row!important;justify
 html:not(#_#_) body :is(#_,.mascota-lluvia) .mascota-caja{flex:none!important;width:min(260px,40vw)!important}
 html:not(#_#_) body main :is(#_,.seg) .seg-item,html:not(#_#_) body main :is(#_,.seg) .seg-capa .seg-item{letter-spacing:-.01em!important}
 html:not(#_#_) body :is(#_,.mascota-lluvia) figcaption p{text-align:left!important;font-weight:450!important;font-size:clamp(17px,1.5vw,20px)!important}
+@media(min-width:821px) and (max-height:860px){html:not(#_#_) body :is(#_,.tour-hero) h1{font-size:min(8.4vw,11svh)!important}}
+@media(min-width:821px) and (max-height:700px){html:not(#_#_) body :is(#_,.tour-hero) h1{font-size:min(8.4vw,9svh)!important}html:not(#_#_) body :is(#_,.tour-hero) .tour-hero-content{bottom:44px!important}html:not(#_#_) body :is(#_,.tour-hero) .hero-links{margin-top:16px!important}}

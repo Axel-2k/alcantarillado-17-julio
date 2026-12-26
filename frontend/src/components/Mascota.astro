@@ -15,15 +15,21 @@ const { quien, alt, class: clase } = Astro.props;
   // Se mueve solo mientras se ve, descansa entre repeticiones y se detiene al tocarla.
   if (!ahorro) document.querySelectorAll<HTMLElement>('.mascota').forEach(m => {
     const v = m.querySelector('video')!, b = m.querySelector('button')!;
-    let visible = false, pausa = false, espera = 0;
+    const normal = v.dataset.src!;
+    let visible = false, pausa = false, espera = 0, actual = normal, unaVez = false;
     const seguir = () => {
       clearTimeout(espera);
       if (!visible || pausa || sinMovimiento()) { v.pause(); return; }
-      if (!v.src) v.src = v.dataset.src!;
+      if (v.getAttribute('src') !== actual) v.src = actual;
       void v.play().then(() => { m.classList.add('viva'); b.disabled = false; }).catch(() => {});
     };
-    v.addEventListener('ended', () => { espera = window.setTimeout(seguir, 1800); });
+    v.addEventListener('ended', () => { if (unaVez) { unaVez = false; actual = normal; } espera = window.setTimeout(seguir, 1800); });
     b.addEventListener('click', () => { pausa = !pausa; b.setAttribute('aria-pressed', String(pausa)); seguir(); });
+    // Otro gesto: «gesto» = archivo en /mascotas ('' vuelve al normal), «una» = solo una vez.
+    m.addEventListener('gesto', e => {
+      const { gesto, una } = (e as CustomEvent<{ gesto: string; una?: boolean }>).detail;
+      actual = gesto ? `/mascotas/${gesto}.mp4` : normal; unaVez = !!una; seguir();
+    });
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; seguir(); }, { threshold: .35 }).observe(m);
   });
 </script>
