@@ -1,7 +1,7 @@
 <section class="entrada" id="maqueta" aria-labelledby="titulo-maqueta">
   <div class="entrada-escena" data-paso="0">
     <picture><source media="(max-width:760px)" srcset="/media/maqueta-limpia-celular.webp"/><img class="fin" src="/media/maqueta-limpia.webp" width="1600" height="900" alt="" loading="lazy"/></picture>
-    <picture><source media="(max-width:760px)" srcset="/media/maqueta-tapada-celular.webp"/><img class="inicio" src="/media/maqueta-tapada.webp" width="1600" height="900" loading="lazy" alt="Maqueta de una calle cortada: hojas mojadas tapan la rejilla y el agua se queda arriba"/></picture>
+    <picture><source media="(max-width:760px)" srcset="/media/maqueta-tapada-celular.webp"/><img class="inicio" src="/media/maqueta-tapada.webp" width="1600" height="900" loading="lazy" alt="Maqueta de una calle cortada: botellas y fundas de plástico tapan la rejilla y el agua se queda arriba"/></picture>
     <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="entrada-titulo">
       <h2 id="titulo-maqueta">Así se tapa <span>una rejilla.</span></h2>
@@ -9,11 +9,11 @@
     <div class="entrada-pie">
       <div class="entrada-lead">
         <p>Una iniciativa ciudadana para documentar y comprender los problemas de drenaje de San Miguel de los Bancos.</p>
-        <div class="entrada-acciones"><a class="principal" href="#registrar">Crear un reporte</a><a href="#territorio">Explorar el territorio</a><button type="button" hidden>Quitar las hojas</button></div>
+        <div class="entrada-acciones"><a class="principal" href="#registrar">Crear un reporte</a><a href="#territorio">Explorar el territorio</a><button type="button" hidden>Quitar la basura</button></div>
       </div>
       <ol class="entrada-pasos">
-        <li><strong>Se tapa.</strong> Las hojas cubren la rejilla y el agua se queda en la calle.</li>
-        <li><strong>Se limpia.</strong> Sin hojas encima, el agua encuentra su salida.</li>
+        <li><strong>Se tapa.</strong> La basura cubre la rejilla y el agua se queda en la calle.</li>
+        <li><strong>Se limpia.</strong> Sin basura encima, el agua encuentra su salida.</li>
         <li><strong>Vuelve a correr.</strong> Cae a la cámara, sale por la tubería y la calle se despeja.</li>
       </ol>
     </div>
@@ -26,7 +26,7 @@
   const escena = seccion.querySelector<HTMLElement>('.entrada-escena')!;
   const video = seccion.querySelector('video')!;
   const boton = seccion.querySelector('button')!;
-  // Avance del deslizamiento → segundo del video. Las hojas se van a mitad del recorrido.
+  // Avance del deslizamiento → segundo del video. La basura se va a mitad del recorrido.
   const RUTA = [[0, 0], [.12, 0], [.32, 1.1], [.46, 2.4], [.74, 5], [.96, 8.95], [1, 8.95]];
   const segundo = (p: number) => {
     const i = Math.max(1, RUTA.findIndex(r => r[0] >= p));
@@ -52,7 +52,7 @@
     escena.dataset.paso = '0';
     boton.hidden = false;
   }
-  boton.onclick = () => { boton.textContent = escena.classList.toggle('destapada') ? 'Volver a tapar' : 'Quitar las hojas'; };
+  boton.onclick = () => { boton.textContent = escena.classList.toggle('destapada') ? 'Volver a tapar' : 'Quitar la basura'; };
   const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   if (sinMovimiento() || ahorro) quieta();
   else {
