@@ -7,7 +7,7 @@ const { quien, alt, class: clase, quieta = false, nombre = quien[0].toUpperCase(
     <img src={`/mascotas/${quien}.webp`} width="640" height="640" loading="lazy" alt={alt}/>
     {!quieta && <video data-src={`/mascotas/${quien}.mp4`} width="480" height="480" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
   </button>
-  <figcaption><slot/></figcaption>
+  <figcaption><slot/><button type="button" class="conoceme" data-conoce={quien} data-nombre={nombre} aria-haspopup="dialog" aria-label={'Conoce a ' + nombre + ' en video'}><svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2.500v15l13-7.500z"/></svg>Conóceme</button></figcaption>
 </figure>
 <script>
   import { sinMovimiento } from '../scripts/interfaz';
