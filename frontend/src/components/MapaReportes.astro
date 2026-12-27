@@ -1,37 +1,44 @@
 ---
 // Calles, cruces y lugares: © colaboradores de OpenStreetMap (ODbL). Datos bajados el 27 de diciembre de 2026.
-const BONCHA = [0.02297, -78.89256];
-const grupos = { cruces: 'Cruces de la 17 de Julio', calles: 'Otras calles', guia: 'Para ubicarte', canton: 'Resto del cantón' };
 const CABECERA = 'San Miguel de los Bancos · Cabecera cantonal';
-// grupo, nombre, explicación, latitud, longitud, ubicación del formulario
-const lugares: [keyof typeof grupos, string, string, number, number, string][] = [
-  ['cruces', '17 de Julio y Virgen del Cisne', 'La esquina de Boncha Café.', 0.023149, -78.892474, 'Av. 17 de Julio y Virgen del Cisne'],
-  ['cruces', '17 de Julio y Las Iguanas', 'Al este de Boncha Café.', 0.022935, -78.890378, 'Av. 17 de Julio y Las Iguanas'],
-  ['cruces', '17 de Julio y Las Palmas', 'Entre Las Iguanas y Blanca Bolaños.', 0.023012, -78.88906, 'Av. 17 de Julio y Las Palmas'],
-  ['cruces', '17 de Julio y Blanca Bolaños', 'Un poco más allá de Las Palmas, hacia el este.', 0.023114, -78.888467, 'Av. 17 de Julio y Blanca Bolaños'],
-  ['cruces', '17 de Julio y pasaje Primavera', 'Cerca de la iglesia, hacia el centro.', 0.022634, -78.894258, 'Av. 17 de Julio y pasaje Primavera'],
-  ['cruces', '17 de Julio y Marco Jaramillo', 'En el tramo que va hacia el noroeste.', 0.023767, -78.895925, 'Av. 17 de Julio y Marco Jaramillo'],
-  ['calles', 'Bajada de Virgen del Cisne', 'Calle que sale de la avenida junto a Boncha Café. Punto aproximado.', 0.02264, -78.8924, 'Bajada del sector Virgen del Cisne'],
-  ['calles', 'Av. 6 de Diciembre', 'Donde se une con la 17 de Julio.', 0.022706, -78.894882, 'Av. 6 de Diciembre'],
-  ['guia', 'Boncha Café', 'En la 17 de Julio y Virgen del Cisne. Sirve como referencia.', BONCHA[0], BONCHA[1], 'Av. 17 de Julio y Virgen del Cisne'],
-  ['guia', 'Iglesia San Miguel Arcángel', 'La iglesia católica, junto a la avenida.', 0.023106, -78.893639, CABECERA],
-  ['guia', 'Centro de Salud', 'Atención médica pública.', 0.023915, -78.894483, CABECERA],
-  ['guia', 'Buses Flor del Valle', 'La oficina de la cooperativa de transporte.', 0.024286, -78.896385, CABECERA],
-  ['guia', 'Municipio', 'El GAD Municipal de San Miguel de los Bancos.', 0.022217, -78.89751, CABECERA],
-  ['canton', 'Mindo', 'Reporta aquí los problemas de la parroquia Mindo.', -0.052938, -78.77465, 'Mindo'],
-  ['canton', 'San Bernabé', 'Recinto al oeste del cantón.', -0.013933, -79.091455, 'San Bernabé'],
-  ['canton', 'Playas del Río Blanco', 'Recinto al oeste, junto al Río Blanco.', -0.041475, -79.096068, 'Playas del Río Blanco'],
+const grupos = { smb: 'San Miguel de los Bancos', mindo: 'Mindo', recintos: 'Recintos' };
+const PARQUE = { smb: [0.023767, -78.895925], mindo: [-0.05277, -78.77475], recintos: [0.023767, -78.895925] };
+// zona, ícono, nombre, explicación, latitud, longitud, ubicación del formulario (en Mindo la calle va en la referencia)
+const lugares: [keyof typeof grupos, 'cruce' | 'guia' | 'recinto', string, string, number, number, string][] = [
+  ['smb', 'guia', 'Parque central', 'En la 17 de Julio y Marco Jaramillo.', 0.023767, -78.895925, 'Av. 17 de Julio y Marco Jaramillo'],
+  ['smb', 'cruce', 'Av. 6 de Diciembre', 'Donde se une con la 17 de Julio.', 0.022706, -78.894882, 'Av. 6 de Diciembre'],
+  ['smb', 'cruce', 'Virgen del Cisne y 17 de Julio', 'La esquina de Boncha Café.', 0.023149, -78.892474, 'Av. 17 de Julio y Virgen del Cisne'],
+  ['smb', 'cruce', 'Bajada de Virgen del Cisne', 'Calle que sale de la avenida junto a Boncha Café. Punto aproximado.', 0.02264, -78.8924, 'Bajada del sector Virgen del Cisne'],
+  ['smb', 'cruce', 'Pasaje Primavera y 17 de Julio', 'Cerca de la iglesia.', 0.022634, -78.894258, 'Av. 17 de Julio y pasaje Primavera'],
+  ['smb', 'cruce', 'Las Iguanas y 17 de Julio', 'Hacia la entrada este.', 0.022935, -78.890378, 'Av. 17 de Julio y Las Iguanas'],
+  ['smb', 'cruce', 'Las Palmas y 17 de Julio', 'Entre Las Iguanas y Blanca Bolaños.', 0.023012, -78.88906, 'Av. 17 de Julio y Las Palmas'],
+  ['smb', 'cruce', 'Blanca Bolaños y 17 de Julio', 'Un poco más allá de Las Palmas.', 0.023114, -78.888467, 'Av. 17 de Julio y Blanca Bolaños'],
+  ['smb', 'guia', 'Iglesia San Miguel Arcángel', 'La iglesia católica, junto a la 17 de Julio.', 0.023106, -78.893639, CABECERA],
+  ['smb', 'guia', 'Centro de Salud', 'Atención médica pública.', 0.023915, -78.894483, CABECERA],
+  ['smb', 'guia', 'Buses Flor del Valle', 'La oficina de la cooperativa de transporte.', 0.024286, -78.896385, CABECERA],
+  ['smb', 'guia', 'Municipio', 'El GAD Municipal de San Miguel de los Bancos.', 0.022217, -78.89751, CABECERA],
+  ['mindo', 'guia', 'Parque central de Mindo', 'El corazón del pueblo.', -0.05277, -78.77475, 'Mindo'],
+  ['mindo', 'cruce', 'Quito y Vicente Aguirre', 'Junto al parque central.', -0.053229, -78.774664, 'Mindo'],
+  ['mindo', 'cruce', 'Quito y 9 de Octubre', 'En la esquina del parque central.', -0.052913, -78.775164, 'Mindo'],
+  ['mindo', 'cruce', 'Quito y Sixto Durán Ballén', 'Hacia la vía al Cinto.', -0.052527, -78.775658, 'Mindo'],
+  ['mindo', 'cruce', 'Quito y Antonio José de Sucre', 'En la entrada al centro.', -0.052051, -78.776356, 'Mindo'],
+  ['mindo', 'cruce', 'Vía al Cinto y Lluvia de Oro', 'Donde empieza la vía al Cinto.', -0.05482, -78.77618, 'Mindo'],
+  ['mindo', 'guia', 'Junta Parroquial', 'El gobierno parroquial de Mindo.', -0.052222, -78.77484, 'Mindo'],
+  ['mindo', 'guia', 'Subcentro de Salud', 'Atención médica pública.', -0.05371, -78.77595, 'Mindo'],
+  ['mindo', 'guia', 'Buses de Mindo', 'Parada de la cooperativa Flor del Valle.', -0.053756, -78.772699, 'Mindo'],
+  ['recintos', 'recinto', 'San Bernabé', 'Recinto al oeste del cantón.', -0.013933, -79.091455, 'San Bernabé'],
+  ['recintos', 'recinto', 'Playas del Río Blanco', 'Recinto al oeste, junto al Río Blanco.', -0.041475, -79.096068, 'Playas del Río Blanco'],
 ];
-const lejos = (la: number, lo: number) => {
-  const r = Math.PI / 180, m = 6371000 * r * Math.hypot(la - BONCHA[0], (lo - BONCHA[1]) * Math.cos(la * r));
-  return m < 35 ? '' : 'A ' + (m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km') + ' de Boncha Café, en línea recta';
+const lejos = (g: keyof typeof grupos, la: number, lo: number) => {
+  const [pa, po] = PARQUE[g], r = Math.PI / 180, m = 6371000 * r * Math.hypot(la - pa, (lo - po) * Math.cos(la * r));
+  return m < 35 ? '' : 'A ' + (m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km') + (g === 'recintos' ? ' de San Miguel de los Bancos' : ' del parque central') + ', en línea recta';
 };
-const puntos = lugares.map(([g, n, d, la, lo, lugar]) => ({ g, n, d, la, lo, lugar, m: lejos(la, lo) }));
-const grupoInicial = 'cruces';
+const puntos = lugares.map(([g, t, n, d, la, lo, lugar]) => ({ g, t, n, d, la, lo, lugar, m: lejos(g, la, lo), ref: g === 'mindo' || lugar === CABECERA ? n : '' }));
+const grupoInicial = 'smb';
 ---
 <section id="territorio" class="territorio">
   <div class="territorio-head">
-    <div><h2>Ubica lo que está pasando.</h2><p>Toca un cruce o cualquier punto del mapa. Desde ahí puedes reportar o ver la calle real.</p></div>
+    <div><h2>Ubica lo que está pasando.</h2><p>Elige San Miguel de los Bancos o Mindo y toca la calle donde viste el problema.</p></div>
   </div>
   <div class="mapa-mindo mapa-barrio" id="mapa-barrio">
     <div class="seg" role="group" aria-label="Filtrar lugares del mapa">
@@ -39,8 +46,9 @@ const grupoInicial = 'cruces';
     </div>
     <div class="mapa-cuerpo">
       <div class="mapa-marco">
-        <div class="mapa-lienzo" id="barrio-lienzo" role="region" aria-label="Mapa interactivo de la avenida 17 de Julio"><p class="mapa-carga">Cargando mapa…</p></div>
+        <div class="mapa-lienzo" id="barrio-lienzo" role="region" aria-label="Mapa interactivo de San Miguel de los Bancos y Mindo"><p class="mapa-carga">Cargando mapa…</p></div>
         <button type="button" class="smb-tool mapa-vista" id="barrio-satelite" aria-pressed="false">Ver satélite</button>
+        <button type="button" class="smb-tool mapa-centrar" id="barrio-centrar" hidden>Volver al centro</button>
         <p class="mapa-dedos">Usa dos dedos para mover el mapa</p>
       </div>
       <div class="mapa-panel">
@@ -56,36 +64,37 @@ const grupoInicial = 'cruces';
 </section>
 <script>
   import { refrescar } from '../scripts/interfaz';
-  type Punto = { g: string; n: string; d: string; la: number; lo: number; lugar: string; m: string; referencia?: string };
+  type Punto = { g: string; t: string; ref: string; n: string; d: string; la: number; lo: number; lugar: string; m: string };
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const raiz = $('#mapa-barrio'), lienzo = $('#barrio-lienzo'), ficha = $('#barrio-ficha');
-  const reportar = $<HTMLAnchorElement>('#barrio-reportar'), calle = $<HTMLAnchorElement>('#barrio-calle'), satelite = $<HTMLButtonElement>('#barrio-satelite');
+  const reportar = $<HTMLAnchorElement>('#barrio-reportar'), calle = $<HTMLAnchorElement>('#barrio-calle'), satelite = $<HTMLButtonElement>('#barrio-satelite'), centrar = $<HTMLButtonElement>('#barrio-centrar');
   const puntos: Punto[] = JSON.parse($('#barrio-puntos').textContent!);
   const botones = Array.from(raiz.querySelectorAll<HTMLButtonElement>('[data-lugar]'));
   const filtros = Array.from(raiz.querySelectorAll<HTMLButtonElement>('.seg [data-grupo]'));
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const trazo = (d: string) => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ICONO: Record<string, string> = {
-    cruces: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 9v6M12 9v6M15 9v6"/>',
-    calles: '<path d="M8 3 5 21M16 3l3 18M12 4v3M12 10.500v3M12 17v3"/>',
+    cruce: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 9v6M12 9v6M15 9v6"/>',
     guia: '<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.300"/>',
-    canton: '<path d="M3 19 9.500 7l4 7 2-3L21 19H3Z"/>',
+    recinto: '<path d="M3 19 9.500 7l4 7 2-3L21 19H3Z"/>',
     tuyo: '<path d="M12 5v14M5 12h14"/>',
   };
-  let mapa: any, L: any, marcas: any[] = [], mio: any, grupo = 'cruces', elegido = 0;
+  let mapa: any, L: any, marcas: any[] = [], mio: any, grupo = 'smb', elegido = 0, tocado = false;
   let vias: [number, string, [number, number][]][] = [];
   let cuentas = new Map<string, number>(), listos = false;
 
+  // Solo se cuentan reportes en lugares que son una opción propia del formulario.
+  const propio = (p: Punto) => !p.ref;
   function escribir(p: Punto) {
     ficha.querySelector('h4')!.textContent = p.n;
     ficha.querySelector('.ficha-texto')!.textContent = p.d;
-    const n = p.g === 'guia' || p.referencia ? 0 : cuentas.get(p.lugar) ?? 0;
-    const avisos = !listos || p.g === 'guia' || p.referencia ? '' : n ? (n === 1 ? '1 reporte aquí.' : n + ' reportes aquí.') : 'Sin reportes por ahora.';
+    const cuenta = propio(p), n = cuenta ? cuentas.get(p.lugar) ?? 0 : 0;
+    const avisos = !listos || !cuenta ? '' : n ? (n === 1 ? '1 reporte aquí.' : n + ' reportes aquí.') : 'Sin reportes por ahora.';
     const l = ficha.querySelector<HTMLElement>('.ficha-lejos')!;
     l.textContent = [avisos, p.m && p.m + '.'].filter(Boolean).join(' ');
     l.hidden = !l.textContent;
     reportar.dataset.place = p.lugar;
-    if (p.referencia) reportar.dataset.reference = p.referencia; else delete reportar.dataset.reference;
+    if (p.ref) reportar.dataset.reference = p.ref; else delete reportar.dataset.reference;
     calle.href = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.la},${p.lo}`;
   }
   function marcar(i: number) {
@@ -97,13 +106,13 @@ const grupoInicial = 'cruces';
     marcar(i);
     escribir(puntos[i]);
     mio?.remove();
-    if (mapa && mover) mapa.setView([puntos[i].la, puntos[i].lo], puntos[i].g === 'canton' ? 13 : Math.max(17, mapa.getZoom()), { animate: !quieto.matches });
+    if (mapa && mover) mapa.setView([puntos[i].la, puntos[i].lo], puntos[i].t === 'recinto' ? 13 : Math.max(17, mapa.getZoom()), { animate: !quieto.matches });
   }
   function encuadrar(animate = !quieto.matches) {
     mapa?.fitBounds(puntos.filter(p => p.g === grupo).map(p => [p.la, p.lo]), { padding: [52, 52], maxZoom: 17.5, animate });
   }
   function filtrar(g: string) {
-    grupo = g;
+    grupo = g; tocado = false; centrar.hidden = true;
     filtros.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.grupo === g)));
     botones.forEach((b, i) => { b.parentElement!.hidden = puntos[i].g !== g; });
     marcas.forEach((m, i) => { if (puntos[i].g === g) m.addTo(mapa); else m.remove(); });
@@ -124,15 +133,15 @@ const grupoInicial = 'cruces';
   }
   function tocar(la: number, lo: number) {
     const via = calleCerca(la, lo), dis = (p: Punto) => 111320 * Math.hypot(p.la - la, p.lo - lo);
-    const cruce = puntos.filter(p => p.g === 'cruces').sort((a, b) => dis(a) - dis(b))[0];
-    const enVia = via.m < 60 ? via.n : '', a = la.toFixed(5), o = lo.toFixed(5);
-    const nombre = /^(Pasaje|Vía|Troncal|Calle)/.test(enVia) ? enVia : enVia && (/^(17 de Julio|6 de Diciembre)$/.test(enVia) ? 'Av. ' : 'Calle ') + enVia;
-    const junto = dis(cruce) < 45, urbano = la > .012 && la < .031 && lo > -78.906 && lo < -78.879;
+    const junto = puntos.filter(p => dis(p) < 40).sort((a, b) => dis(a) - dis(b))[0];
+    const enVia = via.m < 60 ? via.n : '';
+    const nombre = /^(Pasaje|Vía|Troncal|Calle|Av)/.test(enVia) ? enVia : enVia && (/^(17 de Julio|6 de Diciembre)$/.test(enVia) ? 'Av. ' : 'Calle ') + enVia;
+    const smb = la > .008 && la < .036 && lo > -78.915 && lo < -78.872, mindo = la > -.1 && la < -.03 && lo > -78.81 && lo < -78.74;
     marcar(-1);
-    escribir({ g: 'tuyo', n: 'Tu punto', la, lo, m: '',
-      d: junto ? 'Junto al cruce de ' + cruce.n + '.' : nombre ? 'En ' + nombre + ' o muy cerca.' : urbano ? 'Esta calle no tiene nombre en el mapa. Añade una referencia al reportar.' : 'Fuera de la cabecera cantonal. Añade una referencia al reportar.',
-      lugar: junto ? cruce.lugar : enVia === '17 de Julio' ? 'Av. 17 de Julio' : enVia === '6 de Diciembre' ? 'Av. 6 de Diciembre' : enVia || urbano ? 'San Miguel de los Bancos · Cabecera cantonal' : 'Otro punto del cantón',
-      referencia: ((nombre ? nombre + ' ' : '') + `(${a}, ${o})`).slice(0, 105) });
+    escribir({ g: 'tuyo', t: 'tuyo', n: 'Tu punto', la, lo, m: '',
+      d: (junto ? 'Junto a ' + junto.n + '.' : nombre ? 'En ' + nombre + ' o muy cerca.' : smb || mindo ? 'Esta calle no tiene nombre en el mapa. Añade una referencia al reportar.' : 'Fuera de los centros poblados. Añade una referencia al reportar.'),
+      lugar: junto?.lugar ?? (mindo ? 'Mindo' : enVia === '17 de Julio' ? 'Av. 17 de Julio' : enVia === '6 de Diciembre' ? 'Av. 6 de Diciembre' : smb ? 'San Miguel de los Bancos · Cabecera cantonal' : 'Otro punto del cantón'),
+      ref: ((junto?.ref || nombre) + ` (${la.toFixed(5)}, ${lo.toFixed(5)})`).trim().slice(0, 105) });
     mio ??= L.marker([la, lo], { alt: 'Tu punto', keyboard: false, zIndexOffset: 1200, icon: L.divIcon({ className: 'marca elegida', iconSize: [36, 36], html: `<span>${trazo(ICONO.tuyo)}</span>` }) });
     mio.setLatLng([la, lo]).addTo(mapa);
     refrescar(ficha.querySelector('.ficha-texto'));
@@ -148,7 +157,7 @@ const grupoInicial = 'cruces';
     cuentas = new Map();
     for (const r of (e as CustomEvent<{ calle?: { nombre?: string } }[]>).detail) { const n = r.calle?.nombre; if (n) cuentas.set(n, (cuentas.get(n) ?? 0) + 1); }
     botones.forEach((b, i) => {
-      const n = puntos[i].g === 'guia' ? 0 : cuentas.get(puntos[i].lugar) ?? 0, c = b.querySelector<HTMLElement>('.cuenta')!;
+      const n = !propio(puntos[i]) ? 0 : cuentas.get(puntos[i].lugar) ?? 0, c = b.querySelector<HTMLElement>('.cuenta')!;
       c.hidden = !n; c.textContent = String(n || ''); c.setAttribute('aria-label', n + (n === 1 ? ' reporte' : ' reportes'));
     });
     if (elegido >= 0) escribir(puntos[elegido]);
@@ -157,7 +166,7 @@ const grupoInicial = 'cruces';
 
   async function abrir() {
     try {
-      const [mod, , datos] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css'), fetch('/mapa/barrio.json').then(r => { if (!r.ok) throw new Error(); return r.json(); })]);
+      const [mod, , datos] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css'), fetch('/mapa/calles.json').then(r => { if (!r.ok) throw new Error(); return r.json(); })]);
       L = (mod as any).default || mod;
       vias = datos.vias;
       lienzo.replaceChildren();
@@ -168,36 +177,39 @@ const grupoInicial = 'cruces';
       lienzo.addEventListener('pointerdown', () => lienzo.classList.add('con-dedo'));
       lienzo.addEventListener('keydown', () => lienzo.classList.remove('con-dedo'));
       const ARC = 'https://services.arcgisonline.com/ArcGIS/rest/services/';
-      const relieve = L.tileLayer(ARC + 'Elevation/World_Hillshade_Dark/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 13, opacity: .55, attribution: '© OpenStreetMap · Relieve: Esri' }).addTo(mapa);
+      const relieve = L.tileLayer(ARC + 'Elevation/World_Hillshade_Dark/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 13, opacity: .5, attribution: '© OpenStreetMap · Relieve: Esri' }).addTo(mapa);
       const foto = L.tileLayer(ARC + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 17, attribution: '© OpenStreetMap · Imágenes: Esri, Maxar' });
-      for (const [, g] of datos.agua) L.polyline(g, { color: '#3f9db8', weight: 3, interactive: false }).addTo(mapa);
+      for (const [rio, g] of datos.agua) L.polyline(g, { color: '#3f9db8', weight: rio ? 3 : 1.5, interactive: false }).addTo(mapa);
       const VIA = [{ color: '#d9d9de', weight: 5 }, { color: '#b4b4bb', weight: 4 }, { color: '#8a8a92', weight: 3 }, { color: '#5d5d65', weight: 2 }, { color: '#a38f58', weight: 2, dashArray: '2 5' }];
       const orden = [...vias].sort((a, b) => b[0] - a[0]);
-      for (const [t, n, g] of orden) if (n !== '17 de Julio') L.polyline(g, { ...VIA[t], interactive: false }).addTo(mapa);
-      for (const [, n, g] of orden) if (n === '17 de Julio') L.polyline(g, { color: '#f5cf48', weight: 6, interactive: false }).addTo(mapa);
+      for (const [t, , g] of orden) L.polyline(g, { ...VIA[t], interactive: false }).addTo(mapa);
       // Nombre de cada calle, en su tramo más largo; solo se ven de cerca.
       const largo = (g: [number, number][]) => g.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - g[i][0], p[1] - g[i][1]), 0);
       const mejores = new Map<string, [number, number][]>();
-      for (const [, n, g] of vias) if (n && !/Vía|Via a|Troncal|Unidad|^17 de Julio$/.test(n) && largo(g) > (mejores.has(n) ? largo(mejores.get(n)!) : 0)) mejores.set(n, g);
+      for (const [, n, g] of vias) if (n && !/Calacalí|Observación|Hacienda|Hostería|Troncal|Unidad/.test(n) && largo(g) > (mejores.has(n) ? largo(mejores.get(n)!) : 0)) mejores.set(n, g);
       mejores.forEach((g, n) => {
         const mitad = largo(g) / 2; let s = 0, k = 1;
         while (k < g.length - 1 && s + largo([g[k - 1], g[k]]) < mitad) s += largo([g[k - 1], g[k++]]);
         const [a, b] = [g[k - 1], g[k]], t = Math.min(1, (mitad - s) / (largo([a, b]) || 1));
         let giro = -Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI;
         if (giro > 90) giro -= 180; if (giro < -90) giro += 180;
-        L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'rotulo via', html: `<b style="transform:rotate(${giro.toFixed(1)}deg)">${n}</b>`, iconSize: [150, 18] }), zIndexOffset: -1000 }).addTo(mapa);
+        L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'rotulo via', html: `<b style="transform:rotate(${giro.toFixed(1)}deg)">${n === '17 de Julio' || n === '6 de Diciembre' ? 'Av. ' + n : n}</b>`, iconSize: [150, 18] }), zIndexOffset: -1000 }).addTo(mapa);
       });
-      L.marker([0.02302, -78.89135], { interactive: false, keyboard: false, zIndexOffset: -900, icon: L.divIcon({ className: 'rotulo via avenida', html: '<b>Av. 17 de Julio</b>', iconSize: [150, 18], iconAnchor: [75, 24] }) }).addTo(mapa);
-      L.marker([0.0262, -78.8945], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'rotulo pueblo', html: 'San Miguel de los Bancos', iconSize: [200, 20] }) }).addTo(mapa);
+      for (const [n, la, lo] of [['San Miguel de los Bancos', 0.0275, -78.8945], ['Mindo', -0.0475, -78.7775]] as [string, number, number][])
+        L.marker([la, lo], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'rotulo pueblo', html: n, iconSize: [200, 20] }) }).addTo(mapa);
       marcas = puntos.map((p, i) => {
-        const m = L.marker([p.la, p.lo], { title: p.n, alt: p.n, icon: L.divIcon({ className: 'marca', iconSize: [34, 34], html: `<span>${trazo(ICONO[p.g])}</span>` }) });
+        const m = L.marker([p.la, p.lo], { title: p.n, alt: p.n, icon: L.divIcon({ className: 'marca', iconSize: [34, 34], html: `<span>${trazo(ICONO[p.t])}</span>` }) });
         m.on('click', () => elegir(i, false));
         m.on('add', () => m.getElement()?.classList.toggle('elegida', i === elegido));
         m.bindTooltip(p.n, { direction: 'top', offset: [0, -16], className: 'nombre' });
         return p.g === grupo ? m.addTo(mapa) : m;
       });
-      const nivel = () => { const z = mapa.getZoom(); lienzo.classList.toggle('lejos', z < 14.5); lienzo.classList.toggle('sin-calles', z < 16.5); };
+      const nivel = () => { const z = mapa.getZoom(); lienzo.classList.toggle('lejos', z < 16); lienzo.classList.toggle('sin-calles', z < 16.5); relieve.setOpacity(z > 16 ? 0 : z > 14 ? .3 : .5); };
       mapa.on('zoomend', nivel);
+      // Si el mapa se mueve hasta perder de vista los lugares, se ofrece volver.
+      mapa.on('moveend', () => { const v = mapa.getBounds(); centrar.hidden = puntos.some(p => p.g === grupo && v.contains([p.la, p.lo])); });
+      mapa.on('dragstart zoomstart', () => { tocado = true; });
+      centrar.onclick = () => { encuadrar(); };
       mapa.on('click', (e: any) => tocar(e.latlng.lat, e.latlng.lng));
       mapa.on('click focus', () => mapa.scrollWheelZoom.enable());
       lienzo.addEventListener('mouseleave', () => mapa.scrollWheelZoom.disable());
@@ -210,7 +222,9 @@ const grupoInicial = 'cruces';
       };
       encuadrar(false);
       nivel();
-      new ResizeObserver(() => mapa.invalidateSize()).observe(lienzo);
+      tocado = false;
+      // Al cambiar de tamaño (o girar el celular) se vuelve a encuadrar, salvo que la persona ya lo haya movido.
+      new ResizeObserver(() => { mapa.invalidateSize({ pan: false }); if (!tocado) { encuadrar(false); tocado = false; } }).observe(lienzo);
     } catch {
       mapa = undefined;
       lienzo.innerHTML = '<p class="mapa-carga">El mapa no se pudo cargar. Usa la lista para elegir el lugar y reportar.</p>';
