@@ -1,5 +1,6 @@
 ---
 import Entrada from '../components/Entrada.astro';
+import Elenco from '../components/Elenco.astro';
 import Modelo from '../components/Modelo.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SatelliteJourney from '../components/SatelliteJourney.astro';
@@ -45,6 +46,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <Entrada/>
     </header>
     <main id="contenido" class="mx-auto max-w-6xl px-5 py-9 sm:px-8">
+      <Elenco/>
       <Archivo/>
       <MapaReportes/>
       <Sectores/>
