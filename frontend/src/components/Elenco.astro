@@ -1,0 +1,92 @@
+---
+// Carrusel de mascotas: una al frente y dos inclinadas a los lados. Avanza solo mientras se ve.
+const elenco = [
+  { id: 'tuco', nombre: 'Tuco', quien: 'La ranita del barrio' },
+  { id: 'rocko', nombre: 'Rocko', quien: 'El gallito de la peña' },
+  { id: 'quinde', nombre: 'Quinde', quien: 'El colibrí' },
+  { id: 'reji', nombre: 'Reji', quien: 'La rejilla' },
+  { id: 'nano', nombre: 'Ñaño', quien: 'El oso de anteojos' },
+  { id: 'oli', nombre: 'Oli', quien: 'El olinguito' },
+];
+---
+<section class="elenco" id="mascotas" aria-roledescription="carrusel" aria-labelledby="elenco-titulo">
+  <div class="elenco-texto">
+    <h2 id="elenco-titulo">Nuestras mascotas.</h2>
+    <p id="elenco-quien">{elenco[0].nombre}. {elenco[0].quien}.</p>
+    <div class="elenco-acciones">
+      <button type="button" class="pill" id="elenco-conoce" data-conoce={elenco[0].id} data-nombre={elenco[0].nombre} aria-haspopup="dialog">Conocer a {elenco[0].nombre}</button>
+      <a class="button outlined" href="#registrar">Reportar</a>
+    </div>
+  </div>
+  <div class="elenco-escena">
+    {elenco.map((m, i) => <img class="elenco-figura" src={`/mascotas/${m.id}-sola.webp`} data-id={m.id} data-nombre={m.nombre} data-quien={m.quien} data-lugar={i === 0 ? '0' : i === 1 ? '1' : i === 5 ? '-1' : i === 4 ? '-2' : '2'} width="900" height="864" loading="lazy" draggable="false" alt={`${m.nombre}, ${m.quien.toLowerCase()}`}/>)}
+  </div>
+  <div class="elenco-mandos">
+    <div class="elenco-puntos" role="group" aria-label="Elegir mascota">
+      {elenco.map((m, i) => <button type="button" class="elenco-punto" aria-label={m.nombre} aria-current={i === 0 ? 'true' : 'false'}><span><i></i></span></button>)}
+    </div>
+    <button type="button" class="elenco-pausa" aria-label="Pausar el carrusel">
+      <svg class="ico-pausa" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="4.500" y="3" width="4" height="14" rx="1.200"/><rect x="11.500" y="3" width="4" height="14" rx="1.200"/></svg>
+      <svg class="ico-sigue" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.500 3.600v12.800c0 .8.900 1.300 1.600.8l9.600-6.400c.6-.4.600-1.200 0-1.600L7.100 2.800c-.7-.5-1.600 0-1.600.8z"/></svg>
+    </button>
+  </div>
+</section>
+<script>
+  import { sinMovimiento } from '../scripts/interfaz';
+  const s = document.querySelector<HTMLElement>('.elenco')!;
+  const figuras = [...s.querySelectorAll<HTMLElement>('.elenco-figura')];
+  const puntos = [...s.querySelectorAll<HTMLButtonElement>('.elenco-punto')];
+  const conoce = s.querySelector<HTMLButtonElement>('#elenco-conoce')!;
+  const quien = s.querySelector<HTMLElement>('#elenco-quien')!;
+  const pausa = s.querySelector<HTMLButtonElement>('.elenco-pausa')!;
+  const escena = s.querySelector<HTMLElement>('.elenco-escena')!;
+  const n = figuras.length;
+  let actual = 0, visible = false, parado = sinMovimiento();
+
+  const estado = () => {
+    s.classList.toggle('anda', visible && !parado && !document.hidden && !document.querySelector('dialog[open]'));
+    s.classList.toggle('parado', parado);
+    pausa.setAttribute('aria-label', parado ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+  };
+  const ir = (i: number) => {
+    actual = (i + n) % n;
+    figuras.forEach((f, k) => {
+      const d = ((k - actual + n + 2) % n) - 2; // de -2 a 3
+      f.dataset.lugar = String(Math.min(d, 2));
+      f.ariaHidden = d === 0 ? null : 'true';
+    });
+    puntos.forEach((p, k) => p.setAttribute('aria-current', String(k === actual)));
+    const { id, nombre, quien: q } = figuras[actual].dataset;
+    quien.textContent = `${nombre}. ${q}.`;
+    conoce.textContent = 'Conocer a ' + nombre;
+    conoce.dataset.conoce = id; conoce.dataset.nombre = nombre;
+  };
+  // El propio relleno del punto marca el tiempo: al terminar, pasa a la siguiente.
+  s.querySelector('.elenco-puntos')!.addEventListener('animationend', () => ir(actual + 1));
+  puntos.forEach((p, k) => p.addEventListener('click', () => ir(k)));
+  pausa.addEventListener('click', () => { parado = !parado; estado(); });
+
+  let x0: number | null = null, y0 = 0;
+  escena.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+  window.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return ir(actual + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 8 || Math.abs(dy) > 8) return;
+    const r = escena.getBoundingClientRect(), p = (e.clientX - r.left) / r.width;
+    if (p < .33) ir(actual - 1); else if (p > .67) ir(actual + 1);
+  });
+  window.addEventListener('pointercancel', () => { x0 = null; });
+  document.addEventListener('visibilitychange', estado);
+  document.querySelector('#video-mascota')?.addEventListener('close', estado);
+  conoce.addEventListener('click', () => requestAnimationFrame(estado));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; estado(); }, { threshold: .3 }).observe(escena);
+  ir(0); estado();
+</script>
+<style>
+/* El tiempo de cada mascota. Va aquí porque una animación no puede llevar !important. */
+.elenco-punto[aria-current=true] i{animation:elenco-tiempo 5s linear both paused}
+.elenco.parado .elenco-punto[aria-current=true] i{animation:none}
+.elenco.anda .elenco-punto[aria-current=true] i{animation-play-state:running}
+@keyframes elenco-tiempo{from{transform:translateX(-100%)}to{transform:none}}
+</style>
