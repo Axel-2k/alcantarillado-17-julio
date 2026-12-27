@@ -1,0 +1,24 @@
+---
+// Ventana única para los videos de presentación. La abren los botones «Conóceme» de las mascotas.
+---
+<dialog id="video-mascota" class="ventana-mascota" aria-labelledby="vm-titulo">
+  <div class="vm-cabeza"><h2 id="vm-titulo">Mascota</h2><button id="vm-cerrar" type="button" class="redondo" aria-label="Cerrar video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <video id="vm-video" width="720" height="1280" playsinline preload="none"></video>
+</dialog>
+<script>
+  const ventana = document.querySelector<HTMLDialogElement>('#video-mascota')!;
+  const video = document.querySelector<HTMLVideoElement>('#vm-video')!;
+  const titulo = document.querySelector<HTMLElement>('#vm-titulo')!;
+  // Se pone aquí para usar los controles del navegador, que traen volumen y pantalla completa.
+  video.controls = true;
+  document.querySelectorAll<HTMLButtonElement>('[data-conoce]').forEach(b => b.addEventListener('click', () => {
+    titulo.textContent = b.dataset.nombre!;
+    video.poster = `/mascotas/hola-${b.dataset.conoce}.webp`;
+    video.src = `/mascotas/hola-${b.dataset.conoce}.mp4`;
+    video.setAttribute('aria-label', b.dataset.nombre + ' se presenta. Video con subtítulos.');
+    ventana.showModal();
+    void video.play().catch(() => {});
+  }));
+  document.querySelector<HTMLButtonElement>('#vm-cerrar')!.onclick = () => ventana.close();
+  ventana.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+</script>

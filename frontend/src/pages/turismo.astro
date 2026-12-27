@@ -2,6 +2,7 @@
 import Clima from '../components/Clima.astro';
 import Pie from '../components/Pie.astro';
 import Visor from '../components/Visor.astro';
+import VideoMascota from '../components/VideoMascota.astro';
 import Mascota from '../components/Mascota.astro';
 import MapaMindo from '../components/MapaMindo.astro';
 import SiteNav from '../components/SiteNav.astro';
@@ -305,6 +306,7 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
 </main>
 <Pie nota="Las fotos de restaurantes se muestran desde sus fuentes públicas originales y llevan su crédito."/>
 <Visor/>
+<VideoMascota/>
 <script>
   import { refrescar } from '../scripts/interfaz';
   const track=document.querySelector<HTMLElement>('#gallery-track')!;
