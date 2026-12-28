@@ -12,6 +12,7 @@ const paginas = [
   { id: 'turismo', texto: 'Turismo', href: '/turismo/' },
   { id: 'naturaleza', texto: 'Naturaleza', href: '/naturaleza/' },
 ];
+const destino = section === 'alcantarillado' ? paginas[1] : section === 'turismo' ? paginas[0] : null;
 const partes = {
   alcantarillado: [['Territorio','recorrido-satelital'],['Evidencias','historia'],['Mapa','territorio'],['Sectores','afectaciones'],['Reportes','reportes'],['Drenaje','simulaciones'],['Fuentes','fuentes']],
   turismo: [['Galería','galeria'],['Los Bancos','los-bancos'],['Mindo','mindo'],['Gastronomía','gastronomia'],['Historia','historia-local'],['Clima','clima']],
@@ -28,9 +29,10 @@ const partes = {
       <span>San Miguel <strong>de los Bancos</strong></span>
     </a>}
     <div class="paginas">
-      {paginas.map(p=><a href={p.href} aria-current={p.id===section?'page':undefined}>{p.texto}</a>)}
+      {paginas.map(p=><a href={p.href} class:list={[{ "cross-section": p.id===destino?.id }]} aria-current={p.id===section?'page':undefined}>{p.texto}{p.id===destino?.id && <span aria-hidden="true"> →</span>}</a>)}
     </div>
     <div class="nav-lado">
+      {destino && <a class="cross-section cross-mobile" href={destino.href}>{destino.texto} <span aria-hidden="true">→</span></a>}
       <a href="/en/" class="idioma" lang="en" aria-label="English guide">EN</a>
       <a href="/#registrar" class="canton-cta">Reportar</a>
       <button id="menu-trigger" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Menú de navegación"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></button>
@@ -68,5 +70,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.con
     html:not(#_#_) body .canton-nav .canton-brand.brand-nueva img{width:31px!important;height:31px!important}
     html:not(#_#_) body .canton-nav .brand-nueva .brand-desktop,html:not(#_#_) body .canton-nav .brand-nueva .brand-region{display:none!important}
     html:not(#_#_) body .canton-nav .brand-nueva .brand-mobile{display:block!important;overflow:hidden;text-overflow:ellipsis}
+  }
+  html:not(#_#_) body .canton-nav a.cross-section{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;align-self:center;min-height:38px;padding:0 15px!important;border:1px solid #0071e3!important;border-radius:980px!important;background:#0071e3!important;color:#fff!important;font:650 14px/1.15 'Inter Variable',sans-serif!important;white-space:nowrap;text-decoration:none!important;transition:background .18s ease}
+  html:not(#_#_) body .canton-nav .cross-section:hover{background:#0059b8!important}
+  html:not(#_#_) body .canton-nav .cross-section:focus-visible{outline:2px solid #0071e3;outline-offset:3px}
+  html:not(#_#_) body .canton-nav a.cross-mobile{display:none!important}
+  @media(max-width:920px){
+    html:not(#_#_) body .canton-nav a.cross-mobile{display:inline-flex!important;min-height:40px;padding:0 12px!important;font-size:12px!important;margin-right:5px}
+  }
+  @media(max-width:360px){
+    html:not(#_#_) body .canton-nav:has(.cross-mobile) .brand-nueva .brand-text{display:none!important}
+    html:not(#_#_) body .canton-nav:has(.cross-mobile) .brand-nueva{margin-right:auto}
   }
 </style>

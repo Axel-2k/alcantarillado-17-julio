@@ -747,3 +747,9 @@ html:not(#_#_) body :is(#_#_,.tour-hero) .hero-links .hero-plain{background:#000
 html:not(#_#_) body :is(#_#_,.site-navigation) .canton-cta.canton-cta{font-size:14px!important;min-height:30px!important;padding:0 14px!important}
 html:not(#_#_) body :is(#_,.food-section) .food-actions .chevron{display:none!important}
 html:not(#_#_) body :is(#_,.experience-list) article>a::after{content:""!important;flex:none!important;width:7px!important;height:7px!important;margin:1px 0 0 5px!important;border:solid currentColor!important;border-width:1.8px 1.8px 0 0!important;transform:rotate(45deg)!important}
+
+/* Accesos directos entre las dos experiencias. */
+html:not(#_#_) body :is(#_#_,.satellite-journey,.tour-hero) a.cross-hero{display:inline-flex!important;align-items:center;justify-content:center;min-height:48px!important;padding:0 20px!important;border-radius:980px!important;border:1px solid #fff!important;background:#0071e3!important;color:#fff!important;font:650 15px/1.2 'Inter Variable',sans-serif!important;white-space:nowrap;text-decoration:none!important}
+html:not(#_#_) body :is(#_#_,.satellite-journey,.tour-hero) a.cross-hero:hover{background:#0059b8!important}
+html:not(#_#_) body :is(#_#_,.satellite-journey,.tour-hero) a.cross-hero:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+@media(max-width:730px){html:not(#_#_) body :is(#_#_,.satellite-journey) .sat-controls{flex-wrap:wrap!important;justify-content:center!important;padding:0 12px!important;gap:8px!important}html:not(#_#_) body :is(#_#_,.satellite-journey,.tour-hero) a.cross-hero{min-height:44px!important;padding:0 16px!important;font-size:14px!important}}
