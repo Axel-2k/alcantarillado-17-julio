@@ -6,6 +6,7 @@ import '../styles/fluido.css';
 import '../styles/vitrina.css';
 interface Props { section: 'alcantarillado' | 'turismo' | 'naturaleza' }
 const { section } = Astro.props;
+const identidad = section === 'turismo' ? { nombre: 'Turismo', corto: 'Turismo', icono: '/marca/turismo.webp', href: '/turismo/' } : section === 'alcantarillado' ? { nombre: 'Alcantarillado en Alerta', corto: 'Alcantarillado', icono: '/marca/alcantarillado.webp', href: '/' } : null;
 const paginas = [
   { id: 'alcantarillado', texto: 'Alcantarillado', href: '/' },
   { id: 'turismo', texto: 'Turismo', href: '/turismo/' },
@@ -19,10 +20,13 @@ const partes = {
 ---
 <div class="site-navigation">
   <nav class="canton-nav" aria-label="Navegación principal">
-    <a href="/" class="canton-brand" aria-label="Inicio, San Miguel de los Bancos">
+    {identidad ? <a href={identidad.href} class="canton-brand brand-nueva" aria-label={identidad.nombre + ' · San Miguel de los Bancos y Mindo'}>
+      <img src={identidad.icono} alt="" width="256" height="256" fetchpriority="high"/>
+      <span class="brand-text"><strong class="brand-desktop">{identidad.nombre}</strong><strong class="brand-mobile">{identidad.corto}</strong><span class="brand-region">San Miguel de los Bancos y Mindo</span></span>
+    </a> : <a href="/" class="canton-brand" aria-label="Inicio, San Miguel de los Bancos">
       <img src="/escudo-smb.webp" alt="" width="207" height="200" fetchpriority="high" />
       <span>San Miguel <strong>de los Bancos</strong></span>
-    </a>
+    </a>}
     <div class="paginas">
       {paginas.map(p=><a href={p.href} aria-current={p.id===section?'page':undefined}>{p.texto}</a>)}
     </div>
@@ -51,3 +55,18 @@ links.addEventListener('click',e=>{if((e.target as Element).closest('a'))toggle(
 document.addEventListener('pointerdown',e=>{if(links.classList.contains('expanded')&&!(e.target as Element).closest('.site-navigation'))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('expanded')){toggle(false);trigger.focus()}});
 </script>
+
+<style is:global>
+  html:not(#_#_) body .canton-nav .canton-brand.brand-nueva{max-width:none!important;white-space:nowrap!important;gap:8px!important;flex-shrink:0}
+  html:not(#_#_) body .canton-nav .canton-brand.brand-nueva img{width:36px!important;height:36px!important;object-fit:contain;flex-shrink:0}
+  html:not(#_#_) body .canton-nav .brand-nueva .brand-text{display:flex!important;flex-direction:column;gap:2px;line-height:1.12}
+  html:not(#_#_) body .canton-nav .brand-nueva .brand-desktop{display:block!important;font-size:13px!important;font-weight:650!important}
+  html:not(#_#_) body .canton-nav .brand-nueva .brand-mobile{display:none!important}
+  html:not(#_#_) body .canton-nav .brand-nueva .brand-region{display:block!important;font-size:10px!important;opacity:.78;font-weight:500}
+  @media(max-width:920px){
+    html:not(#_#_) body .canton-nav .canton-brand.brand-nueva{min-width:0;flex-shrink:1;overflow:hidden;gap:6px!important}
+    html:not(#_#_) body .canton-nav .canton-brand.brand-nueva img{width:31px!important;height:31px!important}
+    html:not(#_#_) body .canton-nav .brand-nueva .brand-desktop,html:not(#_#_) body .canton-nav .brand-nueva .brand-region{display:none!important}
+    html:not(#_#_) body .canton-nav .brand-nueva .brand-mobile{display:block!important;overflow:hidden;text-overflow:ellipsis}
+  }
+</style>

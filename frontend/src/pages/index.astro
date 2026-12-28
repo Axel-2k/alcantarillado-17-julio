@@ -32,11 +32,11 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Documenta problemas de alcantarillado y drenaje en el cantón San Miguel de los Bancos. Prepara una ficha con ubicación, fecha y fotografía." />
-    <link rel="icon" href="/escudo-smb.webp" type="image/webp" />
+    <link rel="icon" href="/marca/alcantarillado.webp" type="image/webp" />
     <link rel="canonical" href="https://alcantarillado-en-alerta-smb.vercel.app/" />
-    <meta property="og:title" content="Alcantarillado en Alerta SMB" />
+    <meta property="og:title" content="Alcantarillado en Alerta · San Miguel de los Bancos y Mindo" />
     <meta property="og:url" content="https://alcantarillado-en-alerta-smb.vercel.app/" />
-    <meta property="og:image" content="https://alcantarillado-en-alerta-smb.vercel.app/turismo/smb-parque.webp"/><title>Alcantarillado en Alerta SMB · San Miguel de los Bancos</title>
+    <meta property="og:image" content="https://alcantarillado-en-alerta-smb.vercel.app/turismo/smb-parque.webp"/><title>Alcantarillado en Alerta · San Miguel de los Bancos y Mindo</title>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3" href="#contenido">Saltar al contenido</a>
@@ -152,7 +152,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       </section>
     </main>
 
-    <Pie/>
+    <Pie section="alcantarillado"/>
     <Visor/>
     <VideoMascota/>
   </body>
@@ -393,7 +393,7 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
     if (!form.reportValidity()) return;
     const valor = (name:string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0].text;
     ficha.replaceChildren(
-      texto('h1','','Alcantarillado en Alerta SMB'),
+      texto('h1','','Alcantarillado en Alerta · San Miguel de los Bancos y Mindo'),
       texto('p','','San Miguel de los Bancos · Ficha vecinal del ' + new Date().toLocaleDateString('es-EC') + (fichaActual ? ' · '+fichaActual : '')),
       texto('h2','',valor('calle_id')),
       texto('p','',valor('tipo') + ' · ' + valor('gravedad')),
