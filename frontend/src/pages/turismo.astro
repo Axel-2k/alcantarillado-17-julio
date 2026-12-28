@@ -226,7 +226,7 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
 <header><SiteNav section="turismo"/></header>
 <main id="contenido-turismo">
   <section class="tour-hero" aria-labelledby="tour-title">
-    <div class="tour-hero-photo"><TourPhoto foto={f.valle} priority={true}/></div>
+    <div class="tour-hero-photo"><TourPhoto foto={f.nubes} priority={true}/></div>
     <div class="tour-hero-content"><h1 id="tour-title">El lado verde<br/>de Ecuador.</h1><p class="hero-description">San Miguel de los Bancos y Mindo. Entre montañas, ríos y bosque nublado.</p><div class="hero-links"><a class="button primary" href="#destinos">Explorar el cantón <span aria-hidden="true"><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a><a class="hero-plain" href="#gastronomia">Dónde comer <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></div></div>
   </section>
   <section class="destination-nav" id="destinos" aria-label="Destinos">
@@ -244,7 +244,7 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
       </div>
     </div>
     <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Fotografías del cantón; puedes deslizar o usar las flechas">
-      {[f.nubes,f.saltarin,f.heliconia,f.tigana,f.guarumo,f.mariposa].map((foto)=><div class="gallery-slide"><TourPhoto foto={foto}/></div>)}
+      {[f.valle,f.saltarin,f.heliconia,f.tigana,f.guarumo,f.mariposa].map((foto)=><div class="gallery-slide"><TourPhoto foto={foto}/></div>)}
     </div>
     <div class="gallery-bottom"><span class="gallery-hint">Desliza para ver más fotografías</span><div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div><span id="gallery-status" class="gallery-sr" role="status"></span></div>
   </section>

@@ -789,3 +789,6 @@ html:not(#_#_#_#_#_) body .hero-links .hero-plain{gap:0!important}
 html:not(#_#_#_#_) body .sat-stage .sat-controls{transition:opacity .3s cubic-bezier(.23,1,.32,1)!important}
 html:not(#_#_#_#_) body .sat-stage.sin-botones .sat-controls:not(:has(:focus-visible)){opacity:0!important;pointer-events:none!important}
 html:not(#_#_#_#_) body .sat-stage.sin-botones .sat-controls:not(:has(:focus-visible)) :is(a,button){pointer-events:none!important}
+/* Portada de Turismo: verde vivo arriba, oscuro solo donde va el texto */
+html:not(#_#_#_#_) body .tour-hero-photo .tour-image::after{background:linear-gradient(#0000 30%,#0000004d 52%,#000000b8 88%,#000000d9)!important}
+html:not(#_#_#_#_) body .tour-hero-photo img{object-position:50% 50%!important}
