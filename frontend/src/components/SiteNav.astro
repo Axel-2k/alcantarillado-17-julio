@@ -41,7 +41,7 @@ const partes = {
   </nav>
   <div id="site-links">
     <strong class="local-titulo">{paginas.find(p=>p.id===section)!.texto}</strong>
-    <div class="menu-paginas">{paginas.map(p=><a href={p.href} aria-current={p.id===section?'page':undefined}>{p.texto}</a>)}<a href="/en/" lang="en">English</a></div>
+    <div class="menu-paginas">{paginas.map(p=><a href={p.href} aria-current={p.id===section?'page':undefined}>{p.texto}</a>)}<a href="/#registrar">Crear un reporte</a><a href="/en/" lang="en">English</a></div>
     <nav class="seg secciones" aria-label="Secciones de esta página">
       {partes.map(([texto,id])=><a class="seg-item" href={'#'+id}>{texto}</a>)}
     </nav>
@@ -72,23 +72,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.con
     html:not(#_#_) body .canton-nav .brand-nueva .brand-desktop,html:not(#_#_) body .canton-nav .brand-nueva .brand-region{display:none!important}
     html:not(#_#_) body .canton-nav .brand-nueva .brand-mobile{display:block!important;overflow:hidden;text-overflow:ellipsis}
   }
-  /* Interruptor entre las dos páginas: solo donde no cabe el menú completo */
+  /* Celular: logo, las dos páginas en texto y el menú */
   html:not(#_#_) body .canton-nav .cambio{display:none}
   @media(max-width:920px){
-    html:not(#_#_) body .canton-nav:has(.cambio) .brand-nueva .brand-text{display:none!important}
+    html:not(#_#_) body .canton-nav:has(.cambio) .brand-nueva .brand-text,html:not(#_#_#_#_) body .canton-nav:has(.cambio) .canton-cta.canton-cta{display:none!important}
     html:not(#_#_) body .canton-nav:has(.cambio) .canton-brand.brand-nueva{flex-shrink:0;overflow:visible}
     html:not(#_#_) body .canton-nav:has(.cambio) .paginas{display:none!important}
-    html:not(#_#_) body .canton-nav .cambio{display:flex;align-items:center;flex:none;margin-right:auto;padding:2px;border-radius:980px;background:#7676803d}
-    html:not(#_#_) body .canton-nav .cambio a{position:relative;display:flex;align-items:center;box-sizing:border-box;min-height:30px;padding:2px 12px 0;border-radius:980px;color:#f5f5f7;font-size:13px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;transition:transform .16s cubic-bezier(.23,1,.32,1)}
-    html:not(#_#_) body .canton-nav .cambio a::after{content:"";position:absolute;inset:-7px 0}
-    html:not(#_#_) body .canton-nav .cambio a[aria-current]{background:#636366}
-    html:not(#_#_) body .canton-nav .cambio a:active{transform:scale(.97)}
+    html:not(#_#_) body .canton-nav .cambio{display:flex;flex:none;gap:26px;margin:0 auto}
+    html:not(#_#_) body .canton-nav .cambio a{display:flex;align-items:center;min-height:44px;color:#a1a1a6;font-size:15px;font-weight:400;letter-spacing:-.012em;text-decoration:none}
+    html:not(#_#_) body .canton-nav .cambio a[aria-current]{color:#f5f5f7;font-weight:600}
     html:not(#_#_) body .canton-nav .cambio a:focus-visible{outline:2px solid #2997ff;outline-offset:2px}
   }
-  @media(max-width:480px){
-    html:not(#_#_) body .canton-nav:has(.cambio){padding:0 16px!important;gap:8px!important}
-    html:not(#_#_) body .canton-nav .cambio a{padding:2px 10px 0;font-size:12.5px}
-    html:not(#_#_) body .canton-nav:has(.cambio) .canton-cta.canton-cta{padding:0 12px!important;font-size:12.5px!important}
-  }
-  @media(max-width:374px){html:not(#_#_#_#_) body .canton-nav:has(.cambio) .canton-cta.canton-cta{display:none!important}}
 </style>
