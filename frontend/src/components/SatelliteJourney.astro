@@ -54,8 +54,18 @@
     highlight(name==='San Miguel de los Bancos'&&pct?4:Math.max(0,Array.from(steps).findIndex(o=>o.text===name)));
     place.textContent=name;detail.textContent=description;progress.style.transform='scaleX('+pct/100+')';
   };
+  // Los botones se esconden mientras corre el recorrido y vuelven al mover la página.
+  let espera=0,desde=0;
+  function esconder(si:boolean){clearTimeout(espera);desde=performance.now();stage.classList.toggle('sin-botones',si)}
+  function mostrar(){
+    if(!active||performance.now()-desde<600)return;
+    clearTimeout(espera);stage.classList.remove('sin-botones');
+    espera=window.setTimeout(()=>{if(active)stage.classList.add('sin-botones')},2500);
+  }
+  for(const e of ['scroll','touchmove','pointerdown','mousemove','wheel','keydown'])window.addEventListener(e,mostrar,{passive:true});
   function button(running:boolean,label:string){
     active=running;btnText.textContent=label;icon.querySelector('path')!.setAttribute('d',running?'M3 2h4v12H3zM10 2h4v12h-4z':'M3 1.5v13L14 8z');btn.setAttribute('aria-label',label);
+    esconder(running);
   }
   async function setup(){
     const L=await library();
