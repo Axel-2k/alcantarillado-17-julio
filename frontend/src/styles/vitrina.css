@@ -792,3 +792,4 @@ html:not(#_#_#_#_) body .sat-stage.sin-botones .sat-controls:not(:has(:focus-vis
 /* Portada de Turismo: verde vivo arriba, oscuro solo donde va el texto */
 html:not(#_#_#_#_) body .tour-hero-photo .tour-image::after{background:linear-gradient(#0000 30%,#0000004d 52%,#000000b8 88%,#000000d9)!important}
 html:not(#_#_#_#_) body .tour-hero-photo img{object-position:50% 50%!important}
+@media(max-width:374px){html:not(#_#_#_#_) body .satellite-journey .sat-hud.sat-hud{bottom:146px!important}}
