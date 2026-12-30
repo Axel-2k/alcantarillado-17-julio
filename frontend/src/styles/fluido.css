@@ -133,3 +133,13 @@ html body .rain-lab>div:first-child{max-width:720px;margin:0 0 32px}
 html body .rain-lab .demo p,html body .rain-lab .demo small{color:inherit}
 html body .rain-lab .demo small{font-weight:450;opacity:.8}
 html body .rain-lab #modelo{margin-top:36px}
+
+/* Alternativa móvil: la secuencia de fotos no depende del códec ni del autoplay. */
+@media(max-width:760px){
+  .entrada-escena.movil-fallback:not(.con-video) .inicio{transition:opacity .45s ease,transform .5s var(--ease-out)}
+  .entrada-escena.movil-fallback:not(.con-video)[data-paso='2'] .inicio,
+  .entrada-escena.movil-fallback:not(.con-video)[data-paso='3'] .inicio{opacity:0}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  .entrada-escena.movil-fallback:not(.con-video) .inicio{transition:none}
+}

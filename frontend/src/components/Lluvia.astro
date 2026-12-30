@@ -16,6 +16,7 @@
   const demo = document.querySelector<HTMLElement>('.demo')!;
   const lienzo = demo.querySelector('canvas')!;
   const c = lienzo.getContext('2d')!;
+  const movil = matchMedia('(max-width:760px)').matches;
   const texto = demo.querySelector<HTMLElement>('figcaption p')!;
   const botones = demo.querySelectorAll<HTMLButtonElement>('.seg-item');
   const TEXTOS = ['Las calles están secas.', 'El agua empieza a correr junto a los bordillos.', 'Llega más agua de la que puede salir y las calles se cubren.'];
@@ -24,10 +25,10 @@
   type Gota = { x: number; y: number; z: number };
   let gotas: Gota[] = [], nivel = 0, fuerza = 0, cuadro = 0, antes = 0, visible = false;
   const medir = () => {
-    const d = Math.min(devicePixelRatio, 2);
+    const d = Math.min(devicePixelRatio, movil ? 1.5 : 2);
     lienzo.width = lienzo.clientWidth * d; lienzo.height = lienzo.clientHeight * d;
     c.setTransform(d, 0, 0, d, 0, 0);
-    const n = Math.round(lienzo.clientWidth / 3.2);
+    const n = Math.round(lienzo.clientWidth / (movil ? 4 : 3.2));
     gotas = Array.from({ length: n }, () => ({ x: Math.random() * 1.2 - .1, y: Math.random(), z: Math.random() }));
   };
   function pintar(t: number) {
@@ -49,7 +50,8 @@
     }
     if (visible && (nivel || fuerza > .004)) pedir();
   }
-  const pedir = () => { if (!cuadro && !sinMovimiento()) cuadro = requestAnimationFrame(pintar); };
+  const pedir = () => { if (!cuadro && !sinMovimiento() && (!movil || !document.hidden)) cuadro = requestAnimationFrame(pintar); };
+  if (movil) document.addEventListener('visibilitychange', () => { antes=performance.now(); if (!document.hidden && visible) pedir(); });
   new ResizeObserver(() => { medir(); pedir(); }).observe(lienzo);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; antes = performance.now(); if (visible) pedir(); }).observe(demo);
   botones.forEach((b, i) => b.addEventListener('click', () => {

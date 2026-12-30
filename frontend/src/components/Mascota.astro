@@ -17,15 +17,27 @@ const { quien, alt, class: clase, quieta = false, nombre = quien[0].toUpperCase(
     const v = m.querySelector('video'), b = m.querySelector('button')!;
     if (!v) return;
     const normal = v.dataset.src!;
-    let visible = false, pausa = false, espera = 0, actual = normal, unaVez = false;
+    const movil = matchMedia('(max-width:760px)').matches;
+    let visible = false, pausa = false, espera = 0, actual = normal, unaVez = false, bloqueada = false;
+    const nombre = b.getAttribute('aria-label')?.replace('Pausar la animación de ', '') || 'mascota';
     const seguir = () => {
       clearTimeout(espera);
-      if (!visible || pausa || sinMovimiento()) { v.pause(); return; }
+      if (!visible || pausa || sinMovimiento() || (movil && document.hidden)) { v.pause(); return; }
       if (v.getAttribute('src') !== actual) v.src = actual;
-      void v.play().then(() => { m.classList.add('viva'); b.disabled = false; }).catch(() => {});
+      void v.play().then(() => {
+        if (movil) { bloqueada = false; b.setAttribute('aria-label', 'Pausar la animación de ' + nombre); }
+        m.classList.add('viva'); b.disabled = false;
+      }).catch(() => {
+        if (movil) { bloqueada = true; m.classList.remove('viva'); b.disabled = false; b.setAttribute('aria-label', 'Reproducir la animación de ' + nombre); }
+      });
     };
     v.addEventListener('ended', () => { if (unaVez) { unaVez = false; actual = normal; } espera = window.setTimeout(seguir, 1800); });
-    b.addEventListener('click', () => { pausa = !pausa; b.setAttribute('aria-pressed', String(pausa)); seguir(); });
+    b.addEventListener('click', () => {
+      pausa = movil && bloqueada ? false : !pausa;
+      b.setAttribute('aria-pressed', String(pausa)); seguir();
+      if (movil && pausa) b.setAttribute('aria-label', 'Reproducir la animación de ' + nombre);
+    });
+    if (movil) document.addEventListener('visibilitychange', seguir);
     // Otro gesto: «gesto» = archivo en /mascotas ('' vuelve al normal), «una» = solo una vez.
     m.addEventListener('gesto', e => {
       const { gesto, una } = (e as CustomEvent<{ gesto: string; una?: boolean }>).detail;

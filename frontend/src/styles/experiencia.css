@@ -354,3 +354,11 @@ body .civic-hero.solo-texto .civic-lead{font-size:clamp(17px,1.7vw,23px);line-he
 #modelo .prueba{border:1px solid var(--edge);border-radius:18px;padding:4px 20px}
 #modelo .prueba summary{min-height:56px;font-weight:620}
 #modelo .prueba .atlas-grid{padding:12px 0 24px}
+
+/* Safari y Chrome táctiles: entrada de la hoja sin depender de @starting-style. */
+@media(max-width:730px) and (prefers-reduced-motion:no-preference){
+  body dialog[open]:not(.arrastra){animation:hoja-movil-entrada .32s cubic-bezier(.23,1,.32,1)}
+  body dialog.arrastra{animation:none}
+  @keyframes hoja-movil-entrada{from{transform:translateY(24px);opacity:.1}to{transform:translateY(0);opacity:1}}
+  .visor-foto{touch-action:pan-y}
+}

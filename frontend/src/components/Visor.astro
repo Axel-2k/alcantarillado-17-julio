@@ -43,11 +43,27 @@
         await Promise.race([grande.decode().catch(() => {}), new Promise(r => setTimeout(r, 250))]);
       });
       void t.finished.finally(() => { grande.style.viewTransitionName = ''; dialogo.classList.remove('directo'); });
-    } else abrir();
+    } else {
+      abrir();
+      if (innerWidth <= 730 && !sinMovimiento() && typeof grande.animate === 'function') {
+        grande.animate([{opacity:.2,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}], {duration:260,easing:'cubic-bezier(.23,1,.32,1)'});
+      }
+    }
   }));
   document.querySelector<HTMLButtonElement>('#photo-close')!.onclick = () => dialogo.close();
   document.querySelector<HTMLButtonElement>('#foto-antes')!.onclick = () => ir(-1);
   document.querySelector<HTMLButtonElement>('#foto-luego')!.onclick = () => ir(1);
+  let inicio: { x:number; y:number } | null = null;
+  grande.addEventListener('touchstart', e => {
+    if (innerWidth <= 730 && e.touches.length === 1) inicio = {x:e.touches[0].clientX,y:e.touches[0].clientY};
+  }, {passive:true});
+  grande.addEventListener('touchend', e => {
+    if (!inicio || grupo.length < 2) { inicio = null; return; }
+    const t = e.changedTouches[0], dx = t.clientX-inicio.x, dy = t.clientY-inicio.y;
+    inicio = null;
+    if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.3) ir(dx<0?1:-1);
+  }, {passive:true});
+  grande.addEventListener('touchcancel', () => { inicio = null; });
   dialogo.addEventListener('keydown', e => {
     if (grupo.length < 2) return;
     if (e.key === 'ArrowRight') ir(1, true);
