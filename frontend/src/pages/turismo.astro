@@ -1,4 +1,5 @@
 ---
+import Relato from '../components/Relato.astro';
 import Clima from '../components/Clima.astro';
 import Pie from '../components/Pie.astro';
 import Visor from '../components/Visor.astro';
@@ -38,7 +39,7 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
 <header><SiteNav section="turismo"/></header>
 <main id="contenido-turismo">
   <section class="tour-hero" aria-labelledby="tour-title">
-    <div class="tour-hero-photo"><TourPhoto foto={f.nubes} priority={true}/></div>
+    <div class="tour-hero-photo"><TourPhoto foto={f.bruma} priority={true}/></div>
     <div class="tour-hero-content"><h1 id="tour-title">El lado verde<br/>de Ecuador.</h1><p class="hero-description">San Miguel de los Bancos y Mindo. Entre montañas, ríos y bosque nublado.</p><div class="hero-links"><a class="button primary" href="#destinos">Explorar el cantón <span aria-hidden="true"><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a><a class="hero-plain" href="#gastronomia">Dónde comer <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></div></div>
   </section>
   <section class="destination-nav" id="destinos" aria-label="Destinos">
@@ -56,7 +57,7 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
       </div>
     </div>
     <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Fotografías del cantón; puedes deslizar o usar las flechas">
-      {[f.vistaBancos,f.calleMindo,f.valle,f.colibriMilpe,f.puenteMindo,f.saltarin,f.iglesiaMindo,f.laderasMindo,f.aveMilpe,f.heliconia,f.tigana,f.guarumo,f.mariposa].map((foto)=><div class="gallery-slide"><TourPhoto foto={foto}/></div>)}
+      {[f.parque,f.amor,f.aerea,f.colibriMilpe,f.rioBlanco,f.colibries,f.heliconia,f.iglesia,f.bruma].map((foto)=><div class="gallery-slide"><TourPhoto foto={foto}/></div>)}
     </div>
     <div class="gallery-bottom"><span class="gallery-hint">Desliza para ver más fotografías</span><div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div><span id="gallery-status" class="gallery-sr" role="status"></span></div>
   </section>
@@ -65,7 +66,7 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
     <div class="section-intro"><div><h2>San Miguel de los Bancos.</h2></div><p>Recorre el centro, contempla el valle del Río Blanco y descubre cómo la vida de la ciudad se encuentra con el bosque. Empieza por estos lugares.</p></div>
     <div class="bancos-layout">
       <div class="park-feature"><div class="park-photos"><TourPhoto foto={f.parque} class="park-current"/><TourPhoto foto={f.parque2023} class="park-context"/></div><h3>El punto de encuentro</h3><p>El parque central, en la calle 17 de Julio y Marco Jaramillo, es una plaza pública dedicada a las actividades recreativas.</p><a class="underlink" href={'https://www.google.com/maps/search/?api=1&query=Parque+Central+San+Miguel+de+los+Bancos&query_place_id=ChIJXakBS5CdKo4RJKFVMakz8m0'} target="_blank" rel="noopener">Ubicar el parque <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></div>
-      <div class="bancos-secondary"><TourPhoto foto={f.milpe}/><div class="small-copy"><h3>Aves entre las hojas</h3><p>Milpe forma parte de la oferta de aviturismo del cantón; la fotografía muestra un tucán del Chocó registrado allí.</p><a class="underlink" href={maps('Milpe Bird Sanctuary San Miguel de los Bancos Ecuador')} target="_blank" rel="noopener">Explorar Milpe <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></div></div>
+      <div class="bancos-secondary"><TourPhoto foto={f.colibriMilpe}/><div class="small-copy"><h3>Aves entre las hojas</h3><p>En Milpe, la luz revela los tonos violetas y verdes de la coroneta aterciopelada. Busca este colibrí entre las flores del bosque.</p><a class="underlink" href={maps('Milpe Bird Sanctuary San Miguel de los Bancos Ecuador')} target="_blank" rel="noopener">Explorar Milpe <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></div></div>
     </div>
     <h3 class="subtitulo" id="actividades">Más cosas para hacer</h3>
     <div class="experience-list">{[
@@ -82,6 +83,7 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
   <section class="tour-section cascada-amor" id="cascada-del-amor" aria-labelledby="cascada-titulo">
     <div><h2 id="cascada-titulo">La Cascada<br/>del Amor.</h2><p>Los vecinos cuentan que las parejas venían aquí a escaparse un rato. El nombre también recuerda una fecha: Los Bancos se hizo cantón un 14 de febrero.</p>
     <div class="acciones-linea"><a class="button primary" href={maps('Cascada del Amor San Miguel de los Bancos Ecuador')} target="_blank" rel="noopener">Cómo llegar</a><button type="button" class="underlink" data-locate="Cascada del Amor San Miguel de los Bancos Ecuador">Ver en el mapa</button></div></div>
+    <TourPhoto foto={f.amor} class="amor-retrato"/>
     <dl class="datos"><div><dt>Dónde</dt><dd>Junto al río Blanco, a unos 6 o 7 km de la cabecera cantonal. Se llega cruzando un puente.</dd></div><div><dt>Qué hacer</dt><dd>Caminar por el sendero, mirar aves y comer en el comedor comunitario.</dd></div><div><dt>Costo</dt><dd>Entrada gratuita y cerca de 1 dólar por parquear, según la prensa en 2023. Confírmalo antes de ir.</dd></div><div><dt>Cuidado</dt><dd>Si llueve fuerte, no entres al agua: los ríos de la zona pueden crecer rápido.</dd></div></dl>
     <p class="fuentes-linea">Fuentes: <a href={fuentes.cascada} target="_blank" rel="noopener">El Telégrafo</a> · <a href={fuentes.norte} target="_blank" rel="noopener">El Norte</a></p>
   </section>
@@ -100,7 +102,7 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
     <div class="tour-section mindo-inner">
     <Mascota quien="quinde" nombre="Quinde" class="mascota-ruta" alt="Quinde, un colibrí verde con sombrero y binoculares, saluda con el ala"><p><strong>Soy Quinde, el colibrí.</strong> Bienvenido a Mindo. Camina despacio y sin ruido: así nos ves mejor.</p></Mascota>
     <div class="section-intro"><div><h2>El bosque,<br/>sin prisa.</h2></div><p>Visita la parroquia rural del cantón y adéntrate en su bosque protector. Los senderos, el avistamiento de aves y las experiencias de cacao hacen que cada viaje sea diferente.</p></div>
-    <div class="mindo-grid"><article class="mindo-feature"><TourPhoto foto={f.cascada}/><h3>Agua en movimiento</h3><p>El entorno de Mindo-Nambillo ofrece recorridos entre ríos y cascadas. Prioriza rutas señalizadas y guías locales.</p><a class="underlink" href={maps('Santuario de Cascadas Mindo Nambillo Ecuador')} target="_blank" rel="noopener">Buscar cascadas <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></article><div class="mindo-stories"><article><TourPhoto foto={f.plaza}/><h3>Pasea por el pueblo</h3><p>Descubre cafeterías, restaurantes y los pequeños comercios de la localidad.</p><a class="underlink" href={maps('Parque Central Mindo Ecuador')} target="_blank" rel="noopener">Ver el centro <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></article><article><TourPhoto foto={f.panorama}/><h3>Un paisaje para mirar despacio</h3><p>El bosque nublado es hogar de una extraordinaria diversidad de aves, mariposas y plantas.</p></article></div></div>
+    <div class="mindo-grid"><article class="mindo-feature"><TourPhoto foto={f.colibries}/><h3>Agua en movimiento</h3><p>El entorno de Mindo-Nambillo ofrece recorridos entre ríos y cascadas. Prioriza rutas señalizadas y guías locales.</p><a class="underlink" href={maps('Santuario de Cascadas Mindo Nambillo Ecuador')} target="_blank" rel="noopener">Buscar cascadas <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></article><div class="mindo-stories"><article><TourPhoto foto={f.plaza}/><h3>Pasea por el pueblo</h3><p>Descubre cafeterías, restaurantes y los pequeños comercios de la localidad.</p><a class="underlink" href={maps('Parque Central Mindo Ecuador')} target="_blank" rel="noopener">Ver el centro <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></article><article><TourPhoto foto={f.aerea}/><h3>Un paisaje para mirar despacio</h3><p>El bosque nublado es hogar de una extraordinaria diversidad de aves, mariposas y plantas.</p></article></div></div>
     <Mascota quien="oli" nombre="Oli" class="mascota-oli" alt="Oli, un olinguito de pelaje café con bufanda y linterna"><p><strong>Soy Oli, el olinguito.</strong> De noche salgo a comer frutas. De día te presto este mapa.</p></Mascota>
     <MapaMindo/>
     <div class="mindo-facts"><div><strong>500</strong><span>variedades de aves*</span></div><div><strong>170+</strong><span>especies de orquídeas*</span></div><div><strong>90</strong><span>tipos de mariposas*</span></div><p>*Cifras aproximadas recogidas por la <a href={fuentes.provincia} target="_blank" rel="noopener">guía de turismo de Pichincha</a> para el ecosistema de Mindo.</p></div>
@@ -115,7 +117,7 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
     <dialog id="where"><div class="visor-cabeza"><h3></h3><form method="dialog"><button class="smb-tool">Cerrar</button></form></div><iframe title="Búsqueda de ubicación en Google Maps" width="100%" height="360" loading="lazy"></iframe></dialog><p class="food-note">Selección informativa, no patrocinada. Los negocios pueden cambiar de ubicación o de horarios.</p>
   </section>
   <PlaceAlbums/>
-  <section class="history-section" id="historia-local"><div class="tour-section history-inner"><div><h2>Historia de San Miguel de los Bancos.</h2><p>De senderos entre el bosque a cabecera cantonal: una historia de viajeros, familias agricultoras y vecinos que dieron forma a una ciudad en el noroccidente de Pichincha.</p><p class="history-dates"><a href="#historia-mindo">Conocer también la historia de Mindo ↓</a></p><dl class="timeline">
+  <section class="history-section" id="historia-local"><div class="tour-section history-inner"><div><h2>Historia de San Miguel de los Bancos.</h2><p>De senderos entre el bosque a cabecera cantonal: una historia de viajeros, familias agricultoras y vecinos que dieron forma a una ciudad en el noroccidente de Pichincha.</p><Relato lugar="bancos"/><p class="history-dates"><a href="#historia-mindo">Conocer también la historia de Mindo ↓</a></p><dl class="timeline">
     <div><dt>Primeros pueblos</dt><dd>Yumbos y niguas vivieron en esta zona. Eran comerciantes y unían la Sierra con la Costa por senderos llamados culuncos.</dd></div>
     <div><dt>1935</dt><dd>Blanca Bolaños llega con su familia a los 12 años, cuando todavía no había casas. Es una de las colonizadoras que han contado cómo empezó el pueblo.</dd></div>
     <div><dt>«Los Bancos»</dt><dd>Según la tradición, los viajeros descansaban en troncos cortados que servían de bancos. Otra versión dice que Pedro Vicente Maldonado llamó al lugar «Los Tucos».</dd></div>
@@ -125,11 +127,12 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
     <div><dt>14 de febrero de 1991</dt><dd>Nace el cantón con el Decreto 115, en la presidencia de Rodrigo Borja. Por la fecha lo llaman «cantón del amor».</dd></div>
     <div><dt>1992</dt><dd>Se inaugura la vía Calacalí–La Independencia, que lo conecta mejor con Quito y la Costa.</dd></div>
     <div><dt>Cada 17 de julio</dt><dd>El cantón conmemora su aniversario con actividades culturales, deportivas y celebraciones populares. En septiembre también se honra a San Miguel Arcángel.</dd></div><div><dt>En la actualidad</dt><dd>La cabecera reúne comercios, servicios y comunidades rurales. El turismo de naturaleza, los ríos y el avistamiento de aves complementan las actividades productivas tradicionales.</dd></div>
-    </dl><p class="history-source">Fuentes: <a href={fuentes.historiaProvincial} target="_blank" rel="noopener">Pichincha es Turismo</a> · <a href={fuentes.colonos} target="_blank" rel="noopener">Periodismo Digital</a> · <a href={fuentes.resena} target="_blank" rel="noopener">Visita Ecuador</a> · <a href={fuentes.wikipedia} target="_blank" rel="noopener">Wikipedia</a> · <a href={fuentes.historia} target="_blank" rel="noopener">El Comercio</a> · <a href={fuentes.pdot} target="_blank" rel="noopener">Plan cantonal</a> · <a href={fuentes.arcangel} target="_blank" rel="noopener">Vaticano</a></p></div><div class="history-photos"><TourPhoto foto={f.vistaBancos}/><TourPhoto foto={f.iglesia}/></div></div></section>
+    </dl><p class="history-source">Fuentes: <a href={fuentes.historiaProvincial} target="_blank" rel="noopener">Pichincha es Turismo</a> · <a href={fuentes.colonos} target="_blank" rel="noopener">Periodismo Digital</a> · <a href={fuentes.resena} target="_blank" rel="noopener">Visita Ecuador</a> · <a href={fuentes.wikipedia} target="_blank" rel="noopener">Wikipedia</a> · <a href={fuentes.historia} target="_blank" rel="noopener">El Comercio</a> · <a href={fuentes.pdot} target="_blank" rel="noopener">Plan cantonal</a> · <a href={fuentes.arcangel} target="_blank" rel="noopener">Vaticano</a></p></div><div class="history-photos"><TourPhoto foto={f.rioBlanco}/><TourPhoto foto={f.iglesia}/></div></div></section>
   <section class="history-section history-mindo" id="historia-mindo" aria-labelledby="mindo-history-title">
     <div class="tour-section history-inner">
       <div><h2 id="mindo-history-title">Mindo: del bosque al mundo.</h2>
         <p>Una de las parroquias más antiguas del noroccidente de Pichincha, donde los caminos ancestrales, la vida rural y la conservación han marcado su identidad.</p>
+        <Relato lugar="mindo"/>
         <dl class="timeline">
           <div><dt>Antes de la República</dt><dd>El territorio fue habitado por los pueblos Yumbo y Nigua, vinculados al intercambio de productos entre la Costa y la Sierra. Sus rutas atravesaban una región de bosque y montaña.</dd></div>
           <div><dt>Alrededor de 1800</dt><dd>Según la reseña del GAD parroquial, el asentamiento creció con familias provenientes de Esmeraldas, Carchi y Colombia. Sus actividades incluían cultivos, recolección de productos del bosque y trabajo en haciendas.</dd></div>
@@ -143,9 +146,9 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
         <p class="history-source">Fuentes: <a href={fuentes.historiaMindo} target="_blank" rel="noopener">GAD Parroquial de Mindo</a> · <a href={fuentes.pdotMindo} target="_blank" rel="noopener">PDOT de Mindo 2023–2027</a> · <a href={fuentes.historiaProvincial} target="_blank" rel="noopener">Pichincha es Turismo</a></p>
       </div>
       <div class="history-photos">
-        <TourPhoto foto={f.calleMindo}/>
+        <TourPhoto foto={f.aerea}/>
         <TourPhoto foto={f.iglesiaMindo}/>
-        <TourPhoto foto={f.laderasMindo}/>
+        <TourPhoto foto={f.bruma}/>
       </div>
     </div>
   </section>
@@ -210,6 +213,10 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
 </script>
 </body></html>
 <style>
+#contenido-turismo #cascada-del-amor :global(.amor-retrato){grid-column:2;grid-row:1 / span 2;align-self:center}
+#contenido-turismo #cascada-del-amor :global(.amor-retrato .tour-image){display:block!important;aspect-ratio:3/4!important;height:auto!important;border-radius:24px!important}
+#contenido-turismo #cascada-del-amor :global(.amor-retrato img){object-fit:contain!important;aspect-ratio:3/4!important}
+@media(max-width:960px){#contenido-turismo #cascada-del-amor{grid-template-columns:minmax(0,1fr)!important}#contenido-turismo #cascada-del-amor :global(.amor-retrato){grid-column:1;grid-row:auto;width:min(100%,510px);margin:auto}}
 #where{margin:auto;width:min(92vw,760px);padding:24px;background:#fafaf8;color:#000000}#where::backdrop{background:#000000bb}.kind{display:flex;gap:14px;align-items:center;margin:20px 0}#total{font-size:14px;margin-bottom:20px}.food-actions{flex-wrap:wrap}button[data-locate]{cursor:pointer}
 
 @media(max-width:730px){.food-list .food-row{grid-template-columns:1fr;gap:12px}.food-list .food-actions{grid-column:auto}.food-gallery{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.food-photo-link img{aspect-ratio:1.5}.food-picture figcaption{font-size:11px}}
