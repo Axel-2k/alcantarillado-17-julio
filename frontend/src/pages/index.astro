@@ -1,4 +1,6 @@
 ---
+import Cine from '../components/Cine.astro';
+import { prohibido } from '../cortos';
 import Entrada from '../components/Entrada.astro';
 import Elenco from '../components/Elenco.astro';
 import Modelo from '../components/Modelo.astro';
@@ -155,6 +157,11 @@ const API = (import.meta.env.PUBLIC_API_URL || (import.meta.env.DEV ? 'http://lo
       <section class="corto" id="corto" aria-labelledby="corto-titulo">
         <div><h2 id="corto-titulo">Mira. Avisa.<br/>Cuida.</h2><p>Reji, Rocko y Tuco te cuentan en menos de 30 segundos por qué una rejilla limpia cuida a todo el barrio.</p><a class="button primary" href="#registrar">Reportar una rejilla</a><p class="corto-nota">Video y voces hechos con IA. Tiene subtítulos.</p></div>
         <video src="/media/corto-voces.mp4" poster="/media/corto-voces.webp" width="720" height="1280" controls playsinline preload="none" aria-label="Corto de las mascotas sobre las rejillas tapadas"></video>
+      </section>
+      <section class="cine-portada" id="prohibido" aria-labelledby="prohibido-titulo">
+        <Cine id="corto-prohibido" video="prohibido" titulo="Prohibido botar basura" dura="2:17" elenco="Con Tuco, Ñaño, Reji y todo el pueblo" guion={prohibido} lado="izquierda" nombre="Prohibido botar basura, corto animado de las mascotas">
+          <h2 id="prohibido-titulo">Un pueblo sin un solo tacho.</h2><p>Nadie puede botar basura y nadie explica por qué. Tuco bota un palito de helado y descubre qué hay debajo de las tablas de la plaza.</p>
+        </Cine>
       </section>
       <CantonPreview/>
       <section id="fuentes" class="civic-sources" aria-labelledby="sources-title">

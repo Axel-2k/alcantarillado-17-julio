@@ -1,5 +1,6 @@
 ---
-import Relato from '../components/Relato.astro';
+import Cine from '../components/Cine.astro';
+import { campo, minutitos } from '../cortos';
 import Clima from '../components/Clima.astro';
 import Pie from '../components/Pie.astro';
 import Visor from '../components/Visor.astro';
@@ -119,7 +120,12 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
   </section>
   <Chocolaterias/>
   <PlaceAlbums/>
-  <section class="history-section" id="historia-local"><div class="tour-section history-inner"><div><h2>Historia de San Miguel de los Bancos.</h2><p>De senderos entre el bosque a cabecera cantonal: una historia de viajeros, familias agricultoras y vecinos que dieron forma a una ciudad en el noroccidente de Pichincha.</p><Relato lugar="bancos"/><p class="history-dates"><a href="#historia-mindo">Conocer también la historia de Mindo ↓</a></p><dl class="timeline">
+  <section class="history-section" id="historia-local">
+    <div class="tour-section cine-banda"><Cine id="corto-campo" video="campo" titulo="Aquí siempre hay campo" dura="1:40" elenco="Con Tuco, Ñaño, Rocko y Reji" guion={campo} nombre="Aquí siempre hay campo, corto animado sobre la historia de San Miguel de los Bancos">
+      <h2>Historia de San Miguel de los Bancos.</h2><p>De senderos entre el bosque a cabecera cantonal: una historia de viajeros, familias agricultoras y vecinos que dieron forma a una ciudad en el noroccidente de Pichincha.</p>
+      <a slot="accion" class="underlink" href="#historia-mindo">Ir a la historia de Mindo</a>
+    </Cine></div>
+    <div class="tour-section history-inner"><div><dl class="timeline">
     <div><dt>Primeros pueblos</dt><dd>Yumbos y niguas vivieron en esta zona. Eran comerciantes y unían la Sierra con la Costa por senderos llamados culuncos.</dd></div>
     <div><dt>1935</dt><dd>Blanca Bolaños llega con su familia a los 12 años, cuando todavía no había casas. Es una de las colonizadoras que han contado cómo empezó el pueblo.</dd></div>
     <div><dt>«Los Bancos»</dt><dd>Según la tradición, los viajeros descansaban en troncos cortados que servían de bancos. Otra versión dice que Pedro Vicente Maldonado llamó al lugar «Los Tucos».</dd></div>
@@ -131,10 +137,12 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
     <div><dt>Cada 17 de julio</dt><dd>El cantón conmemora su aniversario con actividades culturales, deportivas y celebraciones populares. En septiembre también se honra a San Miguel Arcángel.</dd></div><div><dt>En la actualidad</dt><dd>La cabecera reúne comercios, servicios y comunidades rurales. El turismo de naturaleza, los ríos y el avistamiento de aves complementan las actividades productivas tradicionales.</dd></div>
     </dl><p class="history-source">Fuentes: <a href={fuentes.historiaProvincial} target="_blank" rel="noopener">Pichincha es Turismo</a> · <a href={fuentes.colonos} target="_blank" rel="noopener">Periodismo Digital</a> · <a href={fuentes.resena} target="_blank" rel="noopener">Visita Ecuador</a> · <a href={fuentes.wikipedia} target="_blank" rel="noopener">Wikipedia</a> · <a href={fuentes.historia} target="_blank" rel="noopener">El Comercio</a> · <a href={fuentes.pdot} target="_blank" rel="noopener">Plan cantonal</a> · <a href={fuentes.arcangel} target="_blank" rel="noopener">Vaticano</a></p></div><div class="history-photos"><TourPhoto foto={f.rioBlanco}/><TourPhoto foto={f.iglesia}/></div></div></section>
   <section class="history-section history-mindo" id="historia-mindo" aria-labelledby="mindo-history-title">
-    <div class="tour-section history-inner">
-      <div><h2 id="mindo-history-title">Mindo: del bosque al mundo.</h2>
+    <div class="tour-section cine-banda"><Cine id="corto-minutitos" video="minutitos" titulo="Cinco minutitos" dura="1:50" elenco="Con Quinde y Oli" guion={minutitos} lado="izquierda" nombre="Cinco minutitos, corto animado sobre la historia de Mindo">
+        <h2 id="mindo-history-title">Mindo: del bosque al mundo.</h2>
         <p>Una de las parroquias más antiguas del noroccidente de Pichincha, donde los caminos ancestrales, la vida rural y la conservación han marcado su identidad.</p>
-        <Relato lugar="mindo"/>
+    </Cine></div>
+    <div class="tour-section history-inner">
+      <div>
         <dl class="timeline">
           <div><dt>Antes de la República</dt><dd>El territorio fue habitado por los pueblos Yumbo y Nigua, vinculados al intercambio de productos entre la Costa y la Sierra. Sus rutas atravesaban una región de bosque y montaña.</dd></div>
           <div><dt>Alrededor de 1800</dt><dd>Según la reseña del GAD parroquial, el asentamiento creció con familias provenientes de Esmeraldas, Carchi y Colombia. Sus actividades incluían cultivos, recolección de productos del bosque y trabajo en haciendas.</dd></div>

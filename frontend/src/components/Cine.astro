@@ -1,0 +1,39 @@
+---
+/* Un corto animado vertical con su presentación al lado. El botón grande lo pone interfaz.ts. */
+interface Props { id:string; video:string; titulo:string; dura:string; nombre:string; elenco:string; guion:[string,string][]; lado?:'izquierda'|'derecha' }
+const {id,video,titulo,dura,nombre,elenco,guion,lado='derecha'}=Astro.props;
+---
+<div class:list={['cine',lado==='izquierda'&&'cine-izq']} data-cine>
+  <div class="cine-texto">
+    <slot/>
+    <div class="cine-ficha">
+      <strong>«{titulo}»</strong>
+      <span>{elenco}</span>
+    </div>
+    <div class="cine-acciones">
+      <button class="button primary" type="button" data-ver-corto aria-controls={id}><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L6.42 2.7a.6.6 0 0 0-.92.5Z"/></svg><span>Ver el corto · {dura}</span></button>
+      <slot name="accion"/>
+    </div>
+    <details class="cine-guion"><summary>Leer los diálogos</summary><dl>{guion.map(([q,t])=><div><dt>{q}</dt><dd>{t}</dd></div>)}</dl></details>
+    <p class="cine-nota">Animación original del proyecto, con voces hechas con IA. Tiene subtítulos.</p>
+  </div>
+  <div class="cine-pantalla" style={`--luz:url(/media/${video}-luz.webp)`}>
+    <video id={id} poster={`/media/${video}.webp`} width="1080" height="1920" controls playsinline preload="none" aria-label={nombre}>
+      <source src={`/media/${video}-720.mp4`} type="video/mp4" media="(max-width:760px)"/>
+      <source src={`/media/${video}-1080.mp4`} type="video/mp4"/>
+    </video>
+  </div>
+</div>
+<script>
+  const cortos=Array.from(document.querySelectorAll<HTMLVideoElement>('[data-cine] video'));
+  cortos.forEach(video=>{
+    const boton=video.closest('[data-cine]')!.querySelector<HTMLButtonElement>('[data-ver-corto]')!;
+    boton.onclick=()=>{
+      const caja=video.getBoundingClientRect();
+      if(caja.top<60||caja.bottom>innerHeight)video.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      void video.play().catch(()=>{video.controls=true});
+    };
+    // Solo suena un video a la vez en toda la página
+    video.addEventListener('play',()=>document.querySelectorAll<HTMLVideoElement>('video[controls]').forEach(otro=>{if(otro!==video&&!otro.muted)otro.pause()}));
+  });
+</script>
