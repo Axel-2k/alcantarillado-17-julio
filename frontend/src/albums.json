@@ -116,41 +116,6 @@
     ]
   },
   {
-    "name": "D’Antojo Bocaditos y Café",
-    "photos": [
-      [
-        "https://1033609670.rsc.cdn77.org/rests/original/303_383159362.jpg",
-        "Galería del café",
-        "Restaurant Guru",
-        "https://es.restaurantguru.com/Dantojo-Bocaditos-Y-CAFE-San-Miguel-de-Los-Bancos"
-      ],
-      [
-        "https://1033609670.rsc.cdn77.org/rests/original/303_383159361.jpg",
-        "Galería del café",
-        "Restaurant Guru",
-        "https://es.restaurantguru.com/Dantojo-Bocaditos-Y-CAFE-San-Miguel-de-Los-Bancos"
-      ],
-      [
-        "https://1033609670.rsc.cdn77.org/rests/original/303_383159360.jpg",
-        "Galería del café",
-        "Restaurant Guru",
-        "https://es.restaurantguru.com/Dantojo-Bocaditos-Y-CAFE-San-Miguel-de-Los-Bancos"
-      ],
-      [
-        "https://1033609670.rsc.cdn77.org/rests/original/303_383159359.jpg",
-        "Galería del café",
-        "Restaurant Guru",
-        "https://es.restaurantguru.com/Dantojo-Bocaditos-Y-CAFE-San-Miguel-de-Los-Bancos"
-      ],
-      [
-        "https://1033609670.rsc.cdn77.org/rests/original/303_383159357.jpg",
-        "Galería del café",
-        "Restaurant Guru",
-        "https://es.restaurantguru.com/Dantojo-Bocaditos-Y-CAFE-San-Miguel-de-Los-Bancos"
-      ]
-    ]
-  },
-  {
     "name": "Parrilladas Argentinas Steak House",
     "photos": [
       [
@@ -348,23 +313,6 @@
     ]
   },
   {
-    "name": "Comidas Típicas Guerrero",
-    "photos": [
-      [
-        "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7Wh0d2g7m4RP45UsiN0vUxZVnvveaE4SZmpXEP6qwvbppWAanxOTtqQfaMu_9PWu64yElYYkCGzOJfx9heHB5KNN3f6cCKmkgznscA7t_G8vnvuANZyqoK1OiN8LsMhgLEYL8=w1200-h1000-k-no",
-        "Logotipo del negocio",
-        "Google Maps",
-        "https://www.google.com/maps/search/?api=1&query=Comidas+Tipicas+Guerrero+San+Miguel+de+Los+Bancos&query_place_id=ChIJs71BEqidKo4R2eE02ho794s"
-      ],
-      [
-        "https://img03.restaurantguru.com/mapsn/comidas-tipicas-guerrero-san-miguel-de-los-bancos-map.webp",
-        "Mapa de ubicación",
-        "Restaurant Guru",
-        "https://es.restaurantguru.com/Comidas-Tipicas-Guerrero-San-Miguel-de-Los-Bancos"
-      ]
-    ]
-  },
-  {
     "name": "Restaurante La Estancia de los Quindes",
     "photos": [
       [
@@ -490,7 +438,8 @@
         "caobahotels.com",
         "https://caobahotels.com/es-mx/alojamientos/subtropica-premium-suites"
       ]
-    ]
+    ],
+    "lodging": true
   },
   {
     "name": "Las Terrazas de Dana",
@@ -519,7 +468,8 @@
         "hotels-ecuador.com",
         "https://hotels-ecuador.com/mindo/las-terrazas-de-dana-boutique-lodge-spa"
       ]
-    ]
+    ],
+    "lodging": true
   },
   {
     "name": "Casa Divina Lodge",
@@ -554,7 +504,8 @@
         "expedia.com",
         "https://www.expedia.com/Mindo-Hotels-Casa-Divina-Lodge.h6010033.Hotel-Information"
       ]
-    ]
+    ],
+    "lodging": true
   },
   {
     "name": "El Monte",
@@ -589,7 +540,8 @@
         "ecuadorcloudforest.com",
         "https://www.ecuadorcloudforest.com/"
       ]
-    ]
+    ],
+    "lodging": true
   },
   {
     "name": "Mindo Garden",
@@ -624,7 +576,8 @@
         "booking.com",
         "https://www.booking.com/hotel/ec/mindo-garden.es.html"
       ]
-    ]
+    ],
+    "lodging": true
   },
   {
     "name": "Séptimo Paraíso",
@@ -653,7 +606,8 @@
         "septimoparaiso.com",
         "https://www.septimoparaiso.com/"
       ]
-    ]
+    ],
+    "lodging": true
   },
   {
     "name": "Yumbos Chocolate",
