@@ -1,0 +1,22 @@
+---
+import albums from '../albums.json';
+import { chocolaterias, maps } from '../turismo-data';
+---
+<section class="tour-section food-section" id="chocolate" aria-labelledby="chocolate-titulo">
+  <div class="section-intro"><div><h2 id="chocolate-titulo">Del cacao<br/>a la barra.</h2></div><p>En Mindo puedes ver cómo se hace el chocolate, tostar el grano y probarlo recién molido. Estas chocolaterías ofrecen recorridos. Pregunta horarios y precios antes de ir.</p></div>
+  <div class="food-list">{chocolaterias.map(c => { const album = albums.find(a => a.name === c.name); return <article class="food-row">
+    {album
+      ? <button class="album-cover" type="button" data-album={c.name} aria-label={'Ver galería de ' + c.name}><img src={album.photos[0][0]} alt={album.photos[0][1]} loading="lazy" decoding="async" referrerpolicy="no-referrer"/><span>{album.photos.length} fotos</span></button>
+      : <span class="cacao-dibujo" aria-hidden="true"><svg viewBox="0 0 200 130" fill="none"><g transform="rotate(-24 100 65)"><path d="M28 65c12-28 42-39 76-37 32 2 55 16 70 37-15 21-38 35-70 37-34 2-64-9-76-37Z" fill="#c98a2b"/><path d="M28 65c24-15 50-20 78-19 27 1 48 8 68 19M28 65c24 15 50 20 78 19 27-1 48-8 68-19M28 65h146" stroke="#8a5518" stroke-width="3" stroke-linecap="round"/><path d="M28 65H13" stroke="#6b4a26" stroke-width="7" stroke-linecap="round"/></g><g fill="#6e3b22"><ellipse cx="144" cy="108" rx="11" ry="7" transform="rotate(-18 144 108)"/><ellipse cx="168" cy="100" rx="11" ry="7" transform="rotate(24 168 100)"/><ellipse cx="120" cy="116" rx="11" ry="7" transform="rotate(10 120 116)"/></g></svg></span>}
+    <div><h3>{c.name}</h3><p>{c.desc}</p><p class="food-address">{c.loc} · <a href={c.source} target="_blank" rel="noopener">Fuente</a></p></div>
+    <div class="food-actions"><a class="button outlined" href={maps(c.query)} target="_blank" rel="noopener">{album ? 'Ver en Maps' : 'Fotos y mapa'}</a>{c.tel && <a class="underlink" href={'tel:' + c.tel}>Llamar</a>}<button type="button" class="underlink" data-locate={c.query}>Ver ubicación</button></div>
+  </article>})}</div>
+  <p class="food-note">Selección informativa, no patrocinada. Consultado en enero de 2027.</p>
+</section>
+<style>
+html:not(#_#_#_) body #chocolate .food-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:1080px){html:not(#_#_#_) body #chocolate .food-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){html:not(#_#_#_) body #chocolate .food-list{grid-template-columns:minmax(0,1fr)!important}}
+.cacao-dibujo{display:grid;place-items:center;aspect-ratio:1.55;margin:0 0 10px;border-radius:21px;background:#1d1510}
+.cacao-dibujo svg{width:58%}
+</style>
