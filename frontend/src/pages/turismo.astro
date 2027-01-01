@@ -162,6 +162,8 @@ import PlaceAlbums from '../components/PlaceAlbums.astro';
 <VideoMascota/>
 <script>
   import { refrescar } from '../scripts/interfaz';
+  import { portadaViva } from '../scripts/portada-viva';
+  portadaViva(document.querySelector<HTMLElement>('.tour-hero-photo .tour-image')!).catch(()=>{});
   const track=document.querySelector<HTMLElement>('#gallery-track')!;
   const progress=document.querySelector<HTMLElement>('#gallery-progress-fill')!;
   const galleryStatus=document.querySelector<HTMLElement>('#gallery-status')!;
