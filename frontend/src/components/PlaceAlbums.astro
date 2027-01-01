@@ -1,0 +1,140 @@
+---
+import albums from '../albums.json';
+const stays=albums.slice(16,22);
+---
+<section id="hospedaje" class="tour-section">
+  <div class="section-intro"><h2>Dónde dormir en Mindo.</h2><p>Explora las habitaciones y el entorno de cada alojamiento. Consulta las tarifas y la disponibilidad con el establecimiento.</p></div>
+  <div class="stay-grid">{stays.map(({name,photos})=><article>
+    <button type="button" class="album-cover" data-album={name} aria-label={'Ver galería de '+name}>
+      <img src={photos[0][0]} alt={photos[0][1]} referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+      <span>{photos.length} fotos</span>
+    </button>
+    <h3>{name}</h3><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+' Mindo Ecuador')} target="_blank" rel="noopener">Cómo llegar ↗</a>
+  </article>)}</div>
+</section>
+<dialog id="place-view" aria-labelledby="place-name">
+  <div class="album-top"><strong id="place-name"></strong><button type="button" data-close aria-label="Cerrar galería" autofocus>×</button></div>
+  <div class="album-image"><img alt="" draggable="false" referrerpolicy="no-referrer"/><p role="status"></p></div>
+  <div class="album-bottom">
+    <div aria-live="polite"><span id="place-counter"></span> · <span id="place-caption"></span></div>
+    <div class="album-options"><a target="_blank" rel="noopener noreferrer"></a><button type="button" data-zoom>100 %</button></div>
+    <div class="album-film" role="group" aria-label="Imágenes del lugar"></div>
+  </div>
+</dialog>
+<script>
+  import albums from '../albums.json';
+  const viewer=document.querySelector<HTMLDialogElement>('#place-view')!;
+  const stage=viewer.querySelector<HTMLElement>('.album-image')!;
+  const img=stage.querySelector('img')!;
+  const film=viewer.querySelector<HTMLElement>('.album-film')!;
+  const source=viewer.querySelector('a')!;
+  const zoom=viewer.querySelector<HTMLButtonElement>('[data-zoom]')!;
+  const msg=stage.querySelector('p')!;
+  let album=albums[0],current=0,full=false;
+  const find=(name?:string)=>albums.find(a=>a.name===name);
+  function size(value:boolean){
+    full=value;
+    stage.classList.toggle('actual',full);
+    zoom.textContent=full?'Ajustar':'100 %';
+    zoom.setAttribute('aria-pressed',String(full));
+    if(full)stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,(stage.scrollHeight-stage.clientHeight)/2);
+    else stage.scrollTo(0,0);
+  }
+  function show(i:number){
+    current=(i+album.photos.length)%album.photos.length;
+    const [url,caption,credit,link]=album.photos[current];
+    size(false);
+    img.hidden=false;img.style.opacity='0';zoom.disabled=true;
+    msg.textContent='Cargando…';
+    img.alt=album.name+' · '+caption;
+    img.onload=()=>{img.style.opacity='1';msg.textContent='';zoom.disabled=false};
+    img.onerror=()=>{img.hidden=true;msg.textContent='Imagen no disponible. Consulta la fuente o elige otra.'};
+    img.src=url;
+    source.href=link;source.textContent=credit+' ↗';
+    viewer.querySelector('#place-counter')!.textContent=(current+1)+' / '+album.photos.length;
+    viewer.querySelector('#place-caption')!.textContent=caption;
+    Array.from(film.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===current)));
+    const active=film.children[current] as HTMLElement;
+    film.scrollLeft=active.offsetLeft-(film.clientWidth-active.offsetWidth)/2;
+  }
+  for(const card of document.querySelectorAll<HTMLElement>('.album-cover')){
+    const group=find(card.dataset.album);
+    const cover=card.querySelector('img');
+    if(!group||!cover)continue;
+    let attempt=0;
+    const fallback=()=>{
+      if(++attempt<group.photos.length)cover.src=group.photos[attempt][0];
+      else {cover.hidden=true;card.querySelector('span')!.textContent='Ver ficha original ↗';card.dataset.external=group.photos[0][3]}
+    };
+    cover.onerror=fallback;
+    if(cover.complete&&!cover.naturalWidth)fallback();
+  }
+  document.addEventListener('click',e=>{
+    const button=(e.target as Element).closest<HTMLElement>('[data-album]');
+    if(!button)return;
+    if(button.dataset.external){window.open(button.dataset.external,'_blank','noopener,noreferrer');return}
+    const group=find(button.dataset.album);
+    if(!group)return;
+    album=group;
+    viewer.querySelector('#place-name')!.textContent=album.name;
+    film.replaceChildren();
+    album.photos.forEach(([url,label],k)=>{
+      const b=document.createElement('button'),t=new Image();
+      b.type='button'; b.setAttribute('aria-label',(k+1)+'. '+label);
+      t.alt='';t.referrerPolicy='no-referrer';t.onerror=()=>{b.textContent=String(k+1)};
+      t.src=url;b.append(t);b.onclick=()=>show(k);film.append(b);
+    });
+    viewer.showModal();show(0);
+  });
+  viewer.querySelector('[data-close]')!.addEventListener('click',()=>viewer.close());
+  zoom.onclick=()=>size(!full);
+  viewer.onkeydown=e=>{
+    if(!full && ['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1))}
+  };
+  let start:PointerEvent|null=null,last=0;
+  stage.onpointerdown=e=>{
+    start=e.isPrimary&&e.button===0?e:null;
+    if(start)stage.setPointerCapture(e.pointerId);
+  };
+  stage.onpointercancel=()=>{start=null;last=0};
+  stage.onpointerup=e=>{
+    if(!start||start.pointerId!==e.pointerId)return;
+    const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;
+    start=null;
+    if(!full&&Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.3){show(current+(dx<0?1:-1));last=0}
+    else if(Math.hypot(dx,dy)<8&&!zoom.disabled){
+      if(e.pointerType==='mouse'||(last&&e.timeStamp-last<340)){size(!full);last=0}
+      else last=e.timeStamp;
+    }
+  };
+</script>
+<style is:global>
+html:has(#place-view[open]),body:has(#place-view[open]){overflow:hidden!important}
+#hospedaje .stay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 20px;margin-top:24px}
+#hospedaje .stay-grid h3{font-size:21px!important;margin:14px 0 5px!important}
+#hospedaje .stay-grid a{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+html body #contenido-turismo :is(#hospedaje,#gastronomia) button.album-cover{display:block!important;width:100%!important;position:relative!important;order:-1!important;overflow:hidden!important;aspect-ratio:1.55;height:auto!important;padding:0!important;border:0!important;border-radius:21px!important;background:#202321!important;cursor:zoom-in;margin:0 0 10px!important}
+#contenido-turismo button.album-cover img{width:100%!important;height:100%!important;object-fit:cover;display:block;transition:transform .4s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){button.album-cover:hover img{transform:scale(1.04)}}
+#contenido-turismo button.album-cover span{position:absolute;bottom:12px;right:12px;display:flex;align-items:center;gap:7px;color:white!important;background:#08090ba8;backdrop-filter:blur(16px);padding:7px 12px;font:600 13px/1.3 system-ui;border-radius:30px}
+button.album-cover span:before{content:'';width:13px;height:10px;border:1.5px solid;border-radius:3px;box-shadow:-3px 3px 0 -1px #444,-4px 4px 0 -1px white}
+html body #place-view{box-sizing:border-box;color:#fff!important;background:#08090b!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;margin:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;overflow:hidden;overscroll-behavior:contain}
+html body #place-view[open]{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto}
+#place-view .album-top,#place-view .album-options{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#place-view .album-top{padding:10px 18px;font-size:18px}
+html body #place-view button{background:#28292d!important;color:#fff!important;border-radius:24px!important;border:0;min-width:44px;height:44px;padding:0 14px;cursor:pointer}
+#place-view button[data-close]{font:26px/1 system-ui}
+#place-view .album-image{overflow:hidden;position:relative;touch-action:pan-y pinch-zoom;display:grid;place-items:center;grid-template:100% / 100%;user-select:none}
+#place-view .album-image img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;cursor:zoom-in}
+#place-view .album-image.actual{display:flex;overflow:auto;touch-action:pan-x pan-y pinch-zoom;align-items:flex-start}
+#place-view .album-image.actual img{width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;flex:none;margin:auto;cursor:zoom-out}
+#place-view .album-image p{position:absolute;text-align:center;color:white!important;pointer-events:none}
+#place-view .album-bottom{padding:12px 16px 16px;max-width:100%;min-width:0;text-align:center;font-size:15px}
+#place-view .album-options{max-width:540px;margin:4px auto}
+#place-view .album-options a{font-size:13px;color:#ccc!important;overflow-wrap:anywhere}
+#place-view .album-film{position:relative;display:flex;overflow-x:auto;width:fit-content;max-width:100%;margin:auto;gap:7px;padding:4px;scrollbar-width:none}
+html body #place-view .album-film button{flex:none;width:58px;height:48px;opacity:.55;overflow:hidden;padding:0;border-radius:10px!important}
+#place-view .album-film img{width:100%;height:100%;object-fit:cover}
+html body #place-view .album-film [aria-pressed=true]{outline:2px solid white;outline-offset:1px;opacity:1}
+@media(max-height:500px){#place-view .album-bottom{display:flex;align-items:center;gap:10px;padding:4px 12px;font-size:12px}#place-view .album-top{padding:2px 12px}#place-view .album-film{max-width:40%}}
+</style>

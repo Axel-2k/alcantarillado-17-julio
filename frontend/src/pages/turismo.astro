@@ -10,196 +10,8 @@ import TourPhoto from '../components/TourPhoto.astro';
 import { fotografias as f, fuentes, restaurantes, maps } from '../turismo-data';
 import '../styles/turismo.css';
 import '../styles/tourism-experience.css';
-const foodPhotos: Record<string, [string, string, string, string][]> = {
-  "El Mesón de la Costa": [
-    [
-      "https://img4.restaurantguru.com/w166/rfb6-dishes-Cangrejada-el-meson-de-la-costa.jpg",
-      "Plato fotografiado por un visitante",
-      "Restaurant Guru · Google",
-      "https://restaurantguru.com/Cangrejada-el-meson-de-la-costa-San-Miguel-de-Los-Bancos"
-    ],
-    [
-      "https://img4.restaurantguru.com/w166/r556-Cangrejada-el-meson-de-la-costa-beverage.jpg",
-      "Bebida fotografiada por un visitante",
-      "Restaurant Guru · Google",
-      "https://restaurantguru.com/Cangrejada-el-meson-de-la-costa-San-Miguel-de-Los-Bancos"
-    ]
-  ],
-  "Sisakuna Lodge": [
-    [
-      "https://www.sisakunalodge.com/images/restaurante-sisakuna.jpg",
-      "Restaurante del alojamiento",
-      "Sisakuna Lodge",
-      "https://www.sisakunalodge.com/restaurante_en_mindo.php"
-    ],
-    [
-      "https://cf.bstatic.com/xdata/images/hotel/max1024x768/575716125.jpg?k=c2e1f3dd655a4135838d132db7ebdcb7c3f57e20370df97f00f80caebe2356d3&o=",
-      "Exterior de Sisakuna Lodge",
-      "Booking.com",
-      "https://www.booking.com/hotel/ec/sisakuna-lodge-mindo.html"
-    ]
-  ],
-  "Resto Café Gastropub": [
-    [
-      "https://mindo.info/image/businesses/5781018380337152/1768080899827_resto.webp",
-      "Salón del gastropub",
-      "Mindo Tourism",
-      "https://www.mindo.info/es/gastronomia/resto-cafe-gastropub"
-    ]
-  ],
-  "Parrilladas Argentinas Steak House": [
-    [
-      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/dd/60/d7/lo-mejor-en-carnes-a.jpg?w=900&h=-1&s=1",
-      "Fotografía de las parrilladas",
-      "Tripadvisor",
-      "https://www.tripadvisor.co/Restaurant_Review-g1587798-d17346829-Reviews-Parrilladas_Argentinas_Steak_House-San_Miguel_de_los_Bancos_Pichincha_Province.html"
-    ]
-  ],
-  "El Quetzal de Mindo": [
-    [
-      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/f6/de/36/mindo-chocolate-tour.jpg?h=600&s=1&w=600",
-      "Entrada al café y chocolatería",
-      "Tripadvisor",
-      "https://www.tripadvisor.com/Restaurants-g609138-zfp10955-Mindo_Pichincha_Province.html"
-    ],
-    [
-      "https://images.squarespace-cdn.com/content/v1/53710b15e4b060b2a3cdf5d5/c52ee23f-cf95-4be0-9d6d-fe7b9459b02b/IMG_2153.JPG?format=1000w",
-      "Experiencia de elaboración de chocolate",
-      "El Quetzal de Mindo",
-      "https://www.elquetzaldemindo.com/"
-    ]
-  ],
-  "El Tigrillo": [
-    [
-      "https://mindo.info/image/businesses/4986767316877312/1769370146607_tigri.webp",
-      "Pizza del restaurante",
-      "Mindo Tourism",
-      "https://mindo.info/es/gastronomia/el-tigrillo"
-    ]
-  ],
-  "Serenity Mindo Lounge Bar": [
-    [
-      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/e1/12/2a/caption.jpg?h=1200&s=1&w=1200",
-      "Entrada de Serenity",
-      "Tripadvisor",
-      "https://www.tripadvisor.it/Restaurant_Review-g609138-d24184308-Reviews-Serenity_Lounge_Bar-Mindo_Pichincha_Province.html"
-    ],
-    [
-      "https://images.happycow.net/venues/1024/32/54/hcmp325400_1869063.jpeg",
-      "Interior del restaurante",
-      "HappyCow",
-      "https://www.happycow.net/reviews/serenity-mindo-325400"
-    ]
-  ],
-  "Mirador Río Blanco": [
-    [
-      "https://travel.nyc3.cdn.digitaloceanspaces.com/image/ecuador/pichincha/san-miguel-de-los-bancos/restaurante-mirador-rio-blanco-san-miguel-de-los-bancos-1607619519.jpg",
-      "Terraza con vista al bosque",
-      "HotelContact",
-      "https://www.hotelcontact.net/restaurante-mirador-rio-blanco-san-miguel-de-los-bancos-en.html"
-    ]
-  ],
-  "Guarumo Mindo Bar & Food": [
-    [
-      "https://mindo.info/image/businesses/6584283657404416/1768080232609_guar.webp",
-      "Bar de Guarumo",
-      "Mindo Tourism",
-      "https://mindo.info/es/gastronomia/guarumo-mindo-bar-food"
-    ],
-    [
-      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/05/ad/aa/caption.jpg?h=1200&s=1&w=1200",
-      "Pizza del establecimiento",
-      "Tripadvisor",
-      "https://www.tripadvisor.com/Restaurant_Review-g609138-d25146962-Reviews-Guarumo_Mindo-Mindo_Pichincha_Province.html"
-    ]
-  ],
-  "Restaurante A lo Original": [
-    [
-      "https://mindo.info/image/businesses/4581698264104960/1769287961932_alo1.jpg",
-      "Pulpo a la parrilla",
-      "Mindo Tourism",
-      "https://mindo.info/es/gastronomia/restaurante-a-lo-original"
-    ],
-    [
-      "https://mindo.info/image/businesses/4581698264104960/1769287951424_alo5.jpg",
-      "Plato de parrilla mixta",
-      "Mindo Tourism",
-      "https://mindo.info/es/gastronomia/restaurante-a-lo-original"
-    ]
-  ],
-  "Boncha Café": [
-    [
-      "https://img02.restaurantguru.com/c523-Boncha-Cafe-San-Miguel-de-Los-Bancos-interior.jpg",
-      "Desayuno servido en la cafetería",
-      "Restaurant Guru",
-      "https://es.restaurantguru.com/Boncha-Cafe-San-Miguel-de-Los-Bancos-2"
-    ]
-  ],
-  "D’Antojo Bocaditos y Café": [
-    [
-      "https://1033609670.rsc.cdn77.org/rests/small/h215/303_383159364.jpg",
-      "Imagen de la ficha del establecimiento",
-      "Restaurant Guru",
-      "https://es.restaurantguru.com/cafe-San-Miguel-de-Los-Bancos-t6"
-    ]
-  ],
-  "Restaurante La Estancia de los Quindes": [
-    [
-      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi23xUuAAXXfXOxm2RDTs8IWY-y_7Cw_DBFOHC4Lp4UboW7ooWR8wAneWLMBnRJf4J30uowVXZVuQBAKivwf-iqyMjbCUKToye3aBP0KAbd66lSr6-VSIHrAcvDSFJ_Whq3dpVb=w1200-h900-k-no",
-      "Foto del establecimiento",
-      "Google Maps",
-      "https://www.google.com/maps/search/?api=1&query=Restaurante+La+Estancia+de+los+Quindes+San+Miguel+de+Los+Bancos&query_place_id=ChIJZ9gFeLadKo4REhxRc6O1Xg0"
-    ],
-    [
-      "https://lh3.googleusercontent.com/grass-cs/AL4_8WidvsEz9uM6a9gvm0emPgvs4SXxDqovAtCYQaIwY1FUduyj4s6CcrOif_RC9zF6pgGUI91lp0YccAUtykbCQX5HcdmIzc64StXK5JBP3aR45DiXkTqWj3S89cOqEM5s_1fj39MG5Kdi-WY=w1200-h900-p-k-no",
-      "Comedero para colibríes entre plantas",
-      "Nataly Hermida · Google Maps",
-      "https://www.google.com/maps/search/?api=1&query=Restaurante+La+Estancia+de+los+Quindes+San+Miguel+de+Los+Bancos&query_place_id=ChIJZ9gFeLadKo4REhxRc6O1Xg0"
-    ]
-  ],
-  "Comidas Típicas Guerrero": [
-    [
-      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7Wh0d2g7m4RP45UsiN0vUxZVnvveaE4SZmpXEP6qwvbppWAanxOTtqQfaMu_9PWu64yElYYkCGzOJfx9heHB5KNN3f6cCKmkgznscA7t_G8vnvuANZyqoK1OiN8LsMhgLEYL8=w1200-h1000-k-no",
-      "Imagen publicada por el propietario",
-      "Google Maps",
-      "https://www.google.com/maps/search/?api=1&query=Comidas+Tipicas+Guerrero+San+Miguel+de+Los+Bancos&query_place_id=ChIJs71BEqidKo4R2eE02ho794s"
-    ]
-  ],
-  "Zelva Natural Lounge · Los Bancos": [
-    [
-      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgnSgYIp_eFZuvPG93k9QpwCNA86muLvDZXwNiAgfctU_0Am4rLmfhE-S7TOGfHTCf8dZ0GVoo00d3DKnF8Ew_TJInn5qcgIV1p8cYPmpy5HO7cy7sL_l7ZPWsE_rVIr3Q558_4O9WZUYc=w900-h1200-k-no",
-      "Foto del local de Los Bancos",
-      "Domi Miño · Google Maps",
-      "https://www.google.com/maps/place/Zelva/@0.0229882,-78.8933587,17z/data=!4m6!3m5!1s0x8e2a9d000c0b4eaf:0x178fec6e569012c4!8m2!3d0.0229882!4d-78.8933587!16s%2Fg%2F11yhrdmc2m"
-    ],
-    [
-      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgsAy3FyhGiQsde_VqI-jCCVZSnrvI3QYO--Py8HypfLGei18DgfS917fNDqOKowk4OUk6bLcPzXuAvDtgb5pNyB3RBUzxdT2A9xgOMjuXlIuqpLlCoXJjhU_GiVyf14GqXIkG0-7lCq04Z=w800-h1200-p-k-no",
-      "Choriburger",
-      "Caro Carrera · Google Maps",
-      "https://www.google.com/maps/place/Zelva/@0.0229882,-78.8933587,17z/data=!4m6!3m5!1s0x8e2a9d000c0b4eaf:0x178fec6e569012c4!8m2!3d0.0229882!4d-78.8933587!16s%2Fg%2F11yhrdmc2m"
-    ]
-  ],
-  "Zelva Natural Lounge · Mindo": [
-    [
-      "https://cdn.novovibe.com/photos/places/ecuador/mindo/zelva-natural-lounge-1.jpg",
-      "Fotografía de la sede Mindo",
-      "Novovibe",
-      "https://novovibe.com/es/ecuador/mindo/bares/zelva-natural-lounge"
-    ],
-    [
-      "https://cdn.novovibe.com/photos/places/ecuador/mindo/zelva-natural-lounge-2.jpg",
-      "Fotografía del ambiente del establecimiento",
-      "Novovibe",
-      "https://novovibe.com/es/ecuador/mindo/bares/zelva-natural-lounge"
-    ],
-    [
-      "https://cdn.novovibe.com/photos/places/ecuador/mindo/zelva-natural-lounge-5.jpg",
-      "Plato y bebida de la galería",
-      "Novovibe",
-      "https://novovibe.com/es/ecuador/mindo/bares/zelva-natural-lounge"
-    ]
-  ]
-};
+import albums from '../albums.json';
+import PlaceAlbums from '../components/PlaceAlbums.astro';
 ---
 <!doctype html>
 <html lang="es" data-dark>
@@ -296,12 +108,13 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
     </div>
   </section>
   <section class="tour-section food-section" id="gastronomia">
-    <div class="section-intro"><div><h2>Sabores que nos representan.</h2></div><p>Un territorio que también se descubre a través del sabor. Confirma horarios, menú y disponibilidad directamente antes de ir.</p></div>
+    <div class="section-intro"><div><h2>Sabores que nos representan.</h2></div><p>Un territorio que también se descubre a través del sabor. Confirma horarios, menú y disponibilidad directamente antes de ir. <a href="#hospedaje">Ver alojamientos ↓</a></p></div>
     <div class="food-barra"><div class="seg" role="group" aria-label="Filtrar restaurantes por zona"><button class="seg-item" aria-pressed="true" data-food-filter="Todos" type="button">Todos</button><button class="seg-item" aria-pressed="false" data-food-filter="Los Bancos" type="button">Los Bancos</button><button class="seg-item" aria-pressed="false" data-food-filter="Mindo" type="button">Mindo</button></div>
     <label class="kind">Tipo de cocina <select id="kind" class="smb-tool"><option value="">Todas</option>{['Cafetería','Mariscos','Cocina costeña','Parrilla','Chocolatería','Pizzas','Mirador','Tradicional','Bar'].map(t=><option value={t.toLowerCase()}>{t}</option>)}</select></label><p id="total" role="status"></p></div>
-    <div class="food-list" aria-live="polite">{restaurantes.map(r=><article class="food-row" data-food-zone={r.zone} data-kind={r.type.toLowerCase()}><div class="food-zone"><span>{r.zone}</span><span>{r.type}</span></div><div><h3>{r.name}</h3><p>{r.desc}</p><p class="food-address">{r.loc}{'source' in r && r.source && <> · <a href={r.source} target="_blank" rel="noopener">Fuente</a></>}</p></div>{foodPhotos[r.name]?.length ? <div class="food-gallery" aria-label={'Fotografías de '+r.name}>{foodPhotos[r.name].map(([url,caption,credit,source])=><figure class:list={['food-picture',['D’Antojo Bocaditos y Café','Parrilladas Argentinas Steak House','Comidas Típicas Guerrero'].includes(r.name)&&'es-logo',r.name==='Boncha Café'&&'es-boncha',r.name.startsWith('D’Antojo')&&'es-negro']}><a class="food-photo-link" href={url} data-photo data-photo-alt={r.name+' · '+caption} data-photo-title={r.name+' · '+caption} aria-label={'Ampliar: '+caption}><img src={url} alt={r.name+' · '+caption} loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="330"/><span aria-hidden="true">↗</span></a><figcaption><a href={source} target="_blank" rel="noopener">{credit}</a></figcaption></figure>)}</div> : <div class="food-gallery-source"><a href={'source' in r && r.source && r.source.startsWith('http') && !r.source.endsWith('.pdf') ? r.source : maps(r.query)} target="_blank" rel="noopener">Consultar fotos y ficha del lugar ↗</a></div>}<div class="food-actions"><a class="button outlined" href={maps(r.query)} target="_blank" rel="noopener">Ver en Maps <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a>{'tel' in r && r.tel && <a class="underlink" href={'tel:'+r.tel}>Llamar <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a>}<button type="button" class="underlink" data-locate={r.query}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ver ubicación</button></div></article>)}</div>
+    <div class="food-list" aria-live="polite">{restaurantes.map(r=><article class="food-row" data-food-zone={r.zone} data-kind={r.type.toLowerCase()}><div class="food-zone"><span>{r.zone}</span><span>{r.type}</span></div><div><h3>{r.name}</h3><p>{r.desc}</p><p class="food-address">{r.loc}{'source' in r && r.source && <> · <a href={r.source} target="_blank" rel="noopener">Fuente</a></>}</p></div>{albums.filter(a=>a.name===r.name).map(a=><button class="album-cover" type="button" data-album={r.name} aria-label={'Ver galería de '+r.name}><img src={a.photos[0][0]} alt={a.photos[0][1]} loading="lazy" decoding="async" referrerpolicy="no-referrer"/><span>{a.photos.length} {a.name==='Comidas Típicas Guerrero'?'imágenes':'fotos'}</span></button>)}<div class="food-actions"><a class="button outlined" href={maps(r.query)} target="_blank" rel="noopener">Ver en Maps <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a>{'tel' in r && r.tel && <a class="underlink" href={'tel:'+r.tel}>Llamar <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a>}<button type="button" class="underlink" data-locate={r.query}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ver ubicación</button></div></article>)}</div>
     <dialog id="where"><div class="visor-cabeza"><h3></h3><form method="dialog"><button class="smb-tool">Cerrar</button></form></div><iframe title="Búsqueda de ubicación en Google Maps" width="100%" height="360" loading="lazy"></iframe></dialog><p class="food-note">Selección informativa, no patrocinada. Los negocios pueden cambiar de ubicación o de horarios.</p>
   </section>
+  <PlaceAlbums/>
   <section class="history-section" id="historia-local"><div class="tour-section history-inner"><div><h2>Historia de San Miguel de los Bancos.</h2><p>De senderos entre el bosque a cabecera cantonal: una historia de viajeros, familias agricultoras y vecinos que dieron forma a una ciudad en el noroccidente de Pichincha.</p><p class="history-dates"><a href="#historia-mindo">Conocer también la historia de Mindo ↓</a></p><dl class="timeline">
     <div><dt>Primeros pueblos</dt><dd>Yumbos y niguas vivieron en esta zona. Eran comerciantes y unían la Sierra con la Costa por senderos llamados culuncos.</dd></div>
     <div><dt>1935</dt><dd>Blanca Bolaños llega con su familia a los 12 años, cuando todavía no había casas. Es una de las colonizadoras que han contado cómo empezó el pueblo.</dd></div>
@@ -341,7 +154,7 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
   <section class="tour-section tour-references" aria-labelledby="reference-heading"><div><h2 id="reference-heading">Conoce más.</h2><p>Profundiza en la historia, los destinos y el territorio a través de las guías y documentos consultados.</p></div><div class="reference-list"><a href={fuentes.municipio} target="_blank" rel="noopener">Mapa turístico del cantón <span><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a><a href={fuentes.ministerio} target="_blank" rel="noopener">Ministerio de Turismo <span><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a><a href={fuentes.provincia} target="_blank" rel="noopener">Guía de turismo de Pichincha <span><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a><a href={fuentes.pdot} target="_blank" rel="noopener">Plan de desarrollo cantonal <span><svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></span></a></div></section>
   <section class="tour-section back-to-civic"><div><h2>Lo que amamos, lo protegemos.</h2><p>Si encuentras un problema de drenaje, puedes documentarlo en nuestra plataforma ciudadana.</p></div><a class="button primary" href="/#registrar">Registrar una observación <svg class="chevron" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.3 1.3 5.2 5.2-5.2 5.2"/></svg></a></section>
 </main>
-<Pie section="turismo" nota="Las fotos de restaurantes se muestran desde sus fuentes públicas originales y llevan su crédito."/>
+<Pie section="turismo" nota="Las fotos de restaurantes y alojamientos se muestran desde sus fuentes públicas originales y llevan su crédito."/>
 <Visor/>
 <VideoMascota/>
 <script>
@@ -394,29 +207,11 @@ const foodPhotos: Record<string, [string, string, string, string][]> = {
     where.querySelector('iframe')!.src='https://maps.google.com/maps?output=embed&q='+encodeURIComponent(btn.dataset.locate!);where.showModal()
   });
   where.onclose=()=>where.querySelector('iframe')!.removeAttribute('src');
-  document.querySelectorAll<HTMLImageElement>('.food-picture img').forEach(img=>{
-    const fallback=()=>{img.closest('.food-picture')?.classList.add('photo-unavailable');};
-    img.addEventListener('error',fallback);
-    if(img.complete && !img.naturalWidth)fallback();
-  });
 </script>
 </body></html>
 <style>
 #where{margin:auto;width:min(92vw,760px);padding:24px;background:#fafaf8;color:#000000}#where::backdrop{background:#000000bb}.kind{display:flex;gap:14px;align-items:center;margin:20px 0}#total{font-size:14px;margin-bottom:20px}.food-actions{flex-wrap:wrap}button[data-locate]{cursor:pointer}
 
-.food-list .food-row{grid-template-columns:minmax(110px, .65fr) minmax(0, 1.6fr) minmax(190px,1.35fr) minmax(130px,.75fr);align-items:center;gap:20px}
-.food-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:8px;align-items:start;min-width:0}
-.food-picture{margin:0;min-width:0}
-.food-photo-link{position:relative;display:block;overflow:hidden;border-radius:6px;background:#e8e6db}
-.food-photo-link img{display:block;width:100%;height:auto;aspect-ratio:1.38;object-fit:cover;transition:transform .25s ease}
-.food-photo-link:hover img{transform:scale(1.045)}
-.food-photo-link span{position:absolute;bottom:6px;right:6px;border-radius:50%;background:#fff;color:#234a32;width:25px;height:25px;display:grid;place-items:center;font-size:16px}
-.food-picture figcaption{font-size:10px;line-height:1.35;color:#697265;margin-top:6px}
-.food-picture figcaption a,.food-gallery-source a{text-underline-offset:3px}
-.food-gallery-source{font-size:12px;color:#526158}
-.photo-unavailable .food-photo-link{display:none}
-.photo-unavailable figcaption::before{content:'Ver fotos en ';font-size:11px}
-@media(max-width:1000px){.food-list .food-row{grid-template-columns:minmax(90px,.55fr) minmax(0,1.5fr) minmax(170px,1.2fr);gap:14px}.food-list .food-actions{grid-column:2/-1;flex-direction:row;align-items:center;justify-content:flex-start}}
 @media(max-width:730px){.food-list .food-row{grid-template-columns:1fr;gap:12px}.food-list .food-actions{grid-column:auto}.food-gallery{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.food-photo-link img{aspect-ratio:1.5}.food-picture figcaption{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.food-photo-link img{transition:none}}
 

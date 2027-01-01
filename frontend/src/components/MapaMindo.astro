@@ -67,7 +67,7 @@ const puntos = lugares.map(([g, n, d, la, lo], i) => ({ i, g, n, d, la, lo, m: l
       <p class="mapa-dedos">Usa dos dedos para mover el mapa</p>
     </div>
     <div class="mapa-panel">
-      <div class="mapa-ficha" id="mindo-ficha" aria-live="polite"><h4></h4><p class="ficha-texto"></p><p class="ficha-lejos"></p><a class="button primary" target="_blank" rel="noopener">Cómo llegar</a></div>
+      <div class="mapa-ficha" id="mindo-ficha" aria-live="polite"><h4></h4><p class="ficha-texto"></p><p class="ficha-lejos"></p><a class="button primary" target="_blank" rel="noopener">Cómo llegar</a><button type="button" class="smb-tool" id="mindo-album" hidden>Ver galería</button></div>
       <ul class="mapa-lista" aria-label="Lugares de Mindo">{puntos.map(p => <li data-grupo={p.g}><button type="button" data-lugar={p.i} aria-pressed="false">{p.n}</button></li>)}</ul>
     </div>
   </div>
@@ -100,6 +100,9 @@ const puntos = lugares.map(([g, n, d, la, lo], i) => ({ i, g, n, d, la, lo, m: l
     ficha.querySelector('.ficha-texto')!.textContent = p.d;
     ficha.querySelector('.ficha-lejos')!.textContent = p.m;
     ficha.querySelector('a')!.href = llegar(p);
+    const gallery=ficha.querySelector<HTMLButtonElement>('#mindo-album')!;
+    gallery.hidden=!['comer','dormir'].includes(p.g);
+    gallery.dataset.album=p.n==='A lo Original'?'Restaurante A lo Original':p.n==='Serenity Lounge Bar'?'Serenity Mindo Lounge Bar':p.n;
   }
   function elegir(i: number, mover = true) {
     elegido = i;
